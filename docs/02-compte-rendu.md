@@ -8,10 +8,11 @@
 
 ### Le snack aujourd'hui
 
-- Ouvert de 10 h à 14 h, puis de 18 h à 21 h, où il vend les invendus.
+- Ouvert de 12 h à 14 h, puis de 16 h à 21 h, où il vend les invendus.
 - Environ 200 repas par jour au total.
 - 3 carris dans la semaine, 4 le vendredi avec un carri poisson. Les plats changent peu.
 - Le gérant travaille seul et veut le rester.
+- L'application est accessible par QR code.
 
 ### Le problème
 
@@ -42,7 +43,7 @@
 
 - **Mise en ligne :** les clients commandent depuis Facebook et Instagram, donc l'application doit être accessible sur Internet. Il faut une solution gratuite, sans abonnement ni nom de domaine payant.
 - **Notifications :** les appels disparaissent, mais comment veut-il être prévenu d'une nouvelle commande (notification, son, simple liste à consulter) ?
-- **Créneau du soir :** de 18 h à 21 h, vend-il seulement les invendus du midi, ou aussi des plats commandés ?
+- **Créneau du soir :** de 16 h à 21 h, vend-il seulement les invendus du midi, ou aussi des plats commandés ?
 - **Commandes non retirées :** sans paiement à l'avance, que fait-il d'une barquette commandée mais jamais récupérée ?
 - **Données des clients :** nom, prénom et téléphone sont des données personnelles (RGPD). Il faudra informer les clients et prévoir une durée de conservation.
 - **Allergènes :** l'information est une obligation légale, à afficher pour chaque plat.
