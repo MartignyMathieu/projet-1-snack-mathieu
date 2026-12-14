@@ -5,7 +5,7 @@
 ### 1. Jérôme, le gérant
 
 - **Qui :** 45 ans, gérant de Snack-ti-payet, travaille seul.
-- **Contexte :** sur son téléphone, entre deux préparations, de 9 h à 11 h 30 puis de 16 h à 19 h.
+- **Contexte :** sur son téléphone, entre deux préparations, de 10 h à 14 h puis de 18 h à 21 h.
 - **Objectifs :** recevoir les commandes sans décrocher, savoir combien de barquettes préparer, marquer un plat épuisé en un geste.
 - **Frustrations :** les appels pendant qu'il cuisine ; il note les commandes à la main ; certaines barquettes ne sont jamais retirées.
 - **Rapport au numérique :** utilise Facebook et Instagram pour son snack, pas d'outil de gestion. Smartphone uniquement.
