@@ -10,17 +10,15 @@
 
 ## QQOQCCP
 
-| Question | Ce que l'on sait | Ce qu'il reste à demander |
-| --- | --- | --- |
-| **Qui ?** | Les clients du snack commandent. Le traiteur reçoit les commandes et modifie les fiches repas. | Combien de personnes travaillent au snack ? Qui prépare, qui encaisse, qui décide ? |
-| **Quoi ?** | Afficher les repas en photo, passer commande, recevoir la commande sur téléphone, modifier les fiches. | Paiement en ligne ou non ? Retrait ou livraison ? Options, suppléments, plat épuisé ? |
-| **Où ?** | Sur téléphone, accès par QR code. | Où sera affiché le QR code ? Commande sur place ou à distance ? Zone de livraison ? |
-| **Quand ?** | Pour le service de 12 h. | Heure d'ouverture et heure limite des commandes ? Jours d'ouverture ? Date de mise en service souhaitée ? |
-| **Comment ?** | Aujourd'hui par appel ou message. | Comment la commande est-elle notée ? Par quel canal (SMS, WhatsApp) ? Comment le menu est-il fixé ? |
-| **Combien ?** | Pas de budget pour un abonnement. | Combien de commandes par service, de plats à la carte ? Un budget de lancement est-il possible ? |
-| **Pourquoi ?** | Gagner le temps passé au téléphone. | Combien de temps perdu par jour ? Y a-t-il des erreurs de commande ? Veut-il aussi plus de clients ? |
-
-Une case de la colonne de droite = une question pour la réunion 2.
+| Question | Réponse du client |
+| --- | --- |
+| **Qui ?** | Les clients du snack commandent. Le traiteur reçoit les commandes et modifie les fiches repas. |
+| **Quoi ?** | Afficher les repas en photo, passer commande, recevoir la commande sur téléphone, modifier les fiches. |
+| **Où ?** | Sur téléphone, accès par QR code. |
+| **Quand ?** | Pour le service de 12 h. |
+| **Comment ?** | Aujourd'hui par appel ou message. |
+| **Combien ?** | Pas de budget pour un abonnement. |
+| **Pourquoi ?** | Gagner le temps passé au téléphone. |
 
 À noter : « pas d'abonnement » ne veut pas dire « zéro coût ». Il reste un nom de domaine, d'éventuelles limites d'un hébergement gratuit et des frais par transaction si le paiement se fait en ligne.
 
