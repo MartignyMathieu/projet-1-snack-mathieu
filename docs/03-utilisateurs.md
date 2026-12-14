@@ -7,7 +7,7 @@
 - **Qui :** 45 ans, gérant de Snack-ti-payet, travaille seul.
 - **Contexte :** sur son téléphone, entre deux préparations, de 9 h à 11 h 30 puis de 16 h à 19 h.
 - **Objectifs :** recevoir les commandes sans décrocher, savoir combien de barquettes préparer, marquer un plat épuisé en un geste.
-- **Frustrations :** le téléphone sonne pendant qu'il cuisine ; il note les commandes à la main ; certaines barquettes ne sont jamais retirées.
+- **Frustrations :** les appels pendant qu'il cuisine ; il note les commandes à la main ; certaines barquettes ne sont jamais retirées.
 - **Rapport au numérique :** utilise Facebook et Instagram pour son snack, pas d'outil de gestion. Smartphone uniquement.
 - **Une phrase :** « Je veux cuisiner, pas répondre au téléphone. »
 
@@ -33,8 +33,8 @@
 
 | | |
 | --- | --- |
-| **Pense** « Pourvu que je n'oublie pas une commande. » | **Voit** Son téléphone qui s'allume pendant qu'il cuisine, des clients qui attendent au comptoir. |
-| **Dit** « Je ne veux plus que mon téléphone sonne. » | **Fait** Note les commandes sur un papier, rappelle les clients quand un plat est épuisé. |
+| **Pense** « Pourvu que je n'oublie pas une commande. » | **Voit** Les appels qui l'interrompent pendant qu'il cuisine, des clients qui attendent au comptoir. |
+| **Dit** « Je ne veux plus d'appels pour les commandes. » | **Fait** Note les commandes sur un papier, rappelle les clients quand un plat est épuisé. |
 
 ## Parcours client : Sarah
 

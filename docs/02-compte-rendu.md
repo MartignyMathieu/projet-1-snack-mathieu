@@ -15,7 +15,7 @@
 
 ### Le problème
 
-- Il ne veut plus que son téléphone sonne pour les commandes.
+- Il ne veut plus recevoir d'appels pour les commandes.
 
 ### Ce que l'application doit faire
 
@@ -29,7 +29,7 @@
 ### Contraintes
 
 - Paiement uniquement en espèces, au retrait de la barquette. Pas de paiement en ligne.
-- Budget : 400 € en une seule fois, puis plus aucun paiement.
+- Budget : 400 € en une seule fois, si possible sans frais d'hébergement. C'est un outil pour lui, pas un site vitrine.
 - Mise en service le plus vite possible.
 
 ## Décisions prises
@@ -40,8 +40,8 @@
 
 ## Points à éclaircir
 
-- **Budget :** un nom de domaine et certains hébergements se paient chaque année. Cela contredit « plus aucun paiement après 400 € ».
-- **Notifications :** comment le gérant sera-t-il prévenu d'une commande sans que son téléphone sonne ?
+- **Mise en ligne :** les clients commandent depuis Facebook et Instagram, donc l'application doit être accessible sur Internet. Il faut une solution gratuite, sans abonnement ni nom de domaine payant.
+- **Notifications :** les appels disparaissent, mais comment veut-il être prévenu d'une nouvelle commande (notification, son, simple liste à consulter) ?
 - **Créneau du soir :** de 18 h à 21 h, vend-il seulement les invendus du midi, ou aussi des plats commandés ?
 - **Commandes non retirées :** sans paiement à l'avance, que fait-il d'une barquette commandée mais jamais récupérée ?
 - **Données des clients :** nom, prénom et téléphone sont des données personnelles (RGPD). Il faudra informer les clients et prévoir une durée de conservation.
