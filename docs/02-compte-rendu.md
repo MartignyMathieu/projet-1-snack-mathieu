@@ -2,7 +2,7 @@
 
 **Projet :** application de commande pour Snack-ti-payet
 **Date :** 14 décembre 2026
-**Participants :** le gérant de Snack-ti-payet (client), la classe, le formateur
+**Participants :** le gérant de Snack-ti-payet (client)
 
 ## Ce que le client a dit
 
