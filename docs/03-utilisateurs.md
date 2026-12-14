@@ -23,10 +23,10 @@
 ### 3. Gilbert, l'habitué du quartier
 
 - **Qui :** 67 ans, retraité, client fidèle du vendredi pour le carri poisson.
-- **Contexte :** découvre l'application sur Facebook, commande depuis chez lui le matin.
+- **Contexte :** scanne le QR code au comptoir, puis commande depuis chez lui le matin.
 - **Objectifs :** réserver son carri poisson avant qu'il n'y en ait plus, payer en espèces comme d'habitude.
 - **Frustrations :** les applications compliquées ; les textes trop petits ; ne veut pas créer de compte.
-- **Rapport au numérique :** peu à l'aise, utilise surtout Facebook sur son téléphone.
+- **Rapport au numérique :** peu à l'aise, utilise son téléphone surtout pour appeler et pour Facebook.
 - **Une phrase :** « Moi je veux juste mon carri poisson le vendredi. »
 
 ## Carte d'empathie : Jérôme, le gérant
@@ -40,7 +40,7 @@
 
 | Étape | Ce qu'elle ressent | Ce qui peut bloquer |
 | --- | --- | --- |
-| 1. Voir le QR code sur Facebook | Curieuse | Le lien est noyé parmi les publications |
+| 1. Scanner le QR code | Curieuse | QR code mal placé ou introuvable |
 | 2. Choisir ses barquettes | Pressée | Photos lentes à charger, plat épuisé non signalé |
 | 3. Saisir nom, prénom, téléphone | Méfiante | Doit-elle créer un compte ? Que deviennent ses données ? |
 | 4. Recevoir la confirmation | Rassurée | Aucune confirmation : elle ne sait pas si c'est pris |

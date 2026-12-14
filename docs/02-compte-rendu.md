@@ -25,7 +25,7 @@
 - Le gérant indique lui-même quand une barquette n'est plus en stock.
 - À chaque commande, il voit le nom, le prénom et le numéro de téléphone du client.
 - Commandes ouvertes de 9 h à 11 h 30 pour le midi, et de 16 h à 19 h pour le soir.
-- QR code partagé sur Facebook et Instagram. Le gérant ne sait pas encore où le placer dans le snack.
+- Les clients commandent en scannant un QR code. Il pourra aussi être partagé sur Facebook et Instagram. Le gérant ne sait pas encore où le placer dans le snack.
 
 ### Contraintes
 
@@ -37,11 +37,12 @@
 
 - Pas de paiement en ligne : le client paie en espèces au snack.
 - Le gérant gère seul les fiches repas et les ruptures de stock.
-- La diffusion du QR code passe d'abord par Facebook et Instagram.
+- Les clients accèdent à l'application par un QR code.
 
 ## Points à éclaircir
 
-- **Mise en ligne :** les clients commandent depuis Facebook et Instagram, donc l'application doit être accessible sur Internet. Il faut une solution gratuite, sans abonnement ni nom de domaine payant.
+- **Emplacement du QR code :** où le placer (comptoir, vitrine, barquettes, réseaux sociaux) ?
+- **Mise en ligne :** les clients scannent le QR code depuis leur téléphone, donc l'application doit être accessible sur Internet. Il faut une solution gratuite, sans abonnement ni nom de domaine payant.
 - **Notifications :** les appels disparaissent, mais comment veut-il être prévenu d'une nouvelle commande (notification, son, simple liste à consulter) ?
 - **Créneau du soir :** de 16 h à 21 h, vend-il seulement les invendus du midi, ou aussi des plats commandés ?
 - **Commandes non retirées :** sans paiement à l'avance, que fait-il d'une barquette commandée mais jamais récupérée ?
