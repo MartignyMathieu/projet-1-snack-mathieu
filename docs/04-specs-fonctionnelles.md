@@ -149,7 +149,7 @@ Quand le gérant la marque retirée et payée
 Alors elle quitte la liste des commandes à remettre
 ```
 
-## 4. Backlog MoSCoW
+## 4. Backlog
 
 | ID | User story | Priorité |
 | --- | --- | --- |
