@@ -2,9 +2,9 @@
 
 ## 1. Lien Figma
 
-**Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette MVP](https://www.figma.com/design/r9oPIWnhIgVAdGJdIqhkbY)
+**Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette V3](https://www.figma.com/design/l1SQgoyCKsEj1qVx5ybSY4)
 
-Deux parcours se lancent en mode Présentation : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients de la maquette sont des exemples fictifs.
+Deux parcours se lancent depuis l'onglet Prototype : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients sont des exemples fictifs. Les cases « Photo » attendent les vraies photos du snack.
 
 ## 2. Schéma d'enchaînement des écrans
 
@@ -13,13 +13,19 @@ flowchart TD
     QR(["Scan du QR code"]) --> E1
 
     subgraph client["Parcours client"]
-        E1["E1 · Carte du jour"]
+        E1["E1 · Menu du jour"]
+        E1b["E1b · Plat ajouté"]
         E2["E2 · Ma commande"]
         E3["E3 · Vos coordonnées"]
         E4["E4 · Récapitulatif"]
         E5["E5 · Confirmation"]
         E6["E6 · Commandes fermées"]
+        E7["E7 · Mentions légales"]
+        E1 -- "+ Ajouter" --> E1b
         E1 -- "Voir ma commande" --> E2
+        E1b -- "Voir ma commande" --> E2
+        E1 -- "Mentions légales" --> E7
+        E7 -- "Menu" --> E1
         E2 -- "Continuer" --> E3
         E2 -- "Menu" --> E1
         E3 -- "Vérifier ma commande" --> E4
@@ -35,12 +41,15 @@ flowchart TD
         G1["G1 · Connexion"]
         G2["G2 · Commandes du service"]
         G3["G3 · Ma carte"]
-        G4["G4 · Fiche repas"]
+        G4["G4 · Modifier un plat"]
+        G5["G5 · Ajouter un plat"]
         G1 -- "Se connecter" --> G2
         G2 -- "Onglet Carte" --> G3
         G3 -- "Onglet Commandes" --> G2
-        G3 -- "Ajouter ou modifier" --> G4
+        G3 -- "Modifier" --> G4
+        G3 -- "+ Ajouter un plat" --> G5
         G4 -- "Enregistrer" --> G3
+        G5 -- "Ajouter à la carte" --> G3
     end
 ```
 
@@ -48,27 +57,33 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **E1 · Carte du jour** | Photo d'ambiance, horaires de commande, menu du jour : pour chaque plat, photo, nom, description, allergènes, prix et bouton « + Ajouter ». Photo en noir et blanc et mention « Épuisé » pour un plat épuisé. Bouton fixe « Voir ma commande » en bas. | US01, US02, US03 |
-| **E2 · Ma commande** | Plats choisis avec miniature et quantité (– / +), total, rappel « Paiement en espèces, au retrait », bouton « Continuer ». | US04 |
-| **E3 · Vos coordonnées** | Champs nom, prénom, téléphone, phrase sur l'usage des données, bouton « Vérifier ma commande ». | US05 |
-| **E4 · Récapitulatif** | Dernière étape avant l'envoi : plats et total, coordonnées, retrait (quand, où, paiement), liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
-| **E5 · Confirmation** | « Mèsi ! », commande enregistrée, récapitulatif, total à payer en espèces, heure de retrait. | US06 |
-| **E6 · Commandes fermées** | Message avec l'heure de réouverture des commandes, bouton « Voir le menu ». | US06 |
+| **E1 · Menu du jour** | Nom du snack, ticket des horaires et du paiement, une étiquette par plat (photo, nom, prix, description, allergènes, bouton « + Ajouter »). Tampon « Épuisé » pour un plat épuisé. Lien vers les mentions légales. Bouton fixe « Voir ma commande ». | US01, US02, US03 |
+| **E1b · Plat ajouté** | Le bouton du plat devient vert « ✓ Ajouté à la commande (1) » et la barre du bas se met à jour. | US04 |
+| **E2 · Ma commande** | Ticket de commande : plats, quantités (– / +), total. Rappel « Paiement en espèces, au retrait ». | US04 |
+| **E3 · Vos coordonnées** | Nom, prénom, téléphone avec exemple de saisie, phrase sur l'usage des données. | US05 |
+| **E4 · Récapitulatif** | Ticket complet avant l'envoi : plats et total, coordonnées, retrait, liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
+| **E5 · Confirmation** | « Mèsi ! », grand numéro de commande à donner au comptoir, total à payer, heure de retrait. | US06 |
+| **E6 · Commandes fermées** | Horaires de commande et prochaine ouverture. | US06 |
+| **E7 · Mentions légales** | Éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
-| **G2 · Commandes du service** | Onglets « Commandes » et « Carte ». Liste des commandes, de la plus ancienne à la plus récente : heure, nom, prénom, téléphone, barquettes, total. | US10 |
-| **G3 · Ma carte** | Liste des fiches avec interrupteur « Disponible / Épuisé », bouton « Ajouter une barquette ». | US08, US09 |
-| **G4 · Fiche repas** | Photo, nom, description, prix, cases des allergènes, boutons « Enregistrer » et « Retirer de la carte ». | US08 |
+| **G2 · Commandes du service** | Onglets, ticket « À préparer » avec le total par plat, puis les commandes avec heure, nom, téléphone et plats. | US10, US11 |
+| **G3 · Ma carte** | Une ligne par plat avec interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
+| **G4 · Modifier un plat** | Photo, nom, description, prix, allergènes obligatoires, lien « Retirer ce plat de la carte ». | US08 |
+| **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
 
-## 4. États à prévoir dans Figma
+## 4. États et variantes
 
-| Écran | États |
+| Cadre Figma | Ce qu'il montre |
 | --- | --- |
-| E1 | Carte normale, barquette épuisée, toutes les barquettes épuisées |
-| E2 | Commande vide |
-| E3 | Champ manquant, numéro de téléphone invalide |
-| E4 | Plat devenu épuisé entre-temps : la commande ne peut pas être confirmée |
-| G2 | Aucune commande pour ce service |
-| G4 | Fiche refusée : allergènes non renseignés |
+| État · E2 commande vide | Ticket vide, bouton « Continuer » désactivé |
+| État · E3 numéro invalide | Champ en rouge et message « il manque 2 chiffres » avec un exemple |
+| État · E4 plat épuisé entre-temps | Plat barré, message d'explication, confirmation bloquée |
+| État · G2 aucune commande | Message avant l'ouverture des commandes |
+| État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle · 10:15 », sans appel ni sonnerie |
+| État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |
+| E1 et E5 · petit écran 360 px | Mise en page adaptée aux téléphones Android étroits |
+| G2 · tablette 820 px | Deux colonnes : « À préparer » à gauche, commandes à droite |
+| Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
 ## 5. Charte graphique : « Barquette et ticket » (version 3)
 
