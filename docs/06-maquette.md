@@ -1,8 +1,8 @@
-# Maquette : Snack-ti-payet
+# Maquette : Snack Ti-Payet
 
 ## 1. Lien Figma
 
-**Maquette et prototype cliquable :** [Snack-ti-payet – Maquette MVP](https://www.figma.com/design/r9oPIWnhIgVAdGJdIqhkbY)
+**Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette MVP](https://www.figma.com/design/r9oPIWnhIgVAdGJdIqhkbY)
 
 Deux parcours se lancent en mode Présentation : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients de la maquette sont des exemples fictifs.
 

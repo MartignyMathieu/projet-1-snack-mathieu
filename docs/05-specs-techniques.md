@@ -1,4 +1,4 @@
-# Spécifications techniques : Snack-ti-payet
+# Spécifications techniques : Snack Ti-Payet
 
 ## 1. Schéma d'architecture
 

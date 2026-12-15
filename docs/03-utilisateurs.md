@@ -1,10 +1,10 @@
-# Utilisateurs : Snack-ti-payet
+# Utilisateurs : Snack Ti-Payet
 
 ## Personas
 
 ### 1. Jérôme, le gérant
 
-- **Qui :** 45 ans, gérant de Snack-ti-payet, travaille seul.
+- **Qui :** 45 ans, gérant de Snack Ti-Payet, travaille seul.
 - **Contexte :** sur son téléphone, entre deux préparations, de 10 h à 14 h puis de 18 h à 21 h.
 - **Objectifs :** recevoir les commandes sans décrocher, savoir combien de barquettes préparer, marquer un plat épuisé en un geste.
 - **Frustrations :** les appels pendant qu'il cuisine ; il note les commandes à la main ; certaines barquettes ne sont jamais retirées.

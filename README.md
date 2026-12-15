@@ -1,4 +1,4 @@
-# Projet 1 : application de commande pour Snack-ti-payet
+# Projet 1 : application de commande pour Snack Ti-Payet
 
 Analyse des besoins et maquettage d'une application de commande par QR code pour un snack traiteur.
 

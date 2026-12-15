@@ -1,8 +1,8 @@
 # Compte rendu : réunion client 2
 
-**Projet :** application de commande pour Snack-ti-payet
+**Projet :** application de commande pour Snack Ti-Payet
 **Date :** 14 décembre 2026
-**Participant :** le gérant de Snack-ti-payet
+**Participant :** le gérant de Snack Ti-Payet
 
 ## Ce que le client a dit
 

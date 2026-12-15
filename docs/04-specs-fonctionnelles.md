@@ -1,4 +1,4 @@
-# Spécifications fonctionnelles : Snack-ti-payet
+# Spécifications fonctionnelles : Snack Ti-Payet
 
 ## 1. Diagramme de cas d'utilisation
 
@@ -7,7 +7,7 @@ flowchart LR
     client["🧍 Client"]
     gerant["🧍 Gérant"]
 
-    subgraph app["Application de commande Snack-ti-payet"]
+    subgraph app["Application de commande Snack Ti-Payet"]
         direction TB
         UC1(["Consulter la carte"])
         UC2(["Passer une commande"])
