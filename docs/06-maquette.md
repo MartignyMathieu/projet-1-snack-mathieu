@@ -70,40 +70,57 @@ flowchart TD
 | G2 | Aucune commande pour ce service |
 | G4 | Fiche refusée : allergènes non renseignés |
 
-## 5. Charte graphique (version 2, après la démo)
+## 5. Charte graphique : « Barquette et ticket » (version 3)
 
-Retours du formateur : accessibilité RGAA à revoir, couleurs trop sombres, rendu trop « généré par IA ». La charte passe sur un fond clair. L'univers réunionnais reste, mais par des touches réelles plutôt que des effets.
+Retours après la démo : textes trop petits, couleurs trop sombres, rendu trop « IA », accessibilité RGAA à revoir. La nouvelle direction part de deux objets du quotidien d'un snack réunionnais : la barquette à emporter et le ticket de commande.
 
-| Élément | Choix | Contraste |
+### Idée
+
+- **Le fond est en papier kraft**, comme le sac ou le couvercle de la barquette.
+- **Chaque plat est une étiquette** posée sur le kraft : nom en gros, prix en gros, petite photo.
+- **La commande est un ticket de caisse** blanc, avec bords découpés en dents de scie, lignes en pointillés et chiffres alignés.
+- **La confirmation affiche un grand numéro de commande** (« N° 27 »), comme le ticket qu'on garde pour récupérer sa barquette.
+- **La frise de lambrequins** reste la seule touche décorative, en haut des écrans.
+
+### Couleurs
+
+| Élément | Couleur | Contraste |
 | --- | --- | --- |
-| Fond | Crème `#FBF6EE`, cartes blanches `#FFFFFF` | – |
-| Texte principal | Brun `#2B1D14` | 15,2 : 1 sur crème |
-| Texte secondaire | Brun clair `#6B5646` | 6,4 : 1 sur crème |
-| Bouton principal | Rouille volcanique `#9A3412`, texte blanc | 7,3 : 1 |
-| Prix et liens | Rouille `#9A3412` | 6,8 : 1 sur crème |
-| Disponible, confirmation | Lagon `#0F766E` | 5,5 : 1 sur blanc |
-| Erreur | Rouge `#B42318`, toujours avec un texte | 6,6 : 1 sur blanc |
-| Bordure des champs | `#8C7A6B` | 4,1 : 1 sur blanc |
-| Curcuma `#E8A33D` | Décor seulement (frise, fonds de pastilles avec texte brun), jamais pour du texte | 2 : 1, insuffisant pour du texte |
-| Polices | Fraunces pour les titres, Manrope pour les textes : 16 px pour le texte courant, 14 px minimum | – |
-| Format | Téléphone 390 × 844 px, vérifié aussi à 360 px | – |
+| Fond kraft | `#D9BF94` | – |
+| Ticket et étiquettes | Blanc cassé `#FFFCF5` | – |
+| Texte principal, bouton principal | Encre `#231A12` (texte blanc sur le bouton) | 16,7 : 1 sur ticket, 9,6 : 1 sur kraft |
+| Texte secondaire | `#5E4B3A` sur ticket, `#4A3A2B` sur kraft | 8,1 : 1 et 6,1 : 1 |
+| Étiquette « prix » et mise en avant | Jaune `#F2C14E`, texte encre | 10,2 : 1 |
+| Disponible, confirmation | Vert `#0F6B4F` | 6,3 : 1 |
+| Erreur, « Épuisé » en tampon | Rouge `#B42318`, toujours avec un texte | 6,4 : 1 |
+| Pointillés et bordures des champs | `#8A7560` | 4,3 : 1 |
 
-Pour un rendu moins « IA » :
+### Typographie
 
-- Utiliser les vraies photos des barquettes du snack, prises au téléphone sur le comptoir, à la place des photos générées.
-- Reprendre le vrai nom, le logo ou l'enseigne du snack, et les vrais textes du gérant.
-- Retirer les effets décoratifs : dégradé sur la photo d'accueil, petites majuscules espacées, titres en italique.
-- Garder une seule touche réunionnaise discrète : la frise de lambrequins.
+| Usage | Police | Taille |
+| --- | --- | --- |
+| Titres d'écran | Archivo Black | 36 à 40 px |
+| Nom des plats | Archivo, gras | 24 px |
+| Prix, quantités, total, numéro de commande | Space Mono, gras | 24 px ; 72 px pour le numéro de commande |
+| Texte courant | Archivo | 18 px |
+| Libellés, allergènes, heures | Archivo | 16 px minimum, jamais en dessous |
+| Boutons | Archivo, gras | 18 px, bouton de 60 px de haut |
+
+Plus aucune petite majuscule espacée, plus de dégradé ni de titre en italique.
+
+### Photos
+
+Les vraies photos des barquettes du snack, prises au téléphone sur le comptoir, remplacent les photos générées. Elles restent petites, dans l'étiquette du plat : c'est le nom et le prix qui priment.
 
 ## 6. Accessibilité (RGAA 4.1)
 
 | Critère RGAA | Problème dans la version 1 | Correction |
 | --- | --- | --- |
-| 3.2 Contraste des textes | Textes de 11 px en couleur secondaire, difficiles à lire | Texte courant à 16 px, 14 px minimum, contrastes du tableau ci-dessus |
-| 3.3 Contraste des composants | Bordure des champs à 1,4 : 1, interrupteur « Épuisé » peu visible | Bordure `#8C7A6B` à 4,1 : 1, interrupteur avec contour et libellé |
+| 3.2 Contraste des textes | Textes de 11 px en couleur secondaire, difficiles à lire | Texte courant à 18 px, 16 px minimum, contrastes du tableau ci-dessus |
+| 3.3 Contraste des composants | Bordure des champs à 1,4 : 1, interrupteur « Épuisé » peu visible | Bordure `#8A7560` à 4,3 : 1, interrupteur avec contour et libellé |
 | 3.1 Information par la couleur | « Disponible / Épuisé » repose surtout sur la couleur | Libellé texte « Disponible » ou « Épuisé » à côté de chaque interrupteur, en plus de la photo en noir et blanc |
 | 1.1 et 1.3 Images | Photos sans alternative | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet servi avec riz et grains » ; photos décoratives ignorées |
-| 11.1 et 11.2 Formulaires | Libellés en petites majuscules | Libellés visibles en minuscules, 15 px, reliés à leur champ |
+| 11.1 et 11.2 Formulaires | Libellés en petites majuscules | Libellés visibles en minuscules, 16 px, reliés à leur champ |
 | 11.10 et 11.11 Erreurs | – | Message d'erreur sous le champ, en texte, avec un exemple de saisie correcte |
 | 10.7 Prise de focus | Non prévu | Contour de focus visible de 3 px sur les boutons, liens et champs |
 | 10.4 Zoom | Non vérifié | Texte lisible à 200 % sans perte d'information |
