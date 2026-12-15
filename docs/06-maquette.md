@@ -15,16 +15,20 @@ flowchart TD
     subgraph client["Parcours client"]
         E1["E1 · Carte du jour"]
         E2["E2 · Ma commande"]
-        E3["E3 · Mes coordonnées"]
-        E4["E4 · Confirmation"]
-        E5["E5 · Commandes fermées"]
-        E1 -- "Ajouter des barquettes" --> E2
+        E3["E3 · Vos coordonnées"]
+        E4["E4 · Récapitulatif"]
+        E5["E5 · Confirmation"]
+        E6["E6 · Commandes fermées"]
+        E1 -- "Voir ma commande" --> E2
         E2 -- "Continuer" --> E3
-        E2 -- "Modifier" --> E1
-        E3 -- "Valider la commande" --> E4
-        E3 -- "Hors horaires" --> E5
-        E4 -- "Retour à la carte" --> E1
-        E5 -- "Retour à la carte" --> E1
+        E2 -- "Menu" --> E1
+        E3 -- "Vérifier ma commande" --> E4
+        E3 -- "Hors horaires" --> E6
+        E4 -- "Confirmer la commande" --> E5
+        E4 -- "Modifier les plats" --> E2
+        E4 -- "Modifier les coordonnées" --> E3
+        E5 -- "Retour au menu" --> E1
+        E6 -- "Voir le menu" --> E1
     end
 
     subgraph gerant["Parcours gérant"]
@@ -44,11 +48,12 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **E1 · Carte du jour** | Nom du snack, horaires de commande, une carte par barquette : photo, nom, prix, description, allergènes, bouton « + ». Mention « Épuisé » à la place du bouton. Barre « Voir ma commande (3) – 24 € » en bas. | US01, US02, US03 |
-| **E2 · Ma commande** | Liste des barquettes choisies avec quantité (– / +), total, rappel « Paiement en espèces au retrait », bouton « Continuer ». | US04 |
-| **E3 · Mes coordonnées** | Champs nom, prénom, téléphone, phrase sur l'usage des données, bouton « Valider la commande ». | US05 |
-| **E4 · Confirmation** | Message « Commande enregistrée », récapitulatif, total à payer en espèces, heure de retrait. | US06 |
-| **E5 · Commandes fermées** | Message avec l'heure de réouverture des commandes. La carte reste consultable. | US06 |
+| **E1 · Carte du jour** | Photo d'ambiance, horaires de commande, menu du jour : pour chaque plat, photo, nom, description, allergènes, prix et bouton « + Ajouter ». Photo en noir et blanc et mention « Épuisé » pour un plat épuisé. Bouton fixe « Voir ma commande » en bas. | US01, US02, US03 |
+| **E2 · Ma commande** | Plats choisis avec miniature et quantité (– / +), total, rappel « Paiement en espèces, au retrait », bouton « Continuer ». | US04 |
+| **E3 · Vos coordonnées** | Champs nom, prénom, téléphone, phrase sur l'usage des données, bouton « Vérifier ma commande ». | US05 |
+| **E4 · Récapitulatif** | Dernière étape avant l'envoi : plats et total, coordonnées, retrait (quand, où, paiement), liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
+| **E5 · Confirmation** | « Mèsi ! », commande enregistrée, récapitulatif, total à payer en espèces, heure de retrait. | US06 |
+| **E6 · Commandes fermées** | Message avec l'heure de réouverture des commandes, bouton « Voir le menu ». | US06 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
 | **G2 · Commandes du service** | Onglets « Commandes » et « Carte ». Liste des commandes, de la plus ancienne à la plus récente : heure, nom, prénom, téléphone, barquettes, total. | US10 |
 | **G3 · Ma carte** | Liste des fiches avec interrupteur « Disponible / Épuisé », bouton « Ajouter une barquette ». | US08, US09 |
@@ -61,6 +66,7 @@ flowchart TD
 | E1 | Carte normale, barquette épuisée, toutes les barquettes épuisées |
 | E2 | Commande vide |
 | E3 | Champ manquant, numéro de téléphone invalide |
+| E4 | Plat devenu épuisé entre-temps : la commande ne peut pas être confirmée |
 | G2 | Aucune commande pour ce service |
 | G4 | Fiche refusée : allergènes non renseignés |
 
