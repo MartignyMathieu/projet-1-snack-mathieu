@@ -22,16 +22,16 @@ flowchart LR
 
     client --- UC1
     client --- UC2
-    UC2 -. "«include»" .-> UC3
-    UC2 -. "«include»" .-> UC4
+    UC2 -.->|«include»| UC3
+    UC2 -.->|«include»| UC4
 
     gerant --- UC6
     gerant --- UC7
     gerant --- UC8
-    UC6 -. "«include»" .-> UC5
-    UC7 -. "«include»" .-> UC5
-    UC8 -. "«include»" .-> UC5
-    UC9 -. "«extend»" .-> UC8
+    UC6 -.->|«include»| UC5
+    UC7 -.->|«include»| UC5
+    UC8 -.->|«include»| UC5
+    UC9 -.->|«extend»| UC8
 ```
 
 Le cadre est l'application. Les acteurs restent dehors. «include» : étape obligatoire ; «extend» : étape optionnelle.
