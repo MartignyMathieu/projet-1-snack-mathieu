@@ -165,6 +165,7 @@ Alors elle quitte la liste des commandes à remettre
 | US10 | Voir la liste des commandes | Must |
 | US11 | Voir le total à préparer par plat | Should |
 | US12 | Marquer une commande retirée | Should |
+| – | Paiement en ligne | Won't : paiement en espèces uniquement |
 
 ## 5. Story map
 
