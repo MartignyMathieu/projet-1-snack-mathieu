@@ -64,16 +64,21 @@ flowchart TD
 | G2 | Aucune commande pour ce service |
 | G4 | Fiche refusée : allergènes non renseignés |
 
-## 5. Charte proposée
+## 5. Charte graphique
+
+L'univers s'inspire de La Réunion : la pierre volcanique, le curcuma des carris, le lagon et les lambrequins des cases créoles.
 
 | Élément | Choix |
 | --- | --- |
-| Couleur principale | Orange curcuma `#C2410C`, pour les boutons d'action |
-| Couleur secondaire | Vert feuille `#166534`, pour « Disponible » et les confirmations |
-| Erreur | Rouge `#B91C1C`, toujours accompagné d'un texte |
-| Fond et texte | Fond crème `#FFF8F0`, texte `#1F2937` |
-| Police | Une police lisible sans empattement, par exemple Inter : 16 px minimum pour le texte |
-| Boutons | Au moins 44 px de haut, coins arrondis de 12 px |
+| Fond | Brun volcanique `#17120E`, cartes `#231B15` |
+| Couleur principale | Curcuma `#E8A33D`, pour les boutons d'action et les prix |
+| Couleur secondaire | Lagon `#3FB8AF`, pour « Disponible » et la confirmation |
+| Erreur | Piment `#E0533D`, toujours accompagné d'un texte |
+| Texte | Crème `#F6EBDD`, texte secondaire `#B8A894` |
+| Polices | Fraunces pour les titres et les prix, Manrope pour les textes : 14 px minimum |
+| Signature | Frise de lambrequins en haut de chaque écran, « Mèsi ! » à la confirmation |
+| Photos | Grandes photos des plats sur la carte, miniatures dans la commande et l'espace gérant |
+| Boutons | 56 px de haut, coins arrondis de 16 px |
 | Format | Téléphone, 390 × 844 px |
 
-Le logo et les vraies photos des barquettes restent à fournir par le client. En attendant, la maquette utilise des images de remplacement.
+Les photos de la maquette ont été générées pour l'illustration. Elles seront remplacées par les vraies photos des plats du snack, comme le logo.
