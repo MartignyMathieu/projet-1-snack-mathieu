@@ -169,14 +169,26 @@ Alors elle quitte la liste des commandes à remettre
 
 ## 5. Story map
 
-| | Découvrir | Choisir | Commander | Préparer | Remettre |
-| --- | --- | --- | --- | --- | --- |
-| **Qui** | Client | Client | Client | Gérant | Gérant |
-| **MVP** | US01 Voir la carte | US02 Allergènes · US03 Épuisé | US04 Composer · US05 Coordonnées · US06 Confirmation | US07 Connexion · US08 Fiches · US09 Stock · US10 Liste | – |
-| *— ligne de coupe du MVP —* | | | | | |
-| **Version 2** | | | | US11 Total par plat | US12 Retirée et payée |
+Les étapes du parcours se lisent de gauche à droite. Sous chaque étape, les user stories sont rangées de la plus importante à la moins importante.
 
-Le MVP permet déjà de commander sans appeler et de gérer seul la carte et le stock.
+```
+DÉCOUVRIR             CHOISIR               COMMANDER             PRÉPARER              REMETTRE
+(client)              (client)              (client)              (gérant)              (gérant)
+────────────────────────────────────────────────────────────────────────────────────────────────────
+
+US01 Voir la carte    US02 Allergènes       US04 Composer         US07 Connexion
+                      US03 Épuisé           US05 Coordonnées      US08 Fiches repas
+                                            US06 Confirmation     US09 Stock
+                                                                  US10 Liste
+
+------------------------------------- ✂ ligne de coupe du MVP --------------------------------------
+
+                                                                  US11 Total par plat   US12 Retirée
+```
+
+**Au-dessus de la ligne de coupe : le MVP.** Le client commande sans appeler, le gérant reçoit les commandes et gère seul sa carte et son stock.
+
+**En dessous : la version 2.** Utile, mais l'application fonctionne sans. Au début, le gérant remet la barquette et encaisse sans passer par l'application.
 
 ## 6. Règles de gestion
 
