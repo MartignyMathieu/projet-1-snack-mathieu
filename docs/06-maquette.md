@@ -2,9 +2,9 @@
 
 ## 1. Lien Figma
 
-**Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette V3](https://www.figma.com/design/l1SQgoyCKsEj1qVx5ybSY4)
+**Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette Ardoise](https://www.figma.com/design/Ac6C2EF7f0sGrpNbOsGhy4)
 
-Deux parcours se lancent depuis l'onglet Prototype : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients sont des exemples fictifs. Les cases « Photo » attendent les vraies photos du snack.
+Deux parcours se lancent depuis l'onglet Prototype : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients sont des exemples fictifs. Le menu n'a pas de photos : comme sur l'ardoise du snack, ce sont les noms et les prix qui priment.
 
 ## 2. Schéma d'enchaînement des écrans
 
@@ -57,83 +57,82 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **E1 · Menu du jour** | Nom du snack, ticket des horaires et du paiement, une étiquette par plat (photo, nom, prix, description, allergènes, bouton « + Ajouter »). Tampon « Épuisé » pour un plat épuisé. Lien vers les mentions légales. Bouton fixe « Voir ma commande ». | US01, US02, US03 |
-| **E1b · Plat ajouté** | Le bouton du plat devient vert « ✓ Ajouté à la commande (1) » et la barre du bas se met à jour. | US04 |
-| **E2 · Ma commande** | Ticket de commande : plats, quantités (– / +), total. Rappel « Paiement en espèces, au retrait ». | US04 |
+| **E1 · Menu du jour** | Nom du snack écrit à la main, carte des horaires et du paiement, puis l'ardoise du menu : pour chaque plat, nom et prix à la craie, description, allergènes, bouton « + Ajouter ». Un plat épuisé est barré avec « Épuisé aujourd'hui ! ». Lien vers les mentions légales. Bouton fixe « Voir ma commande ». | US01, US02, US03 |
+| **E1b · Plat ajouté** | Le bouton du plat devient jaune craie « ✓ Ajouté à la commande (1) » et la barre du bas se met à jour. | US04 |
+| **E2 · Ma commande** | Plats, quantités (– / +), total. Rappel « Paiement en espèces, au retrait ». | US04 |
 | **E3 · Vos coordonnées** | Nom, prénom, téléphone avec exemple de saisie, phrase sur l'usage des données. | US05 |
-| **E4 · Récapitulatif** | Ticket complet avant l'envoi : plats et total, coordonnées, retrait, liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
-| **E5 · Confirmation** | « Mèsi ! », grand numéro de commande à donner au comptoir, total à payer, heure de retrait. | US06 |
-| **E6 · Commandes fermées** | Horaires de commande et prochaine ouverture. | US06 |
+| **E4 · Récapitulatif** | Récapitulatif complet avant l'envoi : plats et total, coordonnées, retrait, liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
+| **E5 · Confirmation** | Ardoise avec « Mèsi ! », grand numéro de commande à la craie à donner au comptoir, total à payer, heure de retrait. | US06 |
+| **E6 · Commandes fermées** | Ardoise des horaires de commande et prochaine ouverture. | US06 |
 | **E7 · Mentions légales** | Éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
-| **G2 · Commandes du service** | Onglets, ticket « À préparer » avec le total par plat, puis les commandes avec heure, nom, téléphone et plats. | US10, US11 |
+| **G2 · Commandes du service** | Onglets, ardoise « À préparer » avec le total par plat, puis les commandes avec heure, nom, téléphone et plats. | US10, US11 |
 | **G3 · Ma carte** | Une ligne par plat avec interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
-| **G4 · Modifier un plat** | Photo, nom, description, prix, allergènes obligatoires, lien « Retirer ce plat de la carte ». | US08 |
+| **G4 · Modifier un plat** | Nom, description, prix, photo facultative, allergènes obligatoires, lien « Retirer ce plat de la carte ». | US08 |
 | **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
 
 ## 4. États et variantes
 
 | Cadre Figma | Ce qu'il montre |
 | --- | --- |
-| État · E2 commande vide | Ticket vide, bouton « Continuer » désactivé |
+| État · E2 commande vide | Commande vide, bouton « Continuer » désactivé |
 | État · E3 numéro invalide | Champ en rouge et message « il manque 2 chiffres » avec un exemple |
 | État · E4 plat épuisé entre-temps | Plat barré, message d'explication, confirmation bloquée |
 | État · G2 aucune commande | Message avant l'ouverture des commandes |
-| État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle · 10:15 », sans appel ni sonnerie |
+| État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle commande · 10:15 », sans appel ni sonnerie |
 | État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |
 | E1 et E5 · petit écran 360 px | Mise en page adaptée aux téléphones Android étroits |
-| G2 · tablette 820 px | Deux colonnes : « À préparer » à gauche, commandes à droite |
+| G2 · tablette 820 px | Deux colonnes : ardoise « À préparer » à gauche, commandes à droite |
 | Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
-## 5. Charte graphique : « Barquette et ticket » (version 3)
+## 5. Charte graphique : « L'ardoise du snack »
 
-Retours après la démo : textes trop petits, couleurs trop sombres, rendu trop « IA », accessibilité RGAA à revoir. La nouvelle direction part de deux objets du quotidien d'un snack réunionnais : la barquette à emporter et le ticket de commande.
+Retours sur les versions précédentes : textes trop petits, couleurs trop sombres, rendu trop « IA », accessibilité RGAA à revoir. Cette direction reprend l'ardoise écrite à la main au-dessus du comptoir des snacks réunionnais.
 
 ### Idée
 
-- **Le fond est en papier kraft**, comme le sac ou le couvercle de la barquette.
-- **Chaque plat est une étiquette** posée sur le kraft : nom en gros, prix en gros, petite photo.
-- **La commande est un ticket de caisse** blanc, avec bords découpés en dents de scie, lignes en pointillés et chiffres alignés.
-- **La confirmation affiche un grand numéro de commande** (« N° 27 »), comme le ticket qu'on garde pour récupérer sa barquette.
-- **La frise de lambrequins** reste la seule touche décorative, en haut des écrans.
+- **Le fond est clair**, comme le mur peint d'une case.
+- **Le menu est écrit à la craie sur une ardoise** encadrée de bois : noms des plats et prix en grosses lettres manuscrites.
+- **Un plat épuisé est barré à la craie**, avec « Épuisé aujourd'hui ! » écrit à côté, comme le fait le gérant.
+- **La confirmation et le « À préparer » du gérant** sont aussi des ardoises.
+- **Pas de photos sur le menu** : c'est le nom et le prix qui priment, comme au comptoir.
+- **La frise de lambrequins** reste la seule décoration, en haut des écrans.
 
 ### Couleurs
 
 | Élément | Couleur | Contraste |
 | --- | --- | --- |
-| Fond kraft | `#D9BF94` | – |
-| Ticket et étiquettes | Blanc cassé `#FFFCF5` | – |
-| Texte principal, bouton principal | Encre `#231A12` (texte blanc sur le bouton) | 16,7 : 1 sur ticket, 9,6 : 1 sur kraft |
-| Texte secondaire | `#5E4B3A` sur ticket, `#4A3A2B` sur kraft | 8,1 : 1 et 6,1 : 1 |
-| Étiquette « prix » et mise en avant | Jaune `#F2C14E`, texte encre | 10,2 : 1 |
-| Disponible, confirmation | Vert `#0F6B4F` | 6,3 : 1 |
-| Erreur, « Épuisé » en tampon | Rouge `#B42318`, toujours avec un texte | 6,4 : 1 |
-| Pointillés et bordures des champs | `#8A7560` | 4,3 : 1 |
+| Fond | Mur crème `#FAF6EC`, cartes blanches | – |
+| Texte principal | Encre `#1E2421` | 14,6 : 1 sur crème |
+| Texte secondaire | `#4B5550` | 7,2 : 1 sur crème |
+| Ardoise | `#2E3A34`, cadre bois `#8B5A2B` | – |
+| Craie blanche | `#F5F3EA` sur ardoise | 10,7 : 1 |
+| Craie claire (descriptions) | `#D9D6CB` sur ardoise | 8,2 : 1 |
+| Craie jaune (prix, numéro) | `#F4D35E` sur ardoise | 8,1 : 1 |
+| Craie rose (« Épuisé ») | `#FF9C8A` sur ardoise, toujours avec le mot « Épuisé » | 5,9 : 1 |
+| Bouton principal | Ardoise `#2E3A34`, texte blanc | 11,9 : 1 |
+| Disponible | Vert `#1E6B4A` | 6,0 : 1 sur crème |
+| Erreur | Rouge `#B42318`, toujours avec un texte | 6,1 : 1 sur crème |
+| Bordures des champs | `#6F7A74` | 4,5 : 1 sur blanc |
 
 ### Typographie
 
 | Usage | Police | Taille |
 | --- | --- | --- |
-| Titres d'écran | Archivo Black | 36 à 40 px |
-| Nom des plats | Archivo, gras | 24 px |
-| Prix, quantités, total, numéro de commande | Space Mono, gras | 24 px ; 72 px pour le numéro de commande |
-| Texte courant | Archivo | 18 px |
-| Libellés, allergènes, heures | Archivo | 16 px minimum, jamais en dessous |
-| Boutons | Archivo, gras | 18 px, bouton de 60 px de haut |
+| Titres, noms des plats, prix, numéro de commande | Caveat, gras (écriture à la craie) | 30 à 56 px ; 96 px pour le numéro |
+| Texte courant, boutons, formulaires | Atkinson Hyperlegible, conçue pour les personnes malvoyantes | 18 px |
+| Libellés, allergènes, heures | Atkinson Hyperlegible | 16 px minimum |
+| Boutons | Atkinson Hyperlegible, gras | 18 px, bouton de 60 px de haut |
 
-Plus aucune petite majuscule espacée, plus de dégradé ni de titre en italique.
-
-### Photos
-
-Les vraies photos des barquettes du snack, prises au téléphone sur le comptoir, remplacent les photos générées. Elles restent petites, dans l'étiquette du plat : c'est le nom et le prix qui priment.
+L'écriture manuscrite est réservée aux textes courts et en grand. Tout ce qui se lit en détail reste en Atkinson Hyperlegible.
 
 ## 6. Accessibilité (RGAA 4.1)
 
 | Critère RGAA | Problème dans la version 1 | Correction |
 | --- | --- | --- |
 | 3.2 Contraste des textes | Textes de 11 px en couleur secondaire, difficiles à lire | Texte courant à 18 px, 16 px minimum, contrastes du tableau ci-dessus |
-| 3.3 Contraste des composants | Bordure des champs à 1,4 : 1, interrupteur « Épuisé » peu visible | Bordure `#8A7560` à 4,3 : 1, interrupteur avec contour et libellé |
-| 3.1 Information par la couleur | « Disponible / Épuisé » repose surtout sur la couleur | Libellé texte « Disponible » ou « Épuisé » à côté de chaque interrupteur, en plus de la photo en noir et blanc |
+| 3.3 Contraste des composants | Bordure des champs à 1,4 : 1, interrupteur « Épuisé » peu visible | Bordure `#6F7A74` à 4,5 : 1, interrupteur avec contour et libellé |
+| 3.1 Information par la couleur | « Disponible / Épuisé » repose surtout sur la couleur | Libellé texte « Disponible » ou « Épuisé » à côté de chaque interrupteur ; plat barré avec le mot « Épuisé » sur l'ardoise |
 | 1.1 et 1.3 Images | Photos sans alternative | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet servi avec riz et grains » ; photos décoratives ignorées |
 | 11.1 et 11.2 Formulaires | Libellés en petites majuscules | Libellés visibles en minuscules, 16 px, reliés à leur champ |
 | 11.10 et 11.11 Erreurs | – | Message d'erreur sous le champ, en texte, avec un exemple de saisie correcte |
