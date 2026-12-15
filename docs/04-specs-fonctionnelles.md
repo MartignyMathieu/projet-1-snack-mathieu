@@ -1,0 +1,202 @@
+# Spécifications fonctionnelles : Snack-ti-payet
+
+## 1. Diagramme de cas d'utilisation
+
+```mermaid
+flowchart LR
+    client["🧍 Client"]
+    gerant["🧍 Gérant"]
+
+    subgraph app["Application de commande Snack-ti-payet"]
+        direction TB
+        UC1(["Consulter la carte"])
+        UC2(["Passer une commande"])
+        UC3(["Saisir ses coordonnées"])
+        UC4(["Recevoir une confirmation"])
+        UC5(["Se connecter"])
+        UC6(["Gérer les fiches repas"])
+        UC7(["Gérer le stock"])
+        UC8(["Consulter les commandes"])
+        UC9(["Marquer une commande retirée"])
+    end
+
+    client --- UC1
+    client --- UC2
+    UC2 -. "«include»" .-> UC3
+    UC2 -. "«include»" .-> UC4
+
+    gerant --- UC6
+    gerant --- UC7
+    gerant --- UC8
+    UC6 -. "«include»" .-> UC5
+    UC7 -. "«include»" .-> UC5
+    UC8 -. "«include»" .-> UC5
+    UC9 -. "«extend»" .-> UC8
+```
+
+Le cadre est l'application. Les acteurs restent dehors. «include» : étape obligatoire ; «extend» : étape optionnelle.
+
+## 2. Des cas d'utilisation aux user stories
+
+| Cas d'utilisation | User stories |
+| --- | --- |
+| **Consulter la carte** | US01 : En tant que client, je veux voir les barquettes du jour avec photo, nom, prix et description afin de choisir mon repas. |
+| | US02 : En tant que client, je veux voir les allergènes de chaque barquette afin de manger sans risque. |
+| | US03 : En tant que client, je veux voir qu'une barquette est épuisée afin de ne pas la commander pour rien. |
+| **Passer une commande** | US04 : En tant que client, je veux ajouter une ou plusieurs barquettes à ma commande afin de commander pour moi ou pour d'autres. |
+| | US05 : En tant que client, je veux laisser mon nom, mon prénom et mon téléphone afin que le gérant sache à qui remettre la commande. |
+| | US06 : En tant que client, je veux recevoir une confirmation à l'écran afin d'être sûr que ma commande est prise. |
+| **Se connecter** | US07 : En tant que gérant, je veux accéder à un espace protégé afin d'être le seul à modifier la carte et voir les commandes. |
+| **Gérer les fiches repas** | US08 : En tant que gérant, je veux ajouter, modifier ou retirer une fiche repas afin de garder ma carte à jour sans aide. |
+| **Gérer le stock** | US09 : En tant que gérant, je veux marquer une barquette comme épuisée d'un geste afin de ne plus recevoir de commande dessus. |
+| **Consulter les commandes** | US10 : En tant que gérant, je veux voir la liste des commandes du service avec les coordonnées des clients afin de les préparer sans décrocher le téléphone. |
+| | US11 : En tant que gérant, je veux voir le total de barquettes à préparer par plat afin d'organiser ma cuisine. |
+| **Marquer une commande retirée** | US12 : En tant que gérant, je veux marquer une commande comme retirée et payée afin de savoir ce qui reste à remettre. |
+
+## 3. Critères d'acceptation
+
+**US01 : voir la carte**
+```
+Étant donné 3 barquettes publiées
+Quand le client scanne le QR code
+Alors il voit les 3 barquettes avec photo, nom, prix et description
+```
+
+**US02 : voir les allergènes**
+```
+Étant donné une barquette qui contient du poisson
+Quand le client consulte sa fiche
+Alors l'allergène « poisson » est affiché
+```
+
+**US03 : barquette épuisée**
+```
+Étant donné une barquette marquée épuisée
+Quand le client consulte la carte
+Alors elle est affichée « Épuisé » et ne peut pas être ajoutée à la commande
+```
+
+**US04 : composer sa commande**
+```
+Étant donné une carte avec des barquettes disponibles
+Quand le client ajoute 2 carris poulet et 1 carri poisson
+Alors sa commande affiche 3 barquettes et le prix total
+```
+
+**US05 : laisser ses coordonnées**
+```
+Étant donné une commande avec au moins une barquette
+Quand le client valide sans saisir son numéro de téléphone
+Alors la commande est refusée et le champ manquant est signalé
+```
+
+**US06 : confirmation**
+```
+Étant donné une commande complète, passée à 10 h
+Quand le client la valide
+Alors il voit un récapitulatif : barquettes, total à payer en espèces, heure de retrait
+```
+```
+Étant donné qu'il est 11 h 45
+Quand le client essaie de commander pour le midi
+Alors un message indique que les commandes sont fermées et l'heure de réouverture
+```
+
+**US07 : espace protégé**
+```
+Étant donné un visiteur qui n'est pas le gérant
+Quand il ouvre l'adresse de l'espace gérant
+Alors il doit se connecter et ne voit aucune commande
+```
+
+**US08 : gérer les fiches**
+```
+Étant donné le gérant connecté
+Quand il change le prix du carri poulet de 8 € à 8,50 €
+Alors la carte affiche 8,50 € pour les nouvelles commandes
+```
+```
+Étant donné une fiche sans allergènes renseignés
+Quand le gérant essaie de la publier
+Alors la publication est refusée
+```
+
+**US09 : marquer épuisé**
+```
+Étant donné le carri poisson disponible
+Quand le gérant le marque épuisé
+Alors il apparaît « Épuisé » sur la carte des clients dès le rechargement de la page
+```
+
+**US10 : liste des commandes**
+```
+Étant donné 5 commandes passées pour le midi
+Quand le gérant ouvre la liste
+Alors il voit les 5 commandes, de la plus ancienne à la plus récente, avec nom, prénom, téléphone et barquettes
+```
+
+**US11 : total à préparer**
+```
+Étant donné 3 commandes contenant 4 carris poulet au total
+Quand le gérant consulte le récapitulatif du service
+Alors il lit « Carri poulet : 4 »
+```
+
+**US12 : commande retirée**
+```
+Étant donné une commande en attente
+Quand le gérant la marque retirée et payée
+Alors elle quitte la liste des commandes à remettre
+```
+
+## 4. Backlog MoSCoW
+
+| ID | User story | Priorité |
+| --- | --- | --- |
+| US01 | Voir la carte | Must |
+| US02 | Voir les allergènes | Must |
+| US03 | Voir qu'une barquette est épuisée | Must |
+| US04 | Composer sa commande | Must |
+| US05 | Laisser ses coordonnées | Must |
+| US06 | Recevoir une confirmation | Must |
+| US07 | Espace gérant protégé | Must |
+| US08 | Gérer les fiches repas | Must |
+| US09 | Marquer une barquette épuisée | Must |
+| US10 | Voir la liste des commandes | Must |
+| US11 | Voir le total à préparer par plat | Should |
+| US12 | Marquer une commande retirée | Should |
+| – | Être prévenu d'une nouvelle commande par une notification silencieuse | Could |
+| – | Historique des ventes pour prévoir les quantités | Could |
+| – | Paiement en ligne | Won't : paiement en espèces uniquement |
+| – | Livraison | Won't : retrait au snack |
+| – | Compte client avec mot de passe | Won't : nom, prénom et téléphone suffisent |
+| – | Application sur les stores, abonnement payant | Won't : budget unique de 400 € |
+| – | Commande par appel téléphonique | Won't : c'est le problème à supprimer |
+
+## 5. Story map
+
+| | Découvrir | Choisir | Commander | Préparer | Remettre |
+| --- | --- | --- | --- | --- | --- |
+| **Qui** | Client | Client | Client | Gérant | Gérant |
+| **MVP** | US01 Voir la carte | US02 Allergènes · US03 Épuisé | US04 Composer · US05 Coordonnées · US06 Confirmation | US07 Connexion · US08 Fiches · US09 Stock · US10 Liste | – |
+| *— ligne de coupe du MVP —* | | | | | |
+| **Version 2** | | | | US11 Total par plat · Notification silencieuse | US12 Retirée et payée |
+| **Plus tard** | | | | Historique des ventes | |
+
+Le MVP permet déjà de commander sans appeler et de gérer seul la carte et le stock.
+
+## 6. Règles de gestion
+
+| ID | Règle |
+| --- | --- |
+| RG01 | Les commandes du midi sont acceptées de 9 h à 11 h 30, celles du soir de 16 h à 18 h 30. En dehors de ces horaires, la carte reste visible mais la commande est impossible. |
+| RG02 | Une barquette marquée épuisée ne peut pas être commandée. |
+| RG03 | Nom, prénom et numéro de téléphone sont obligatoires pour valider une commande. Le numéro compte 10 chiffres. |
+| RG04 | Une commande contient au moins une barquette. |
+| RG05 | Une fiche repas ne peut être publiée sans nom, prix, photo et allergènes. Une fiche sans allergène porte la mention « aucun allergène ». |
+| RG06 | Le prix est affiché en euros, toutes taxes comprises. Le total de la commande est la somme des barquettes. |
+| RG07 | Le paiement se fait uniquement en espèces, au retrait au snack. |
+| RG08 | Seul le gérant, connecté, accède aux commandes et à la gestion de la carte. |
+| RG09 | Une commande se retire pendant le service qui suit : 12 h – 14 h pour le midi, à partir de 16 h pour le soir. *(Hypothèse à valider.)* |
+| RG10 | Les coordonnées des clients ne servent qu'à la commande et sont supprimées après un délai fixé avec le gérant. *(Durée à valider.)* |
+| RG11 | Un changement de prix ne modifie pas les commandes déjà passées. |
