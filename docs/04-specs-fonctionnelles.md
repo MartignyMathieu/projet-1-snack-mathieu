@@ -50,7 +50,7 @@ Le cadre est l'application. Les acteurs restent dehors. «include» : étape obl
 | **Gérer les fiches repas** | US08 : En tant que gérant, je veux ajouter, modifier ou retirer une fiche repas afin de garder ma carte à jour sans aide. |
 | **Gérer le stock** | US09 : En tant que gérant, je veux marquer une barquette comme épuisée d'un geste afin de ne plus recevoir de commande dessus. |
 | **Consulter les commandes** | US10 : En tant que gérant, je veux voir la liste des commandes du service avec les coordonnées des clients afin de les préparer sans décrocher le téléphone. |
-| | US11 : En tant que gérant, je veux voir le total de barquettes à préparer par plat afin d'organiser ma cuisine. |
+| | US11 : En tant que gérant, je veux valider une commande quand elle est préparée afin de savoir lesquelles sont prêtes à remettre. |
 | **Marquer une commande retirée** | US12 : En tant que gérant, je veux marquer une commande comme retirée et payée afin de savoir ce qui reste à remettre. |
 
 ## 3. Critères d'acceptation
@@ -135,11 +135,11 @@ Quand le gérant ouvre la liste
 Alors il voit les 5 commandes, de la plus ancienne à la plus récente, avec nom, prénom, téléphone et barquettes
 ```
 
-**US11 : total à préparer**
+**US11 : valider une commande préparée**
 ```
-Étant donné 3 commandes contenant 4 carris poulet au total
-Quand le gérant consulte le récapitulatif du service
-Alors il lit « Carri poulet : 4 »
+Étant donné la commande de Sarah Hoarau en attente
+Quand le gérant touche « Valider : commande prête »
+Alors la commande passe en « Prête : à remettre à Sarah Hoarau »
 ```
 
 **US12 : commande retirée**
@@ -163,7 +163,7 @@ Alors elle quitte la liste des commandes à remettre
 | US08 | Gérer les fiches repas | Must |
 | US09 | Marquer une barquette épuisée | Must |
 | US10 | Voir la liste des commandes | Must |
-| US11 | Voir le total à préparer par plat | Should |
+| US11 | Valider une commande préparée | Must |
 | US12 | Marquer une commande retirée | Should |
 | – | Paiement en ligne | Won't : paiement en espèces uniquement |
 
@@ -182,15 +182,16 @@ US01 Voir la carte    US02 Allergènes       US04 Composer         US07 Connexio
                       US03 Épuisé           US05 Coordonnées      US08 Fiches repas
                                             US06 Confirmation     US09 Stock
                                                                   US10 Liste
+                                                                  US11 Valider
 
 ------------------------------------- ✂ ligne de coupe du MVP --------------------------------------
 
 VERSION 2
 
-                                                                  US11 Total par plat   US12 Retirée
+                                                                                        US12 Retirée
 ```
 
-**Au-dessus de la ligne de coupe : le MVP.** Le client commande sans appeler, le gérant reçoit les commandes et gère seul sa carte et son stock.
+**Au-dessus de la ligne de coupe : le MVP.** Le client commande sans appeler. Le gérant reçoit les commandes, valide chacune quand elle est prête et gère seul sa carte et son stock.
 
 **En dessous : la version 2.** Utile, mais l'application fonctionne sans. Au début, le gérant remet la barquette et encaisse sans passer par l'application.
 
@@ -209,3 +210,5 @@ VERSION 2
 | RG09 | Une commande se retire pendant le service qui suit : 12 h – 14 h pour le midi, à partir de 16 h pour le soir. |
 | RG10 | Les coordonnées des clients ne servent qu'à la commande et sont supprimées après un délai fixé avec le gérant. |
 | RG11 | Un changement de prix ne modifie pas les commandes déjà passées. |
+| RG12 | Au comptoir, le client donne son nom et son prénom pour retirer sa commande. Il n'y a pas de numéro de commande. |
+| RG13 | Le gérant voit le total de chaque commande, pas de total général du service. |

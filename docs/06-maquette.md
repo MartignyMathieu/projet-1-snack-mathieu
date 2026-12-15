@@ -57,16 +57,16 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **E1 · Menu du jour** | Nom du snack écrit à la main, carte des horaires et du paiement, puis l'ardoise du menu : pour chaque plat, nom et prix à la craie, description, allergènes, bouton « + Ajouter ». Un plat épuisé est barré avec « Épuisé aujourd'hui ! ». Lien vers les mentions légales. Bouton fixe « Voir ma commande ». | US01, US02, US03 |
-| **E1b · Plat ajouté** | Le bouton du plat devient jaune craie « ✓ Ajouté à la commande (1) » et la barre du bas se met à jour. | US04 |
+| **E1 · Menu du jour** | Tous les plats visibles sans faire défiler. Nom du snack, une ligne d'horaires, puis l'ardoise du menu : pour chaque plat, nom et prix à la craie, allergènes, bouton « + ». Un plat épuisé est barré avec « Épuisé aujourd'hui ». Lien vers les mentions légales. Bouton fixe « Voir ma commande ». | US01, US02, US03 |
+| **E1b · Plat ajouté** | Le bouton « + » du plat affiche la quantité (« 1 ») en jaune craie et la barre du bas se met à jour. | US04 |
 | **E2 · Ma commande** | Plats, quantités (– / +), total. Rappel « Paiement en espèces, au retrait ». | US04 |
 | **E3 · Vos coordonnées** | Nom, prénom, téléphone avec exemple de saisie, phrase sur l'usage des données. | US05 |
 | **E4 · Récapitulatif** | Récapitulatif complet avant l'envoi : plats et total, coordonnées, retrait, liens « Modifier », bouton « Confirmer la commande ». | US04, US05, US06 |
-| **E5 · Confirmation** | Ardoise avec « Mèsi ! », grand numéro de commande à la craie à donner au comptoir, total à payer, heure de retrait. | US06 |
+| **E5 · Confirmation** | Ardoise avec « Mèsi Sarah ! » et, en grand à la craie, le nom à donner au comptoir à donner au comptoir, total à payer, heure de retrait. | US06 |
 | **E6 · Commandes fermées** | Ardoise des horaires de commande et prochaine ouverture. | US06 |
 | **E7 · Mentions légales** | Éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
-| **G2 · Commandes du service** | Onglets, ardoise « À préparer » avec le total par plat, puis les commandes avec heure, nom, téléphone et plats. | US10, US11 |
+| **G2 · Commandes du service** | Onglets, puis une carte par commande : heure, nom, plats, téléphone, total de la commande et bouton « Valider : commande prête ». Pas de total général. | US10, US11 |
 | **G3 · Ma carte** | Une ligne par plat avec interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
 | **G4 · Modifier un plat** | Nom, description, prix, photo facultative, allergènes obligatoires, lien « Retirer ce plat de la carte ». | US08 |
 | **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
@@ -78,14 +78,33 @@ flowchart TD
 | État · E2 commande vide | Commande vide, bouton « Continuer » désactivé |
 | État · E3 numéro invalide | Champ en rouge et message « il manque 2 chiffres » avec un exemple |
 | État · E4 plat épuisé entre-temps | Plat barré, message d'explication, confirmation bloquée |
+| État · G2 commande validée | La commande de Sarah Hoarau passe en vert « Prête : à remettre à Sarah Hoarau » |
 | État · G2 aucune commande | Message avant l'ouverture des commandes |
 | État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle commande · 10:15 », sans appel ni sonnerie |
 | État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |
 | E1 et E5 · petit écran 360 px | Mise en page adaptée aux téléphones Android étroits |
-| G2 · tablette 820 px | Deux colonnes : ardoise « À préparer » à gauche, commandes à droite |
+| PC · Menu et commande (client) | Ardoise du menu à gauche, commande et coordonnées à droite sur la même page |
+| PC · Commandes du service (gérant) | Grille de commandes sur trois colonnes, chacune avec son bouton « Valider » |
 | Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
-## 5. Charte graphique : « L'ardoise du snack »
+## 5. Responsive : téléphone et PC
+
+La maquette est présentée sur deux formats : téléphone (390 px) et PC (1440 px). Le contenu et les couleurs ne changent pas, seule la disposition s'adapte.
+
+| Largeur d'écran | Client | Gérant |
+| --- | --- | --- |
+| Moins de 768 px (téléphone) | Une seule colonne : menu, puis écrans successifs Ma commande → Vos coordonnées → Récapitulatif → Confirmation. Bouton « Voir ma commande » fixe en bas. | Une colonne de commandes, une sous l'autre. |
+| 768 à 1023 px (tablette) | Même parcours que le téléphone, contenu centré sur 600 px de large. | Commandes sur deux colonnes. |
+| 1024 px et plus (PC) | Deux colonnes sur la même page : ardoise du menu à gauche, commande et coordonnées à droite. Le récapitulatif et la confirmation s'affichent dans la colonne de droite. | Grille de commandes sur trois colonnes. |
+
+Règles communes :
+
+- Largeur de contenu limitée à 1200 px sur PC, centrée.
+- Mêmes tailles de texte sur tous les formats : 18 px pour le texte courant, jamais moins de 16 px.
+- Zones cliquables d'au moins 44 × 44 px, même sur PC.
+- Vérification à 360 px de large pour les petits téléphones Android (cadres « petit écran 360 px » dans Figma).
+
+## 6. Charte graphique : « L'ardoise du snack »
 
 Retours sur les versions précédentes : textes trop petits, couleurs trop sombres, rendu trop « IA », accessibilité RGAA à revoir. Cette direction reprend l'ardoise écrite à la main au-dessus du comptoir des snacks réunionnais.
 
@@ -126,7 +145,7 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 
 L'écriture manuscrite est réservée aux textes courts et en grand. Tout ce qui se lit en détail reste en Atkinson Hyperlegible.
 
-## 6. Accessibilité (RGAA 4.1)
+## 7. Accessibilité (RGAA 4.1)
 
 | Critère RGAA | Problème dans la version 1 | Correction |
 | --- | --- | --- |
