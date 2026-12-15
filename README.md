@@ -8,3 +8,5 @@ Analyse des besoins et maquettage d'une application de commande par QR code pour
 | [docs/02-compte-rendu.md](docs/02-compte-rendu.md) | Compte rendu de la réunion 2 |
 | [docs/03-utilisateurs.md](docs/03-utilisateurs.md) | Personas, carte d'empathie, parcours client, benchmark |
 | [docs/04-specs-fonctionnelles.md](docs/04-specs-fonctionnelles.md) | Cas d'utilisation, user stories, story map, règles de gestion |
+| [docs/05-specs-techniques.md](docs/05-specs-techniques.md) | Schéma d'architecture, serveur, technologies, modèle de données |
+| [docs/06-maquette.md](docs/06-maquette.md) | Lien Figma, schéma d'enchaînement des écrans |
