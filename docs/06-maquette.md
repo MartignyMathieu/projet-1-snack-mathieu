@@ -2,7 +2,9 @@
 
 ## 1. Lien Figma
 
-**Maquette et prototype cliquable :** [À compléter : lien du fichier Figma](https://www.figma.com/)
+**Maquette et prototype cliquable :** [Snack-ti-payet – Maquette MVP](https://www.figma.com/design/r9oPIWnhIgVAdGJdIqhkbY)
+
+Deux parcours se lancent en mode Présentation : « Parcours client » et « Parcours gérant ». Les plats, prix, allergènes et noms de clients de la maquette sont des exemples fictifs.
 
 ## 2. Schéma d'enchaînement des écrans
 
