@@ -190,6 +190,6 @@ Le MVP permet déjà de commander sans appeler et de gérer seul la carte et le 
 | RG06 | Le prix est affiché en euros, toutes taxes comprises. Le total de la commande est la somme des barquettes. |
 | RG07 | Le paiement se fait uniquement en espèces, au retrait au snack. |
 | RG08 | Seul le gérant, connecté, accède aux commandes et à la gestion de la carte. |
-| RG09 | Une commande se retire pendant le service qui suit : 12 h – 14 h pour le midi, à partir de 16 h pour le soir. *(Hypothèse à valider.)* |
-| RG10 | Les coordonnées des clients ne servent qu'à la commande et sont supprimées après un délai fixé avec le gérant. *(Durée à valider.)* |
+| RG09 | Une commande se retire pendant le service qui suit : 12 h – 14 h pour le midi, à partir de 16 h pour le soir. |
+| RG10 | Les coordonnées des clients ne servent qu'à la commande et sont supprimées après un délai fixé avec le gérant. |
 | RG11 | Un changement de prix ne modifie pas les commandes déjà passées. |
