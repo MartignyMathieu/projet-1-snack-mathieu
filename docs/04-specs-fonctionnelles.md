@@ -176,12 +176,16 @@ DÉCOUVRIR             CHOISIR               COMMANDER             PRÉPARER    
 (client)              (client)              (client)              (gérant)              (gérant)
 ────────────────────────────────────────────────────────────────────────────────────────────────────
 
+MVP
+
 US01 Voir la carte    US02 Allergènes       US04 Composer         US07 Connexion
                       US03 Épuisé           US05 Coordonnées      US08 Fiches repas
                                             US06 Confirmation     US09 Stock
                                                                   US10 Liste
 
 ------------------------------------- ✂ ligne de coupe du MVP --------------------------------------
+
+VERSION 2
 
                                                                   US11 Total par plat   US12 Retirée
 ```
