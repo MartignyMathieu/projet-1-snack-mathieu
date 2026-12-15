@@ -70,21 +70,43 @@ flowchart TD
 | G2 | Aucune commande pour ce service |
 | G4 | Fiche refusée : allergènes non renseignés |
 
-## 5. Charte graphique
+## 5. Charte graphique (version 2, après la démo)
 
-L'univers s'inspire de La Réunion : la pierre volcanique, le curcuma des carris, le lagon et les lambrequins des cases créoles.
+Retours du formateur : accessibilité RGAA à revoir, couleurs trop sombres, rendu trop « généré par IA ». La charte passe sur un fond clair. L'univers réunionnais reste, mais par des touches réelles plutôt que des effets.
 
-| Élément | Choix |
-| --- | --- |
-| Fond | Brun volcanique `#17120E`, cartes `#231B15` |
-| Couleur principale | Curcuma `#E8A33D`, pour les boutons d'action et les prix |
-| Couleur secondaire | Lagon `#3FB8AF`, pour « Disponible » et la confirmation |
-| Erreur | Piment `#E0533D`, toujours accompagné d'un texte |
-| Texte | Crème `#F6EBDD`, texte secondaire `#B8A894` |
-| Polices | Fraunces pour les titres et les prix, Manrope pour les textes : 14 px minimum |
-| Signature | Frise de lambrequins en haut de chaque écran, « Mèsi ! » à la confirmation |
-| Photos | Grandes photos des plats sur la carte, miniatures dans la commande et l'espace gérant |
-| Boutons | 56 px de haut, coins arrondis de 16 px |
-| Format | Téléphone, 390 × 844 px |
+| Élément | Choix | Contraste |
+| --- | --- | --- |
+| Fond | Crème `#FBF6EE`, cartes blanches `#FFFFFF` | – |
+| Texte principal | Brun `#2B1D14` | 15,2 : 1 sur crème |
+| Texte secondaire | Brun clair `#6B5646` | 6,4 : 1 sur crème |
+| Bouton principal | Rouille volcanique `#9A3412`, texte blanc | 7,3 : 1 |
+| Prix et liens | Rouille `#9A3412` | 6,8 : 1 sur crème |
+| Disponible, confirmation | Lagon `#0F766E` | 5,5 : 1 sur blanc |
+| Erreur | Rouge `#B42318`, toujours avec un texte | 6,6 : 1 sur blanc |
+| Bordure des champs | `#8C7A6B` | 4,1 : 1 sur blanc |
+| Curcuma `#E8A33D` | Décor seulement (frise, fonds de pastilles avec texte brun), jamais pour du texte | 2 : 1, insuffisant pour du texte |
+| Polices | Fraunces pour les titres, Manrope pour les textes : 16 px pour le texte courant, 14 px minimum | – |
+| Format | Téléphone 390 × 844 px, vérifié aussi à 360 px | – |
 
-Les photos de la maquette ont été générées pour l'illustration. Elles seront remplacées par les vraies photos des plats du snack, comme le logo.
+Pour un rendu moins « IA » :
+
+- Utiliser les vraies photos des barquettes du snack, prises au téléphone sur le comptoir, à la place des photos générées.
+- Reprendre le vrai nom, le logo ou l'enseigne du snack, et les vrais textes du gérant.
+- Retirer les effets décoratifs : dégradé sur la photo d'accueil, petites majuscules espacées, titres en italique.
+- Garder une seule touche réunionnaise discrète : la frise de lambrequins.
+
+## 6. Accessibilité (RGAA 4.1)
+
+| Critère RGAA | Problème dans la version 1 | Correction |
+| --- | --- | --- |
+| 3.2 Contraste des textes | Textes de 11 px en couleur secondaire, difficiles à lire | Texte courant à 16 px, 14 px minimum, contrastes du tableau ci-dessus |
+| 3.3 Contraste des composants | Bordure des champs à 1,4 : 1, interrupteur « Épuisé » peu visible | Bordure `#8C7A6B` à 4,1 : 1, interrupteur avec contour et libellé |
+| 3.1 Information par la couleur | « Disponible / Épuisé » repose surtout sur la couleur | Libellé texte « Disponible » ou « Épuisé » à côté de chaque interrupteur, en plus de la photo en noir et blanc |
+| 1.1 et 1.3 Images | Photos sans alternative | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet servi avec riz et grains » ; photos décoratives ignorées |
+| 11.1 et 11.2 Formulaires | Libellés en petites majuscules | Libellés visibles en minuscules, 15 px, reliés à leur champ |
+| 11.10 et 11.11 Erreurs | – | Message d'erreur sous le champ, en texte, avec un exemple de saisie correcte |
+| 10.7 Prise de focus | Non prévu | Contour de focus visible de 3 px sur les boutons, liens et champs |
+| 10.4 Zoom | Non vérifié | Texte lisible à 200 % sans perte d'information |
+| 8.3 Langue | – | Langue de la page déclarée en français |
+
+Toutes les zones cliquables gardent au moins 44 × 44 px.
