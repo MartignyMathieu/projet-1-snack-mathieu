@@ -111,7 +111,7 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 ### Idée
 
 - **Le fond est clair**, comme le mur peint d'une case.
-- **Le menu est écrit à la craie sur une ardoise** encadrée de bois : noms des plats et prix en grosses lettres manuscrites.
+- **Le menu est écrit à la craie sur une ardoise** avec un cadre beige clair : titres à la craie, noms des plats et prix bien lisibles.
 - **Un plat épuisé est barré à la craie**, avec « Épuisé aujourd'hui ! » écrit à côté, comme le fait le gérant.
 - **La confirmation et le « À préparer » du gérant** sont aussi des ardoises.
 - **Une petite photo par plat**, à côté du nom : le nom et le prix restent l'information principale.
@@ -124,7 +124,7 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 | Fond | Mur crème `#FAF6EC`, cartes blanches | – |
 | Texte principal | Encre `#1E2421` | 14,6 : 1 sur crème |
 | Texte secondaire | `#4B5550` | 7,2 : 1 sur crème |
-| Ardoise | `#2E3A34`, cadre bois `#8B5A2B` | – |
+| Ardoise | `#2E3A34`, cadre beige `#E6D5B3` | – |
 | Craie blanche | `#F5F3EA` sur ardoise | 10,7 : 1 |
 | Craie claire (descriptions) | `#D9D6CB` sur ardoise | 8,2 : 1 |
 | Craie jaune (prix, numéro) | `#F4D35E` sur ardoise | 8,1 : 1 |
