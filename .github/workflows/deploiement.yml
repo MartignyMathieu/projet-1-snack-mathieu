@@ -44,6 +44,8 @@ jobs:
           '
 
       - name: Envoyer sur InfinityFree (FTP)
+        id: ftp1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -51,6 +53,25 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./application/
           server-dir: /htdocs/
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md
+            uploads/*.jpg
+            uploads/*.png
+            uploads/*.webp
+
+      - name: Nouvel essai si le serveur FTP n'a pas répondu
+        if: steps.ftp1.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./application/
+          server-dir: /htdocs/
+          timeout: 120000
           exclude: |
             **/.git*
             **/.git*/**
