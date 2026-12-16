@@ -57,8 +57,8 @@ final class GerantController
             if (!empty($_POST['rester_connecte'])) {
                 \App\Core\Souvenir::memoriserConnexion($nouveau, (string) Gerant::hache($nouveau));
             }
-            flash('Compte gérant créé. Gardez bien votre mot de passe.');
-            rediriger('gerant/commandes');
+            self::afficherCode(Gerant::nouveauCodeSecours(), 'Compte créé. Notez votre code de secours');
+            return;
         }
 
         if (Auth::tropDEssais()) {
@@ -76,6 +76,68 @@ final class GerantController
             \App\Core\Souvenir::memoriserConnexion($id, (string) Gerant::hache($id));
         }
         rediriger('gerant/commandes');
+    }
+
+    /** Page qui montre une seule fois le code de secours. */
+    private static function afficherCode(string $code, string $titre): void
+    {
+        View::afficher('gerant/code', [
+            'titrePage' => $titre,
+            'code'      => $code,
+            'espace'    => 'gerant',
+        ]);
+    }
+
+    /** Génère un nouveau code de secours (l'ancien ne marche plus). */
+    public static function codeSecours(): void
+    {
+        Auth::exiger();
+        Csrf::verifier();
+        self::afficherCode(Gerant::nouveauCodeSecours(), 'Nouveau code de secours');
+    }
+
+    /** Mot de passe oublié : identifiant + code de secours, puis nouveau mot de passe. */
+    public static function oubli(array $erreurs = [], string $identifiant = ''): void
+    {
+        View::afficher('gerant/oubli', [
+            'titrePage'   => 'Mot de passe oublié',
+            'erreurs'     => $erreurs,
+            'identifiant' => $identifiant,
+            'espace'      => 'gerant',
+        ]);
+    }
+
+    public static function oubliPost(): void
+    {
+        Csrf::verifier();
+        $identifiant = trim((string) ($_POST['identifiant'] ?? ''));
+        $code = (string) ($_POST['code'] ?? '');
+        $motDePasse = (string) ($_POST['mot_de_passe'] ?? '');
+        $confirmation = (string) ($_POST['confirmation'] ?? '');
+
+        if (Auth::tropDEssais()) {
+            self::oubli(['general' => 'Trop d’essais. Patientez 5 minutes avant de réessayer.'], $identifiant);
+            return;
+        }
+        $erreurs = [];
+        if (mb_strlen($motDePasse) < 10) {
+            $erreurs['mot_de_passe'] = 'Au moins 10 caractères.';
+        } elseif ($motDePasse !== $confirmation) {
+            $erreurs['confirmation'] = 'Les deux mots de passe ne sont pas identiques.';
+        }
+        $id = Gerant::idParIdentifiant($identifiant);
+        if (!$erreurs && ($id === null || !Gerant::verifierCodeSecours($code))) {
+            Auth::noterEchec();
+            $erreurs['general'] = 'Identifiant ou code de secours incorrect.';
+        }
+        if ($erreurs) {
+            self::oubli($erreurs, $identifiant);
+            return;
+        }
+        Gerant::changerMotDePasse($id, $motDePasse);
+        Auth::connecter($id);
+        // Le code utilisé ne sert plus : on en donne un nouveau
+        self::afficherCode(Gerant::nouveauCodeSecours(), 'Mot de passe changé. Notez votre nouveau code de secours');
     }
 
     public static function deconnexion(): void

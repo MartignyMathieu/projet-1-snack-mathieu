@@ -19,5 +19,8 @@
             <button class="bouton bouton-principal">Se connecter</button>
         </form>
     </section>
-    <a class="lien" href="<?= e(url('')) ?>">Retour au menu</a>
+    <p class="liens-connexion">
+        <a class="lien" href="<?= e(url('gerant/mot-de-passe-oublie')) ?>">Mot de passe oublié ?</a>
+        <a class="lien" href="<?= e(url('')) ?>">Retour au menu</a>
+    </p>
 </main>

@@ -46,6 +46,9 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
                     </div>
                     <div class="carte-infos">
                         <h2 class="carte-nom"><?= e($p['nom']) ?></h2>
+                        <?php if ($p['description'] !== ''): ?>
+                            <p class="carte-description"><?= e($p['description']) ?></p>
+                        <?php endif; ?>
                         <?php if ($epuise): ?>
                             <p class="carte-allergenes texte-erreur">Épuisé aujourd’hui</p>
                         <?php else: ?>

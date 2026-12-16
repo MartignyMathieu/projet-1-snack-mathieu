@@ -50,6 +50,15 @@ Pour tester sur téléphone, ouvrir l'adresse IP du PC (par exemple http://192.1
 - Liste des commandes rechargée toutes les 30 secondes, avec un bandeau silencieux pour une nouvelle commande.
 - Coordonnées des clients effacées après 30 jours (RG10). Le nettoyage se fait à l'ouverture de l'espace gérant, car l'offre gratuite n'a pas de tâche planifiée.
 
+## Mot de passe oublié
+
+L'hébergeur gratuit n'envoie pas d'e-mails : la récupération passe par un **code de secours**.
+
+- Il s'affiche une seule fois à la création du compte gérant : le noter sur papier.
+- En cas d'oubli : lien « Mot de passe oublié ? » sur la connexion, puis identifiant, code de secours et nouveau mot de passe. Un nouveau code est alors donné.
+- Depuis « Ma carte », le gérant peut générer un nouveau code à tout moment (l'ancien ne marche plus).
+- Seul le hachage du code est gardé, dans `config/parametres.json`, qui n'est ni dans le dépôt ni accessible depuis le navigateur.
+
 ## Sécurité et accessibilité
 
 - Requêtes préparées PDO, affichage échappé avec `htmlspecialchars`, jeton anti-CSRF sur tous les formulaires.

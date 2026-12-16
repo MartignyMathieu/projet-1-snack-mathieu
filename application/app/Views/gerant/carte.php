@@ -48,4 +48,13 @@ $actif = 'carte';
             </button>
         </form>
     </section>
+
+    <section class="carte-blanche bloc-demo" aria-labelledby="titre-secours">
+        <h2 id="titre-secours" class="titre-carte">Code de secours</h2>
+        <p class="aide">Il sert à choisir un nouveau mot de passe en cas d’oubli. Générez-en un nouveau si vous avez perdu l’ancien : l’ancien ne marchera plus.</p>
+        <form method="post" action="<?= e(url('gerant/code-secours')) ?>">
+            <?= Csrf::champ() ?>
+            <button class="bouton bouton-secondaire">Générer un nouveau code de secours</button>
+        </form>
+    </section>
 </main>
