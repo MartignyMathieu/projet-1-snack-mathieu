@@ -123,6 +123,11 @@ Alors la carte affiche 8,50 € pour les nouvelles commandes
 Quand le gérant essaie de la publier
 Alors la publication est refusée
 ```
+```
+Étant donné le formulaire d'un plat
+Quand le gérant ouvre la partie « Allergènes »
+Alors les 14 allergènes réglementaires et « Aucun allergène » sont proposés en cases à cocher
+```
 
 **US09 : marquer épuisé**
 ```
@@ -225,3 +230,4 @@ VERSION 2
 | RG12 | Au comptoir, le client donne son nom et son prénom pour retirer sa commande. Il n'y a pas de numéro de commande. |
 | RG13 | Le gérant voit le total de chaque commande, pas de total général du service. |
 | RG14 | Une commande passe par les statuts : en attente → prête → retirée, ou non retirée. *(Le délai avant de marquer une commande « non retirée » est à valider avec le gérant, par exemple 30 minutes après la fin du service.)* |
+| RG15 | La liste des allergènes est fixe : ce sont les 14 allergènes réglementaires (règlement européen INCO n° 1169/2011) : gluten, crustacés, œufs, poisson, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin, mollusques. Le gérant coche ceux du plat, ou « Aucun allergène ». Il n'a pas besoin d'en créer de nouveaux. |

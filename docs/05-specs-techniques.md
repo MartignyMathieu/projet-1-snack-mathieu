@@ -57,6 +57,7 @@ Développement en local sur WampServer, puis mise en ligne sur alwaysdata.
 erDiagram
     BARQUETTE ||--o{ LIGNE_COMMANDE : "figure dans"
     COMMANDE ||--|{ LIGNE_COMMANDE : "contient"
+    BARQUETTE }o--o{ ALLERGENE : "contient"
 
     BARQUETTE {
         int id
@@ -64,7 +65,7 @@ erDiagram
         string description
         decimal prix
         string photo
-        string allergenes
+        bool aucun_allergene
         bool disponible
         bool publiee
     }
@@ -83,12 +84,18 @@ erDiagram
         int quantite
         decimal prix_unitaire
     }
+    ALLERGENE {
+        int id
+        string nom
+    }
     GERANT {
         int id
         string identifiant
         string mot_de_passe_hache
     }
 ```
+
+La table `ALLERGENE` contient les 14 allergènes réglementaires, remplis une fois à l'installation (RG15). Le lien entre un plat et ses allergènes se fait par une table de liaison `barquette_allergene` ; `aucun_allergene` est coché quand le plat n'en contient aucun.
 
 `prix_unitaire` garde le prix au moment de la commande : un changement de prix ne modifie pas les commandes déjà passées (RG11).
 
