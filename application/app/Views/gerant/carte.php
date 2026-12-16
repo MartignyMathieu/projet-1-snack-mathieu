@@ -35,4 +35,17 @@ $actif = 'carte';
         <?php endforeach; ?>
     </ul>
     <a class="bouton bouton-principal bouton-ajout" href="<?= e(url('gerant/plats/nouveau')) ?>">+ Ajouter un plat</a>
+
+    <section class="carte-blanche bloc-demo" aria-labelledby="titre-demo">
+        <h2 id="titre-demo" class="titre-carte">Mode démonstration</h2>
+        <p class="aide">Ouvre les commandes à toute heure, pour montrer l’application. Pensez à le couper ensuite : les vraies commandes doivent suivre les horaires.</p>
+        <form method="post" action="<?= e(url('gerant/demonstration')) ?>">
+            <?= Csrf::champ() ?>
+            <input type="hidden" name="actif" value="<?= $demo ? '0' : '1' ?>">
+            <button class="interrupteur" role="switch" aria-checked="<?= $demo ? 'true' : 'false' ?>">
+                <span class="interrupteur-piste" aria-hidden="true"></span>
+                <span class="interrupteur-texte"><?= $demo ? 'Commandes ouvertes à toute heure' : 'Commandes selon les horaires' ?></span>
+            </button>
+        </form>
+    </section>
 </main>

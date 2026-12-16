@@ -11,16 +11,22 @@ final class Horaires
     /** Renvoie « midi » ou « soir » si les commandes sont ouvertes, sinon null. */
     public static function serviceOuvert(?DateTimeImmutable $maintenant = null): ?string
     {
-        if (config('commandes_toujours_ouvertes')) {
-            return 'midi';
-        }
         $heure = ($maintenant ?? new DateTimeImmutable())->format('H:i');
+        if (self::modeDemonstration()) {
+            return $heure < '14:00' ? 'midi' : 'soir';
+        }
         foreach (config('services') as $nom => $creneau) {
             if ($heure >= $creneau['debut'] && $heure <= $creneau['fin']) {
                 return $nom;
             }
         }
         return null;
+    }
+
+    /** Mode démonstration : commandes ouvertes à toute heure, pour montrer l'application. */
+    public static function modeDemonstration(): bool
+    {
+        return (bool) config('commandes_toujours_ouvertes') || (bool) Parametres::lire('demonstration', false);
     }
 
     /** Phrase indiquant la prochaine ouverture des commandes. */

@@ -27,6 +27,7 @@ $r->post('/gerant/deconnexion', [Gerant::class, 'deconnexion']);
 $r->get('/gerant/commandes', [Gerant::class, 'commandes']);
 $r->post('/gerant/commandes/{id}/statut', [Gerant::class, 'statut']);
 $r->get('/gerant/carte', [Gerant::class, 'carte']);
+$r->post('/gerant/demonstration', [Gerant::class, 'demonstration']);
 $r->post('/gerant/plats/{id}/disponibilite', [Gerant::class, 'disponibilite']);
 $r->get('/gerant/plats/nouveau', [Gerant::class, 'nouveau']);
 $r->post('/gerant/plats/nouveau', fn () => Gerant::enregistrer());

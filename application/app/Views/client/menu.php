@@ -18,10 +18,14 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
                 <p class="alerte" role="status"><?= e($message) ?></p>
             <?php endif; ?>
 
+            <?php if (\App\Core\Horaires::modeDemonstration()): ?>
+                <p class="alerte alerte-info" role="status"><strong>Mode démonstration :</strong> les commandes sont ouvertes à toute heure.</p>
+            <?php endif; ?>
+
             <?php if ($ferme): ?>
                 <div class="alerte alerte-info" role="status">
                     <strong>Les commandes sont fermées.</strong>
-                    Prochaine ouverture : <?= e($prochaine) ?>. Vous pouvez consulter la carte.
+                    Prochaine ouverture : <?= e($prochaine) ?>.
                 </div>
             <?php endif; ?>
 

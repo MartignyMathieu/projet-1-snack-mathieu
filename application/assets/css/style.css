@@ -334,3 +334,5 @@ fieldset.allergenes { border: 0; margin: 0 0 16px; padding: 0; }
     * { transition: none !important; }
 }
 .lien-bouton.texte-erreur { color: var(--erreur); }
+.bloc-demo { margin-top: 32px; }
+.bloc-demo .interrupteur[aria-checked="false"] { color: var(--texte-2); }

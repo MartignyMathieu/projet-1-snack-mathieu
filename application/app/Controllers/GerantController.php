@@ -137,9 +137,23 @@ final class GerantController
         View::afficher('gerant/carte', [
             'titrePage' => 'Ma carte',
             'plats'     => Plat::carte(),
+            'demo'      => \App\Core\Horaires::modeDemonstration(),
             'message'   => flash(),
             'espace'    => 'gerant',
         ]);
+    }
+
+    /** Active ou coupe le mode démonstration (commandes ouvertes à toute heure). */
+    public static function demonstration(): void
+    {
+        Auth::exiger();
+        Csrf::verifier();
+        $actif = ($_POST['actif'] ?? '') === '1';
+        \App\Core\Parametres::ecrire('demonstration', $actif);
+        flash($actif
+            ? 'Mode démonstration activé : les clients peuvent commander à toute heure.'
+            : 'Mode démonstration coupé : les commandes suivent de nouveau les horaires.');
+        rediriger('gerant/carte');
     }
 
     public static function disponibilite(int $id): void
