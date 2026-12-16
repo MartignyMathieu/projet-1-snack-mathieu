@@ -14,13 +14,23 @@ final class Auth
 
     public static function deconnecter(): void
     {
+        Souvenir::oublierConnexion();
         unset($_SESSION['gerant_id']);
         session_regenerate_id(true);
     }
 
     public static function estConnecte(): bool
     {
-        return isset($_SESSION['gerant_id']);
+        if (isset($_SESSION['gerant_id'])) {
+            return true;
+        }
+        // « Rester connecté » : cookie signé valable 30 jours
+        $id = Souvenir::connexion(fn (int $id) => \App\Models\Gerant::hache($id));
+        if ($id !== null) {
+            self::connecter($id);
+            return true;
+        }
+        return false;
     }
 
     public static function exiger(): void

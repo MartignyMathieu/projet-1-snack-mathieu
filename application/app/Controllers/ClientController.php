@@ -6,6 +6,8 @@ namespace App\Controllers;
 use App\Core\Csrf;
 use App\Core\Horaires;
 use App\Core\Panier;
+use App\Core\Souvenir;
+use App\Core\Telephone;
 use App\Core\View;
 use App\Models\Commande;
 use App\Models\Plat;
@@ -71,7 +73,8 @@ final class ClientController
             'total'     => $total,
             'epuises'   => $epuises,
             'erreurs'   => $erreurs,
-            'saisie'    => $saisie + ($_SESSION['coordonnees'] ?? []),
+            'saisie'    => $saisie + ($_SESSION['coordonnees'] ?? []) + Souvenir::coordonnees(),
+            'memorise'  => $saisie ? !empty($saisie['memoriser']) : Souvenir::coordonnees() !== [],
             'service'   => Horaires::serviceOuvert(),
             'prochaine' => Horaires::prochaineOuverture(),
         ]);
@@ -86,7 +89,8 @@ final class ClientController
         $saisie = [
             'nom'       => trim((string) ($_POST['nom'] ?? '')),
             'prenom'    => trim((string) ($_POST['prenom'] ?? '')),
-            'telephone' => preg_replace('/\D/', '', (string) ($_POST['telephone'] ?? '')),
+            'telephone' => trim((string) ($_POST['telephone'] ?? '')),
+            'memoriser' => !empty($_POST['memoriser']),
         ];
         $erreurs = [];
         if ($saisie['nom'] === '' || mb_strlen($saisie['nom']) > 60) {
@@ -95,11 +99,9 @@ final class ClientController
         if ($saisie['prenom'] === '' || mb_strlen($saisie['prenom']) > 60) {
             $erreurs['prenom'] = 'Indiquez votre prénom (60 caractères au plus).';
         }
-        if (!preg_match('/^0\d{9}$/', $saisie['telephone'])) {
-            $n = strlen($saisie['telephone']);
-            $erreurs['telephone'] = $n > 0 && $n < 10
-                ? 'Il manque ' . (10 - $n) . ' chiffre' . (10 - $n > 1 ? 's' : '') . '. Exemple : 0693 27 54 81.'
-                : 'Le numéro doit compter 10 chiffres et commencer par 0. Exemple : 0693 27 54 81.';
+        $telephone = Telephone::normaliser($saisie['telephone']);
+        if ($telephone === null) {
+            $erreurs['telephone'] = Telephone::erreur($saisie['telephone']);
         }
 
         $service = Horaires::serviceOuvert();
@@ -118,11 +120,27 @@ final class ClientController
             return;
         }
 
-        $id = Commande::creer($service, $saisie['nom'], $saisie['prenom'], $saisie['telephone'], $lignes);
-        $_SESSION['coordonnees'] = $saisie;
+        $id = Commande::creer($service, $saisie['nom'], $saisie['prenom'], $telephone, $lignes);
+        $coordonnees = ['nom' => $saisie['nom'], 'prenom' => $saisie['prenom'], 'telephone' => Telephone::afficher($telephone)];
+        $_SESSION['coordonnees'] = $coordonnees;
+        // Cookie seulement si le client a coché la case (RGPD)
+        if ($saisie['memoriser']) {
+            Souvenir::memoriserCoordonnees(...array_values($coordonnees));
+        } else {
+            Souvenir::oublierCoordonnees();
+        }
         $_SESSION['derniere_commande'] = $id;
         Panier::vider();
         rediriger('confirmation');
+    }
+
+    /** Lien « Oublier mes coordonnées » */
+    public static function oublier(): void
+    {
+        Csrf::verifier();
+        Souvenir::oublierCoordonnees();
+        unset($_SESSION['coordonnees']);
+        rediriger('commande');
     }
 
     /** C3 Confirmation */

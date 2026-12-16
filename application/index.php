@@ -16,10 +16,11 @@ $r->get('/', [Client::class, 'menu']);
 $r->post('/panier', [Client::class, 'panier']);
 $r->get('/commande', fn () => Client::commande());
 $r->post('/commande', [Client::class, 'valider']);
+$r->post('/oublier-coordonnees', [Client::class, 'oublier']);
 $r->get('/confirmation', [Client::class, 'confirmation']);
 $r->get('/mentions-legales', [Client::class, 'mentions']);
 
-// Espace gérant
+// Espace Ti-Payet (gérant)
 $r->get('/gerant', fn () => rediriger('gerant/commandes'));
 $r->get('/gerant/connexion', fn () => Gerant::connexion());
 $r->post('/gerant/connexion', [Gerant::class, 'connexionPost']);

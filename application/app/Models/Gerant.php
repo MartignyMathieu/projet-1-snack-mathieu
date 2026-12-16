@@ -21,6 +21,12 @@ final class Gerant
         return (int) Database::pdo()->lastInsertId();
     }
 
+    public static function hache(int $id): ?string
+    {
+        $h = Database::query('SELECT mot_de_passe_hache FROM gerant WHERE id = ?', [$id])->fetchColumn();
+        return $h === false ? null : (string) $h;
+    }
+
     /** Renvoie l'id du gérant si l'identifiant et le mot de passe sont bons. */
     public static function verifier(string $identifiant, string $motDePasse): ?int
     {

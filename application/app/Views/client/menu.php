@@ -92,6 +92,6 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
     <?php endif; ?>
     <nav class="liens-bas" aria-label="Liens utiles">
         <a href="<?= e(url('mentions-legales')) ?>">Mentions légales</a>
-        <a href="<?= e(url('gerant/connexion')) ?>">Espace gérant</a>
+        <a href="<?= e(url('gerant/connexion')) ?>">Espace Ti-Payet</a>
     </nav>
 </footer>

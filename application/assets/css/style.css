@@ -60,21 +60,6 @@ body {
     position: relative;
 }
 
-/* Motif de cuisine créole en haut et en bas des pages (décoratif) */
-body::before, body::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0;
-    height: 220px;
-    background: url("../img/motif.svg") repeat;
-    opacity: .35;
-    pointer-events: none;
-    z-index: -1;
-}
-body::before { top: 0; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
-body::after { bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
-.espace-client:has(.bandeau)::before { display: none; }
-
 img { max-width: 100%; display: block; }
 
 h1, h2, h3 { margin: 0; }
@@ -336,3 +321,6 @@ fieldset.allergenes { border: 0; margin: 0 0 16px; padding: 0; }
 .lien-bouton.texte-erreur { color: var(--erreur); }
 .bloc-demo { margin-top: 32px; }
 .bloc-demo .interrupteur[aria-checked="false"] { color: var(--texte-2); }
+.case { display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 16px; font-size: 1rem; cursor: pointer; }
+.case input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--marque); flex: none; }
+.oublier { margin-top: 8px; text-align: center; }

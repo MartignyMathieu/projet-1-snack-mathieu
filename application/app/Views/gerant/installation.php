@@ -23,6 +23,7 @@ $err = fn (string $c) => $erreurs[$c] ?? null;
                     <?php if ($err($champ)): ?><p class="message-erreur"><?= e($err($champ)) ?></p><?php endif; ?>
                 </div>
             <?php endforeach; ?>
+            <label class="case"><input type="checkbox" name="rester_connecte" value="1" checked> Rester connecté sur cet appareil</label>
             <button class="bouton bouton-principal">Créer le compte</button>
         </form>
     </section>

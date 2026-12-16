@@ -25,7 +25,7 @@ PHP 8 sans framework (MVC), PDO, MySQL. Aucune dépendance à installer.
 3. Ouvrir phpMyAdmin, créer la base `snack_ti_payet` (interclassement `utf8mb4_unicode_ci`), puis importer `sql/schema.sql`.
 4. Copier `config/config.example.php` en `config/config.php`. Les valeurs par défaut conviennent pour WampServer. Pour tester en dehors des créneaux de commande, mettre `commandes_toujours_ouvertes` à `true`.
 5. Ouvrir http://localhost/snack-ti-payet/ pour le menu.
-6. Ouvrir http://localhost/snack-ti-payet/gerant/connexion : au premier passage, la page propose de créer le compte gérant.
+6. Ouvrir http://localhost/snack-ti-payet/gerant/connexion (Espace Ti-Payet) : au premier passage, la page propose de créer le compte gérant.
 
 Pour tester sur téléphone, ouvrir l'adresse IP du PC (par exemple http://192.168.1.20/snack-ti-payet/) avec le téléphone connecté au même Wi-Fi.
 
@@ -42,7 +42,8 @@ Pour tester sur téléphone, ouvrir l'adresse IP du PC (par exemple http://192.1
 
 - Commandes seulement de 9h à 11h30 et de 16h à 18h30, heure de La Réunion (RG01). En dehors, la carte reste visible.
 - Plat épuisé : impossible à commander, y compris s'il devient épuisé pendant la commande (RG02).
-- Nom, prénom et téléphone à 10 chiffres obligatoires, avec un message précis en cas d'erreur (RG03).
+- Nom, prénom et téléphone obligatoires (RG03). Le numéro accepte les espaces, points, tirets et les formats +262 et +33, puis il est ramené à 10 chiffres. Les chiffres se regroupent pendant la saisie et les messages d'erreur sont précis (chiffre manquant ou en trop, lettres, indicatif étranger).
+- Cookies de confort, seulement si la case est cochée : coordonnées du client gardées 6 mois sur son appareil, et « Rester connecté » 30 jours pour l'Espace Ti-Payet (jeton signé, invalide si le mot de passe change).
 - Prix figé au moment de la commande (RG11), total par commande et pas de total général (RG13).
 - Statuts dans l'ordre : en attente, prête, puis retirée ou non retirée (RG14).
 - Allergènes obligatoires parmi les 14 allergènes réglementaires, ou « Aucun allergène » (RG05, RG15). Photo facultative.

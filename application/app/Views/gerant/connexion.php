@@ -1,7 +1,7 @@
 <?php use App\Core\Csrf; ?>
 <main id="contenu" class="page page-etroite page-centree">
     <section class="carte-blanche" aria-labelledby="titre-connexion">
-        <h1 id="titre-connexion" class="titre-page">Espace gérant</h1>
+        <h1 id="titre-connexion" class="titre-page">Espace Ti-Payet</h1>
         <?php if (!empty($erreurs['general'])): ?>
             <p class="alerte alerte-erreur" role="alert"><?= e($erreurs['general']) ?></p>
         <?php endif; ?>
@@ -15,6 +15,7 @@
                 <label for="mot_de_passe">Mot de passe</label>
                 <input id="mot_de_passe" name="mot_de_passe" type="password" autocomplete="current-password" required>
             </div>
+            <label class="case"><input type="checkbox" name="rester_connecte" value="1" checked> Rester connecté sur cet appareil</label>
             <button class="bouton bouton-principal">Se connecter</button>
         </form>
     </section>

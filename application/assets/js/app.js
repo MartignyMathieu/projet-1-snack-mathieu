@@ -60,6 +60,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Téléphone : garde seulement chiffres, espaces et +, et regroupe les chiffres pendant la saisie
+    document.querySelectorAll('input[data-telephone]').forEach((champ) => {
+        champ.addEventListener('input', () => {
+            const brut = champ.value.replace(/[^\d+]/g, '');
+            if (brut.startsWith('+') || brut.startsWith('00')) {
+                champ.value = brut.replace(/(?!^)\+/g, '');
+                return;
+            }
+            const c = brut.replace(/\D/g, '').slice(0, 10);
+            const reunion = /^0(262|263|269|692|693|639)/.test(c);
+            const groupes = reunion
+                ? [c.slice(0, 4), c.slice(4, 6), c.slice(6, 8), c.slice(8, 10)]
+                : [c.slice(0, 2), c.slice(2, 4), c.slice(4, 6), c.slice(6, 8), c.slice(8, 10)];
+            champ.value = groupes.filter(Boolean).join(' ');
+        });
+    });
+
     // Garde la position dans le menu après un clic sur + ou −
     const ancre = window.location.hash;
     if (ancre.startsWith('#plat-')) {

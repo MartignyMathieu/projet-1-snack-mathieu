@@ -11,7 +11,7 @@ use App\Models\Commande;
 use App\Models\Gerant;
 use App\Models\Plat;
 
-/** Espace gérant : G1 Connexion, G2 Commandes, G3 Ma carte, G4 et G5 fiche d'un plat. */
+/** Espace Ti-Payet (gérant) : G1 Connexion, G2 Commandes, G3 Ma carte, G4 et G5 fiche d'un plat. */
 final class GerantController
 {
     private const STATUTS = ['prete' => 'prete', 'retiree' => 'retiree', 'non_retiree' => 'non_retiree'];
@@ -24,7 +24,7 @@ final class GerantController
         }
         $installation = !Gerant::existe();
         View::afficher($installation ? 'gerant/installation' : 'gerant/connexion', [
-            'titrePage'   => $installation ? 'Créer le compte gérant' : 'Espace gérant',
+            'titrePage'   => $installation ? 'Créer le compte gérant' : 'Espace Ti-Payet',
             'erreurs'     => $erreurs,
             'identifiant' => $identifiant,
             'espace'      => 'gerant',
@@ -52,7 +52,11 @@ final class GerantController
                 self::connexion($erreurs, $identifiant);
                 return;
             }
-            Auth::connecter(Gerant::creer($identifiant, $motDePasse));
+            $nouveau = Gerant::creer($identifiant, $motDePasse);
+            Auth::connecter($nouveau);
+            if (!empty($_POST['rester_connecte'])) {
+                \App\Core\Souvenir::memoriserConnexion($nouveau, (string) Gerant::hache($nouveau));
+            }
             flash('Compte gérant créé. Gardez bien votre mot de passe.');
             rediriger('gerant/commandes');
         }
@@ -68,6 +72,9 @@ final class GerantController
             return;
         }
         Auth::connecter($id);
+        if (!empty($_POST['rester_connecte'])) {
+            \App\Core\Souvenir::memoriserConnexion($id, (string) Gerant::hache($id));
+        }
         rediriger('gerant/commandes');
     }
 

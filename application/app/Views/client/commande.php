@@ -50,26 +50,33 @@ $idsEpuises = array_column($epuises, 'id');
                 <?php foreach ([
                     'nom'       => ['Nom', 'family-name', 'text'],
                     'prenom'    => ['Prénom', 'given-name', 'text'],
-                    'telephone' => ['Téléphone', 'tel', 'tel'],
+                    'telephone' => ['Téléphone portable ou fixe', 'tel', 'tel'],
                 ] as $champ => [$libelle, $auto, $type]): ?>
                     <div class="champ<?= $err($champ) ? ' champ-erreur' : '' ?>">
                         <label for="<?= $champ ?>"><?= $libelle ?></label>
                         <input id="<?= $champ ?>" name="<?= $champ ?>" type="<?= $type ?>" autocomplete="<?= $auto ?>" required
-                               <?= $champ === 'telephone' ? 'inputmode="numeric" aria-describedby="aide-tel' . ($err($champ) ? ' erreur-telephone' : '') . '"' : ($err($champ) ? 'aria-describedby="erreur-' . $champ . '"' : '') ?>
+                               <?= $champ === 'telephone' ? 'inputmode="tel" maxlength="20" data-telephone aria-describedby="aide-tel' . ($err($champ) ? ' erreur-telephone' : '') . '"' : 'maxlength="60"' . ($err($champ) ? ' aria-describedby="erreur-' . $champ . '"' : '') ?>
                                <?= $err($champ) ? 'aria-invalid="true"' : '' ?>
                                value="<?= e($saisie[$champ] ?? '') ?>">
                         <?php if ($champ === 'telephone'): ?>
-                            <p id="aide-tel" class="aide">10 chiffres, par exemple 0693 27 54 81.</p>
+                            <p id="aide-tel" class="aide">10 chiffres, par exemple 0693 27 54 81. Les numéros en +262 et +33 sont acceptés.</p>
                         <?php endif; ?>
                         <?php if ($err($champ)): ?>
                             <p id="erreur-<?= $champ ?>" class="message-erreur"><?= e($err($champ)) ?></p>
                         <?php endif; ?>
                     </div>
                 <?php endforeach; ?>
+                <label class="case"><input type="checkbox" name="memoriser" value="1" <?= $memorise ? 'checked' : '' ?>> Mémoriser mes coordonnées sur cet appareil pour la prochaine commande</label>
                 <button class="bouton bouton-principal" type="submit" <?= ($epuises || $service === null) ? 'disabled' : '' ?>>
                     Confirmer la commande (<?= e(prix($total)) ?>)
                 </button>
             </form>
+            <?php if ($memorise): ?>
+                <form method="post" action="<?= e(url('oublier-coordonnees')) ?>" class="oublier">
+                    <?= Csrf::champ() ?>
+                    <button class="lien lien-bouton lien-discret">Oublier mes coordonnées sur cet appareil</button>
+                </form>
+            <?php endif; ?>
         </section>
     </div>
 </main>

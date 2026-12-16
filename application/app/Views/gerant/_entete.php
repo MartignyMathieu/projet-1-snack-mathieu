@@ -11,7 +11,7 @@ use App\Core\Csrf;
             <button class="lien lien-bouton">Se déconnecter</button>
         </form>
     </div>
-    <nav class="onglets" aria-label="Espace gérant">
+    <nav class="onglets" aria-label="Espace Ti-Payet">
         <a href="<?= e(url('gerant/commandes')) ?>" <?= $actif === 'commandes' ? 'aria-current="page"' : '' ?>>Commandes</a>
         <a href="<?= e(url('gerant/carte')) ?>" <?= $actif === 'carte' ? 'aria-current="page"' : '' ?>>Carte</a>
     </nav>

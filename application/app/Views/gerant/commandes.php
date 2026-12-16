@@ -12,7 +12,7 @@ $carte = function (array $c, bool $prete): void { ?>
         </div>
         <p class="commande-plats"><?= e(Commande::texteLignes($c)) ?></p>
         <?php if ($c['telephone']): ?>
-            <p><a class="lien lien-discret" href="tel:<?= e($c['telephone']) ?>">Tél. <?= e(trim(chunk_split($c['telephone'], 2, ' '))) ?></a></p>
+            <p><a class="lien lien-discret" href="tel:<?= e($c['telephone']) ?>">Tél. <?= e(\App\Core\Telephone::afficher($c['telephone'])) ?></a></p>
         <?php endif; ?>
         <form method="post" action="<?= e(url('gerant/commandes/' . (int) $c['id'] . '/statut')) ?>" class="commande-actions">
             <?= Csrf::champ() ?>
