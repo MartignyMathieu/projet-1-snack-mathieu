@@ -60,6 +60,21 @@ body {
     position: relative;
 }
 
+/* Petits dessins de cuisine créole en haut et en bas des pages (décoratif) */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 220px;
+    background: url("../img/motif.svg") repeat;
+    opacity: .35;
+    pointer-events: none;
+    z-index: -1;
+}
+body::before { top: 0; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+body::after { bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+.espace-client:has(.bandeau)::before { display: none; }
+
 img { max-width: 100%; display: block; }
 
 h1, h2, h3 { margin: 0; }
