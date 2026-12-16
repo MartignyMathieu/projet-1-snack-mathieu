@@ -47,7 +47,7 @@ Développement en local sur WampServer, puis mise en ligne sur InfinityFree.
 | --- | --- | --- |
 | Interface | HTML, CSS, JavaScript | Pages adaptées au téléphone (mobile d'abord). |
 | Application installable | Manifeste web (PWA) | Le gérant ajoute l'espace gérant à son écran d'accueil comme une application. |
-| Serveur | PHP 8, sans framework, organisé en MVC | Léger, tient dans 100 Mo, maîtrisé et pris en charge par l'hébergeur. |
+| Serveur | PHP 8, sans framework, organisé en MVC | Léger, maîtrisé et pris en charge par l'hébergeur. |
 | Accès aux données | PDO avec requêtes préparées | Protège contre les injections SQL. |
 | Base de données | MySQL | Incluse dans l'offre gratuite. |
 | QR code | Générateur gratuit, image à imprimer et à publier | Pointe vers l'adresse de la carte. |
