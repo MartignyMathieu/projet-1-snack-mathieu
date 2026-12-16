@@ -1,0 +1,335 @@
+/* Snack Ti-Payet, charte « Vanille Bourbon » reprise de la maquette Figma */
+
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/Fraunces-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Figtree";
+    src: url("../fonts/Figtree-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --fond: #FBF7F0;
+    --carte: #FFFFFF;
+    --texte: #2A1E17;
+    --texte-2: #6B5A4E;
+    --marque: #3B2A20;
+    --accent: #8F6215;
+    --bordure-carte: #E7DCCB;
+    --bordure-champ: #8C7B6E;
+    --succes: #2F6B4F;
+    --succes-fond: #E6F0EA;
+    --erreur: #B42318;
+    --erreur-fond: #FBEAE7;
+    --lagon-fond: #D7ECE8;
+    --rayon: 16px;
+    --ombre: 0 4px 12px rgba(59, 42, 32, .06);
+    --titres: "Fraunces", Georgia, "Times New Roman", serif;
+    --texte-police: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: var(--texte-police);
+    font-size: 1.125rem;            /* 18 px */
+    line-height: 1.45;
+    position: relative;
+}
+
+/* Motif de cuisine créole en haut et en bas des pages (décoratif) */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 220px;
+    background: url("../img/motif.svg") repeat;
+    opacity: .35;
+    pointer-events: none;
+    z-index: -1;
+}
+body::before { top: 0; -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent); }
+body::after { bottom: 0; -webkit-mask-image: linear-gradient(transparent, #000); mask-image: linear-gradient(transparent, #000); }
+.espace-client:has(.bandeau)::before { display: none; }
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 { margin: 0; }
+
+a { color: inherit; }
+
+:focus-visible {
+    outline: 3px solid var(--marque);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.visuellement-cache {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.lien-evitement {
+    position: absolute;
+    left: 1rem; top: -4rem;
+    background: var(--marque); color: #fff;
+    padding: .75rem 1rem; border-radius: 10px;
+    z-index: 10;
+}
+.lien-evitement:focus { top: 1rem; }
+
+/* Mise en page */
+.page { width: min(100% - 32px, 1040px); margin: 0 auto; padding: 24px 0 140px; }
+.page-etroite { width: min(100% - 32px, 560px); }
+.page-centree { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-bottom: 40px; }
+.page-gerant { padding-top: 40px; padding-bottom: 60px; }
+
+.entete-page { margin-bottom: 16px; }
+.titre-page { font-family: var(--titres); font-weight: 600; font-size: 2rem; line-height: 1.15; text-align: center; }
+.entete-gerant .titre-page { text-align: left; }
+.titre-section { font-family: var(--titres); font-weight: 600; font-size: 1.875rem; text-align: center; }
+.titre-carte { font-family: var(--titres); font-weight: 600; font-size: 1.375rem; margin-bottom: 12px; }
+.sous-titre { color: var(--texte-2); text-align: center; margin: 4px 0 16px; font-size: 1rem; }
+.vide { color: var(--texte-2); }
+
+/* Bandeau du menu : photo de cuisine au feu de bois, voile sombre puis fondu crème */
+.bandeau {
+    background:
+        linear-gradient(to bottom, rgba(251, 247, 240, 0) 62%, rgba(251, 247, 240, .6) 82%, var(--fond) 100%),
+        linear-gradient(to bottom, rgba(31, 20, 15, .3), rgba(31, 20, 15, .7) 70%, rgba(31, 20, 15, 0) 100%),
+        url("../img/bandeau.jpg") center / cover no-repeat,
+        var(--marque);
+    color: #fff;
+    text-align: center;
+    padding: 56px 16px 64px;
+}
+.bandeau-nom { font-family: var(--titres); font-weight: 600; font-size: 2.25rem; line-height: 1.1; margin: 0; text-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
+.bandeau-horaires { margin: 6px 0 0; font-size: 1rem; }
+
+/* Menu */
+.page-menu { padding-top: 0; }
+.grille-plats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+.carte-plat {
+    background: var(--carte);
+    border: 1px solid var(--bordure-carte);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+    display: flex; flex-direction: column;
+}
+.carte-plat.est-choisi { border: 2px solid var(--marque); }
+.carte-photo { position: relative; aspect-ratio: 16 / 9; background: var(--bordure-carte); }
+.carte-photo img { width: 100%; height: 100%; object-fit: cover; }
+.est-epuise .carte-photo img { filter: grayscale(1); }
+.pastille-prix {
+    position: absolute; right: 8px; bottom: 8px;
+    background: var(--carte); color: var(--accent);
+    font-weight: 700; font-size: 1rem;
+    padding: 2px 9px; border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+}
+.est-epuise .pastille-prix { color: var(--texte-2); }
+.badge-epuise {
+    position: absolute; left: 8px; top: 8px;
+    background: var(--erreur); color: #fff;
+    font-weight: 700; font-size: 1rem;
+    padding: 2px 8px; border-radius: 8px;
+}
+.carte-infos { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.carte-nom { font-family: var(--texte-police); font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.est-epuise .carte-nom { color: var(--texte-2); text-decoration: line-through; }
+.carte-allergenes { margin: 0; color: var(--texte-2); font-size: 1rem; }
+.texte-erreur { color: var(--erreur); }
+
+.selecteur { display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+.quantite { font-weight: 600; font-size: 1.125rem; min-width: 2ch; text-align: center; }
+.bouton-rond {
+    width: 44px; height: 44px; border-radius: 50%;
+    font: inherit; font-size: 1.375rem; font-weight: 600; line-height: 1;
+    cursor: pointer;
+}
+.bouton-moins { background: var(--carte); color: var(--marque); border: 1.5px solid var(--marque); }
+.bouton-plus { background: var(--marque); color: #fff; border: 0; }
+.bouton-rond:disabled { opacity: .45; cursor: not-allowed; }
+
+.ma-selection { display: none; }
+
+/* Barre fixe en bas sur téléphone */
+.barre-bas {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--fond);
+    padding: 12px 16px calc(10px + env(safe-area-inset-bottom));
+    box-shadow: 0 -6px 16px rgba(59, 42, 32, .06);
+}
+.liens-bas { display: flex; justify-content: center; gap: 24px; margin-top: 8px; font-size: 1rem; font-weight: 600; }
+
+/* Boutons */
+.bouton {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 48px; width: 100%;
+    padding: 10px 20px;
+    border-radius: 12px; border: 0;
+    font: inherit; font-weight: 600; text-decoration: none; text-align: center;
+    cursor: pointer;
+}
+.bouton-principal { background: var(--marque); color: #fff; }
+.bouton-secondaire { background: var(--carte); color: var(--marque); border: 1.5px solid var(--marque); }
+.bouton-danger { background: var(--carte); color: var(--erreur); border: 1.5px solid var(--erreur); }
+.bouton:disabled, .bouton.est-desactive { opacity: .5; cursor: not-allowed; }
+
+.lien { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.lien-retour { display: inline-block; font-size: 1rem; margin-bottom: 4px; }
+.lien-bouton { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; cursor: pointer; color: inherit; text-decoration: underline; min-height: 44px; }
+.lien-discret { font-weight: 400; color: var(--texte-2); font-size: 1rem; }
+
+/* Cartes blanches, listes et formulaires */
+.carte-blanche {
+    background: var(--carte);
+    border: 1px solid var(--bordure-champ);
+    border-radius: var(--rayon);
+    padding: 20px;
+}
+.deux-colonnes { display: grid; gap: 16px; }
+.liste-lignes { list-style: none; margin: 0; padding: 0; }
+.liste-lignes li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 1rem; }
+.ligne-droite { display: flex; align-items: center; gap: 12px; }
+.ligne-epuisee span:first-child { color: var(--texte-2); }
+.ligne-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1.5px dashed var(--bordure-champ); padding-top: 10px; margin: 8px 0 12px; font-weight: 600; }
+.ligne-total strong { font-size: 1.5rem; }
+.ligne-info { display: flex; justify-content: space-between; color: var(--texte-2); margin: 0; }
+.ligne-info strong { color: var(--texte); }
+
+.champ { margin-bottom: 14px; }
+.champ label, fieldset legend { display: block; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+.champ input, .champ textarea {
+    width: 100%; min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    color: var(--texte);
+    background: var(--carte);
+    border: 1.5px solid var(--bordure-champ);
+    border-radius: 12px;
+}
+.champ input[type="file"] { padding: 10px; }
+.champ-erreur input, .champ-erreur textarea, fieldset.champ-erreur .puce span { border-color: var(--erreur); }
+.aide { margin: 6px 0 0; color: var(--texte-2); font-size: 1rem; }
+.message-erreur { margin: 6px 0 0; color: var(--erreur); font-weight: 600; font-size: 1rem; }
+
+.alerte { border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; background: var(--lagon-fond); }
+.alerte-erreur { background: var(--erreur-fond); color: var(--erreur); font-weight: 600; }
+.alerte-succes { background: var(--succes-fond); color: var(--succes); font-weight: 600; }
+.alerte-info { background: var(--lagon-fond); }
+
+/* Confirmation */
+.carte-confirmation { text-align: center; box-shadow: var(--ombre); border-color: var(--bordure-carte); }
+.confirmation-titre { font-size: 1.125rem; font-weight: 700; margin-bottom: 8px; }
+.nom-comptoir { font-family: var(--titres); font-weight: 600; font-size: 2.25rem; color: var(--accent); margin: 0 0 10px; }
+.carte-confirmation .liste-lignes li { justify-content: center; }
+
+.texte-long h2 { font-size: 1.125rem; margin: 16px 0 4px; }
+.texte-long h2:first-child { margin-top: 0; }
+.texte-long p { margin: 0; font-size: 1rem; }
+
+/* Espace gérant */
+.entete-gerant { margin-bottom: 20px; }
+.entete-gerant-haut { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.onglets { display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--marque); border-radius: 14px; padding: 4px; background: var(--carte); }
+.onglets a { text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+.onglets a[aria-current="page"] { background: var(--marque); color: #fff; }
+
+.titre-section-gerant { font-family: var(--titres); font-weight: 600; font-size: 1.5rem; margin: 20px 0 10px; }
+.grille-commandes, .grille-carte { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.carte-commande { background: var(--carte); border: 1px solid var(--bordure-champ); border-radius: var(--rayon); padding: 14px; }
+.carte-commande.est-prete { background: var(--succes-fond); border: 1.5px solid var(--succes); }
+.commande-haut { display: flex; align-items: center; gap: 10px; }
+.etiquette-heure { background: var(--lagon-fond); border-radius: 6px; padding: 2px 8px; font-weight: 600; font-size: 1rem; }
+.commande-nom { flex: 1; }
+.commande-total { font-size: 1.25rem; }
+.commande-plats { margin: 8px 0 4px; font-size: 1rem; }
+.carte-commande p { margin: 0 0 6px; }
+.commande-actions { display: flex; gap: 10px; margin-top: 10px; }
+
+.bandeau-nouvelle { background: var(--succes); color: #fff; font-weight: 600; border-radius: 12px; padding: 12px 16px; text-align: center; }
+
+.ligne-plat { display: flex; align-items: center; gap: 12px; background: var(--carte); border: 1px solid var(--bordure-champ); border-radius: var(--rayon); padding: 12px; }
+.vignette { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--bordure-carte); }
+.est-epuise .vignette { filter: grayscale(1); }
+.ligne-plat-infos { flex: 1; }
+.ligne-plat-nom { font-size: 1.125rem; font-weight: 600; margin-bottom: 4px; }
+.est-epuise .ligne-plat-nom { color: var(--texte-2); }
+.ligne-plat-droite { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.bouton-ajout { margin-top: 20px; }
+
+.interrupteur { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; color: var(--succes); }
+.interrupteur-piste { width: 46px; height: 26px; border-radius: 13px; background: var(--succes); position: relative; }
+.interrupteur-piste::after { content: ""; position: absolute; top: 3px; left: 23px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: left .15s; }
+.interrupteur[aria-checked="false"] { color: var(--erreur); }
+.interrupteur[aria-checked="false"] .interrupteur-piste { background: var(--carte); border: 1.5px solid var(--bordure-champ); }
+.interrupteur[aria-checked="false"] .interrupteur-piste::after { left: 3px; top: 2px; background: var(--bordure-champ); }
+
+fieldset.allergenes { border: 0; margin: 0 0 16px; padding: 0; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puce input { position: absolute; opacity: 0; }
+.puce span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--marque); border-radius: 22px; font-size: 1rem; font-weight: 600; cursor: pointer; background: var(--carte); }
+.puce input:checked + span { background: var(--marque); color: #fff; }
+.puce input:checked + span::before { content: "✓ "; white-space: pre; }
+.puce input:focus-visible + span { outline: 3px solid var(--marque); outline-offset: 3px; }
+.apercu-photo { width: 120px; height: 80px; object-fit: cover; border-radius: 10px; margin-bottom: 8px; }
+.retirer-plat { margin-top: 16px; text-align: center; }
+
+/* Tablette */
+@media (min-width: 768px) {
+    .grille-commandes { grid-template-columns: repeat(2, 1fr); }
+    .grille-carte { grid-template-columns: repeat(2, 1fr); }
+    .deux-colonnes { grid-template-columns: 1fr 1fr; align-items: start; }
+    .titre-page { font-size: 2.5rem; }
+}
+
+/* PC */
+@media (min-width: 1024px) {
+    .bandeau { padding: 72px 16px 96px; }
+    .bandeau-nom { font-size: 4rem; }
+    .bandeau-horaires { font-size: 1.5rem; }
+    .menu-colonnes { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 40px; align-items: start; }
+    .titre-section { font-size: 2.5rem; }
+    .grille-plats { gap: 16px; }
+    .carte-photo { aspect-ratio: 16 / 7; }
+    .ma-selection { display: block; position: sticky; top: 24px; margin-top: 110px; background: var(--carte); border: 1px solid var(--bordure-champ); border-radius: var(--rayon); padding: 20px; }
+    .barre-bas { position: static; box-shadow: none; background: transparent; padding: 24px 16px 40px; }
+    .bouton-mobile { display: none; }
+    .page { padding-bottom: 40px; }
+    .grille-commandes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
+.lien-bouton.texte-erreur { color: var(--erreur); }

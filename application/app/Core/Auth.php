@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Core;
+
+/** Accès à l'espace gérant (RG08). */
+final class Auth
+{
+    public static function connecter(int $gerantId): void
+    {
+        session_regenerate_id(true);
+        $_SESSION['gerant_id'] = $gerantId;
+    }
+
+    public static function deconnecter(): void
+    {
+        unset($_SESSION['gerant_id']);
+        session_regenerate_id(true);
+    }
+
+    public static function estConnecte(): bool
+    {
+        return isset($_SESSION['gerant_id']);
+    }
+
+    public static function exiger(): void
+    {
+        if (!self::estConnecte()) {
+            rediriger('gerant/connexion');
+        }
+    }
+
+    /** Freine les essais de mot de passe : 5 essais, puis attente de 5 minutes. */
+    public static function tropDEssais(): bool
+    {
+        $e = $_SESSION['essais'] ?? ['n' => 0, 't' => 0];
+        if ($e['n'] >= 5 && time() - $e['t'] < 300) {
+            return true;
+        }
+        if (time() - $e['t'] >= 300) {
+            $_SESSION['essais'] = ['n' => 0, 't' => time()];
+        }
+        return false;
+    }
+
+    public static function noterEchec(): void
+    {
+        $e = $_SESSION['essais'] ?? ['n' => 0, 't' => time()];
+        $_SESSION['essais'] = ['n' => $e['n'] + 1, 't' => time()];
+    }
+}

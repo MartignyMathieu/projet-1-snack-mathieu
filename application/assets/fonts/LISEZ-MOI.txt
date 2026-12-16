@@ -1,0 +1,2 @@
+Polices à déposer ici (format woff2) : Fraunces-SemiBold, Figtree-Regular, Figtree-SemiBold, Figtree-Bold.
+Elles sont gratuites (licence SIL Open Font License) et servies depuis le site, sans appel à Google Fonts (RGPD).

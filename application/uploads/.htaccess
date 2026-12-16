@@ -1,0 +1,5 @@
+# Les photos des plats sont des images : aucun script ne doit s'exécuter ici
+Options -Indexes
+<FilesMatch "\.(php|phtml|php\d|phar|cgi|pl|py)$">
+    Require all denied
+</FilesMatch>

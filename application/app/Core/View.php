@@ -1,0 +1,17 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Core;
+
+/** Affiche une vue dans la mise en page commune. */
+final class View
+{
+    public static function afficher(string $vue, array $donnees = [], string $layout = 'layout'): void
+    {
+        extract($donnees, EXTR_SKIP);
+        ob_start();
+        require APP_DIR . '/Views/' . $vue . '.php';
+        $contenu = ob_get_clean();
+        require APP_DIR . '/Views/' . $layout . '.php';
+    }
+}
