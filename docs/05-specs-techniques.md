@@ -41,6 +41,8 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 
 Développement en local sur WampServer, puis mise en ligne sur InfinityFree.
 
+**Solution de secours :** si InfinityFree pose problème (inscription refusée, limites atteintes), l'application passe sur **GoogieHost**, également gratuit avec PHP, MySQL, phpMyAdmin et SSL. Le code ne change pas : il suffit d'envoyer les fichiers par FTP et d'importer la base.
+
 ## 3. Technologies utilisées
 
 | Couche | Technologie | Rôle |
