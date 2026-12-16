@@ -36,7 +36,7 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 | Espace disque | 5 Go | Largement suffisant pour le code, la base et les photos des plats. |
 | Trafic | Environ 50 000 requêtes par jour | Suffisant pour 200 repas par jour et le rechargement de la page du gérant. |
 | Adresse | Sous-domaine gratuit `snack-ti-payet.site.je` (compte créé le 16/12/2026, dossier `htdocs`) | Pas de nom de domaine à payer chaque année. |
-| HTTPS | Certificat SSL gratuit, installé depuis l'espace client | Les coordonnées des clients circulent chiffrées. |
+| HTTPS | Certificat SSL fourni automatiquement par l'hébergeur pour les sous-domaines gratuits | Les coordonnées des clients circulent chiffrées. |
 | Mise en ligne | Envoi des fichiers par FTP (FileZilla) | Outil gratuit. |
 
 Développement en local sur WampServer, puis mise en ligne sur InfinityFree.
