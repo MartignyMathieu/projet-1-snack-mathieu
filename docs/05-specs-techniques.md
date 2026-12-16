@@ -31,7 +31,7 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 
 | Élément | Choix | Pourquoi |
 | --- | --- | --- |
-| Hébergeur | InfinityFree, offre gratuite | Gratuite, sans carte bancaire et sans publicité imposée sur le site. Respecte le budget du client sans abonnement. *(alwaysdata, prévu au départ, ne fonctionnait pas.)* |
+| Hébergeur | InfinityFree, offre gratuite | Gratuite, sans carte bancaire et sans publicité imposée sur le site. Respecte le budget du client sans abonnement. |
 | Langage et base | PHP 8.4 et MySQL, avec phpMyAdmin | Compatibles avec la stack prévue, rien à changer dans le code. |
 | Espace disque | 5 Go | Largement suffisant pour le code, la base et les photos des plats. |
 | Trafic | Environ 50 000 requêtes par jour | Suffisant pour 200 repas par jour et le rechargement de la page du gérant. |
