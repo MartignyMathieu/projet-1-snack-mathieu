@@ -1,0 +1,60 @@
+# Envoie le dossier application/ sur InfinityFree à chaque modification poussée sur main.
+# Les identifiants viennent des secrets du dépôt (Settings > Secrets and variables > Actions).
+
+name: Déploiement InfinityFree
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "application/**"
+      - ".github/workflows/deploiement.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement
+  cancel-in-progress: false
+
+jobs:
+  deployer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Vérifier la syntaxe PHP
+        run: find application -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Créer config.php à partir des secrets
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          php -r '
+            $c = require "application/config/config.example.php";
+            $c["db"] = [
+              "dsn" => "mysql:host=" . getenv("DB_HOST") . ";dbname=" . getenv("DB_NAME") . ";charset=utf8mb4",
+              "user" => getenv("DB_USER"),
+              "password" => getenv("DB_PASSWORD"),
+            ];
+            $c["commandes_toujours_ouvertes"] = false;
+            file_put_contents("application/config/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");
+          '
+
+      - name: Envoyer sur InfinityFree (FTP)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./application/
+          server-dir: /htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            README.md
+            uploads/*.jpg
+            uploads/*.png
+            uploads/*.webp
