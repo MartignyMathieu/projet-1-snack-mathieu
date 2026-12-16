@@ -12,11 +12,11 @@ flowchart LR
         G["Navigateur<br/>(espace gérant)"]
     end
 
-    subgraph serveur["Serveur alwaysdata (offre gratuite)"]
+    subgraph serveur["Serveur InfinityFree (offre gratuite)"]
         direction TB
         W["Application PHP<br/>partie client + espace gérant"]
         F["Dossier photos<br/>des barquettes"]
-        DB[("Base MariaDB")]
+        DB[("Base MySQL")]
         W --> F
         W --> DB
     end
@@ -31,13 +31,15 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 
 | Élément | Choix | Pourquoi |
 | --- | --- | --- |
-| Hébergeur | alwaysdata, offre gratuite | Gratuite, sans carte bancaire, hébergeur français. Respecte le budget sans abonnement. |
-| Espace disque | 100 Mo | Suffisant pour le code, la base et une vingtaine de photos compressées. |
-| Adresse | Sous-domaine gratuit, par exemple `snack-ti-payet.alwaysdata.net` | Pas de nom de domaine à payer chaque année. *(À confirmer à l'inscription.)* |
-| HTTPS | Certificat Let's Encrypt, gratuit | Les coordonnées des clients circulent chiffrées. |
-| Mise en ligne | Envoi des fichiers par SFTP, ou déploiement depuis le dépôt GitHub | Outils gratuits. |
+| Hébergeur | InfinityFree, offre gratuite | Gratuite, sans carte bancaire et sans publicité imposée sur le site. Respecte le budget du client sans abonnement. *(alwaysdata, prévu au départ, ne fonctionnait pas.)* |
+| Langage et base | PHP 8 et MySQL, avec phpMyAdmin | Compatibles avec la stack prévue, rien à changer dans le code. |
+| Espace disque | 5 Go | Largement suffisant pour le code, la base et les photos des plats. |
+| Trafic | Environ 50 000 requêtes par jour | Suffisant pour 200 repas par jour et le rechargement de la page du gérant. |
+| Adresse | Sous-domaine gratuit, par exemple `snack-ti-payet.infinityfreeapp.com` | Pas de nom de domaine à payer chaque année. *(Nom exact à confirmer à l'inscription.)* |
+| HTTPS | Certificat SSL gratuit, installé depuis l'espace client | Les coordonnées des clients circulent chiffrées. |
+| Mise en ligne | Envoi des fichiers par FTP (FileZilla) | Outil gratuit. |
 
-Développement en local sur WampServer, puis mise en ligne sur alwaysdata.
+Développement en local sur WampServer, puis mise en ligne sur InfinityFree.
 
 ## 3. Technologies utilisées
 
@@ -47,7 +49,7 @@ Développement en local sur WampServer, puis mise en ligne sur alwaysdata.
 | Application installable | Manifeste web (PWA) | Le gérant ajoute l'espace gérant à son écran d'accueil comme une application. |
 | Serveur | PHP 8, sans framework, organisé en MVC | Léger, tient dans 100 Mo, maîtrisé et pris en charge par l'hébergeur. |
 | Accès aux données | PDO avec requêtes préparées | Protège contre les injections SQL. |
-| Base de données | MariaDB (compatible MySQL) | Incluse dans l'offre gratuite. |
+| Base de données | MySQL | Incluse dans l'offre gratuite. |
 | QR code | Générateur gratuit, image à imprimer et à publier | Pointe vers l'adresse de la carte. |
 | Versionnage | Git et GitHub | Suivi du code et des documents. |
 
@@ -116,7 +118,7 @@ Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve 
 | Barquette épuisée (RG02) | Champ `disponible` ; une commande qui contient une barquette épuisée est refusée par le serveur. |
 | Validation d'une commande (US11 à US13) | Un clic sur « Valider », « Remise et payée » ou « Non retirée » met à jour le champ `statut` ; seul un changement dans l'ordre prévu est accepté par le serveur. |
 | Liste des commandes à jour, sans appel | La page du gérant se recharge toute seule toutes les 30 secondes. |
-| Photos | Formats JPEG ou WebP, réduites à l'envoi pour tenir dans les 100 Mo. |
+| Photos | Formats JPEG ou WebP, réduites à l'envoi pour que les pages restent légères. |
 
 ## 6. Sécurité et données personnelles
 
@@ -124,11 +126,14 @@ Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve 
 - Espace gérant inaccessible sans connexion (RG08).
 - Jeton anti-CSRF sur tous les formulaires.
 - Contrôle des fichiers envoyés : type image et taille maximale.
-- Coordonnées des clients supprimées automatiquement après le délai fixé avec le gérant (RG10).
+- Coordonnées des clients supprimées automatiquement après le délai fixé avec le gérant (RG10). L'offre gratuite n'a pas de tâches planifiées (cron) : le nettoyage se lance quand le gérant ouvre son espace.
 - Mentions légales et information des clients sur l'usage de leurs données, en bas de la carte.
 
 ## 7. Limites de l'offre gratuite
 
-- 100 Mo d'espace disque au total, base et photos comprises.
-- Pas de surveillance ni d'assistance avancée.
-- Si le snack grandit, l'hébergeur propose des offres payantes. Ce ne sera pas nécessaire pour 200 repas par jour.
+- Pas d'envoi d'e-mails : l'application n'en a pas besoin, le client voit sa confirmation à l'écran.
+- Pas de tâches planifiées (cron) : les traitements automatiques se lancent à l'ouverture de l'espace gérant.
+- Assistance par forum seulement, sans garantie de disponibilité.
+- Un compte inutilisé longtemps est supprimé par l'hébergeur : ici, l'application sert tous les jours.
+- Localisation des serveurs à vérifier à l'inscription, pour l'information RGPD des clients.
+- Si le snack grandit, InfinityFree propose des offres payantes. Ce ne sera pas nécessaire pour 200 repas par jour.
