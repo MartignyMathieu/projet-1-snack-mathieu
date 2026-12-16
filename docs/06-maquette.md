@@ -115,7 +115,7 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 - **Un plat épuisé est barré à la craie**, avec « Épuisé aujourd'hui ! » écrit à côté, comme le fait le gérant.
 - **La confirmation et le « À préparer » du gérant** sont aussi des ardoises.
 - **Une petite photo par plat**, à côté du nom : le nom et le prix restent l'information principale.
-- **La frise de lambrequins** reste la seule décoration, en haut des écrans.
+- **Une barre d'état iPhone réaliste** (heure, réseau, Wi-Fi, batterie) en haut des écrans téléphone, à la place de l'ancienne frise décorative.
 
 ### Couleurs
 
@@ -158,7 +158,7 @@ Référence : [Référentiel général d'amélioration de l'accessibilité](http
 
 | Critère RGAA | Application dans la maquette |
 | --- | --- |
-| 1.1 et 1.2 · Images | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet en barquette, avec riz et grains » ; frise de lambrequins décorative, ignorée par les lecteurs d'écran. |
+| 1.1 et 1.2 · Images | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet en barquette, avec riz et grains » ; icônes de la barre d'état décoratives, ignorées par les lecteurs d'écran. |
 | 3.1 · Information par la couleur | « Épuisé » et « Disponible » sont écrits en toutes lettres, le plat épuisé est barré, les erreurs sont expliquées en texte. |
 | 3.2 · Contraste du texte | De 5,9 : 1 à 14,6 : 1 (voir la charte). |
 | 3.3 · Contraste des composants | Bordures des champs à 4,5 : 1, boutons « – » et « + » contrastés sur l'ardoise. |
