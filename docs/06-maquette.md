@@ -4,8 +4,9 @@
 
 **Maquette et prototype cliquable :** [Snack Ti-Payet – Maquette Ardoise](https://www.figma.com/design/Ac6C2EF7f0sGrpNbOsGhy4)
 
-Le fichier contient deux pages :
+Le fichier contient trois pages :
 
+- **Wireframes (croquis)** : les wireframes basse fidélité des 9 écrans du MVP, à regarder en premier.
 - **Téléphone** : les écrans au format iPhone 18 Pro (402 × 874 px), leurs états, les versions petit écran 360 px, les composants et la fiche d'accessibilité RGAA.
 - **PC** : les mêmes vues au format MacBook Pro 14" (1512 × 982 px).
 
@@ -19,7 +20,27 @@ Les plats, prix, allergènes et noms de clients sont des exemples fictifs. Les p
 4. Cliquer sur **▶ Présenter**, puis naviguer en cliquant sur les boutons et les liens soulignés. La touche **R** recommence le parcours depuis le début.
 5. Pour montrer les états d'erreur et les versions 360 px, revenir dans l'éditeur et zoomer sur la deuxième et la troisième rangée de la page Téléphone.
 
-## 2. Schéma d'enchaînement des écrans
+## 2. Wireframes basse fidélité
+
+Avant la maquette, les 9 écrans du MVP ont été dessinés en croquis noir et blanc (page **Wireframes (croquis)** du fichier Figma). Ils servent à valider le contenu et l'ordre des écrans, sans se laisser distraire par les couleurs ou les photos.
+
+- **Style papier** : écriture manuscrite, traits noirs, cases barrées d'une croix pour les photos, barres grises pour les paragraphes, boutons principaux grisés.
+- **Parcours client** (1re rangée) : C1 Menu du jour → C2 Ma commande et coordonnées → C3 Confirmation, plus C4 Mentions légales.
+- **Parcours gérant** (2e rangée) : G1 Connexion → G2 Commandes du service → G3 Ma carte → G4 Modifier un plat → G5 Ajouter un plat.
+
+| Écran | Ce que montre le croquis |
+| --- | --- |
+| C1 | Nom du snack et horaires, ardoise avec les 4 plats (photo, nom, allergènes, prix, « – » / « + »), plat épuisé barré, paiement en espèces, lien mentions légales, bouton « Voir ma commande » avec le total |
+| C2 | Retour au menu, récapitulatif et total, lien « Modifier ma commande », champs Nom, Prénom, Téléphone, bouton « Confirmer la commande » |
+| C3 | Coche de validation, « Merci Lucas ! », nom à donner au comptoir en grand, total à payer en espèces, heure de retrait |
+| C4 | Retour au menu et 4 rubriques : éditeur, hébergeur, données, droits |
+| G1 | Identifiant, mot de passe, bouton « Se connecter » |
+| G2 | Onglets Commandes / Carte, commande « À préparer » avec « Valider : commande prête », commande « Prête à remettre » avec « Remise et payée » et « Non retirée », sans total général |
+| G3 | Liste des plats avec photo, interrupteur Disponible / Épuisé et lien « Modifier », bouton « + Ajouter un plat » |
+| G4 | Nom, description, prix, allergènes obligatoires, photo facultative, « Enregistrer », lien « Retirer ce plat de la carte » |
+| G5 | Même formulaire vide avec des exemples, bouton « Ajouter à la carte » |
+
+## 3. Schéma d'enchaînement des écrans
 
 ```mermaid
 flowchart TD
@@ -54,7 +75,7 @@ flowchart TD
     end
 ```
 
-## 3. Écrans du MVP
+## 4. Écrans du MVP
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
@@ -68,7 +89,7 @@ flowchart TD
 | **G4 · Modifier un plat** | Nom, description, prix, allergènes obligatoires, photo facultative, lien « Retirer ce plat de la carte ». | US08 |
 | **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
 
-## 4. États et variantes
+## 5. États et variantes
 
 | Cadre Figma | Ce qu'il montre |
 | --- | --- |
@@ -86,7 +107,7 @@ flowchart TD
 | États de focus clavier | Exemples de contour de focus sur un bouton, un lien, un champ et le bouton « + » de l'ardoise (RGAA 10.7) |
 | Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
-## 5. Responsive : téléphone et PC
+## 6. Responsive : téléphone et PC
 
 Le contenu, les couleurs et les tailles de texte sont les mêmes partout. Seule la disposition change.
 
@@ -104,7 +125,7 @@ Règles communes :
 - Zones cliquables d'au moins 44 × 44 px, y compris les boutons « – » et « + ».
 - Aucun défilement horizontal à 320 px de large ; mise en page vérifiée à 360 px.
 
-## 6. Charte graphique : « L'ardoise du snack »
+## 7. Charte graphique : « L'ardoise du snack »
 
 Retours sur les versions précédentes : textes trop petits, couleurs trop sombres, rendu trop « IA », accessibilité RGAA à revoir. Cette direction reprend l'ardoise écrite à la main au-dessus du comptoir des snacks réunionnais.
 
@@ -152,7 +173,7 @@ L'écriture manuscrite est réservée aux titres. Tout ce qui se lit en détail,
 - **Styles de texte** nommés par usage et taille : « Craie/52 », « Texte gras/18 », « Texte/17 »…
 - **Composants regroupés en variantes** : Bouton (Principal, Secondaire, Danger), Plat ardoise (Zéro, Choisi, Épuisé), Interrupteur (Disponible, Épuisé), Onglets (Commandes, Carte). Ils servent de base pour coder les composants de l'interface.
 
-## 7. Accessibilité (RGAA 4.1.2)
+## 8. Accessibilité (RGAA 4.1.2)
 
 Référence : [Référentiel général d'amélioration de l'accessibilité](https://accessibilite.numerique.gouv.fr/), version 4.1.2, 106 critères. Les critères ci-dessous sont ceux qui concernent cette application. Ils sont aussi affichés dans le cadre « Notes d'accessibilité » de la page Téléphone dans Figma.
 
