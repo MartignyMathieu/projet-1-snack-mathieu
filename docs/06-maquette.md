@@ -60,7 +60,7 @@ flowchart TD
 | --- | --- | --- |
 | **C1 · Menu du jour** | Tous les plats sur l'ardoise, visibles sans faire défiler : photo, nom, prix, allergènes (« Allergènes indiqués sous chaque plat » sous le titre) et boutons « – » / « + » pour choisir ou retirer un plat. Plat épuisé barré. En bas : « Paiement en espèces », lien « Mentions légales » et bouton « Voir ma commande » avec le nombre de plats et le total. | US01, US02, US03, US04 |
 | **C2 · Ma commande et coordonnées** | Récapitulatif des plats et du total à payer en espèces, lien « Modifier ma commande », champs Nom, Prénom, Téléphone, bouton « Confirmer la commande ». | US04, US05, US06 |
-| **C3 · Confirmation** | Ardoise « Mèsi Sarah ! », nom à donner au comptoir écrit en grand, total à payer, heure de retrait. | US06 |
+| **C3 · Confirmation** | Ardoise « Merci Lucas ! », nom à donner au comptoir écrit en grand, total à payer, heure de retrait. | US06 |
 | **C4 · Mentions légales** | Page ouverte par le lien du menu : éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
 | **G2 · Commandes du service** | Titre « Commandes » et onglets. Section « À préparer » : une carte par commande (heure, nom, plats, téléphone, total de la commande) avec « Valider : commande prête ». Section « Prêtes à remettre » : boutons « Remise et payée » et « Non retirée ». Pas de total général. | US10 à US13 |
@@ -76,7 +76,7 @@ flowchart TD
 | État · C1 commandes fermées | Horaires de commande et prochaine ouverture |
 | État · C2 numéro invalide | Champ en rouge et message « il manque 2 chiffres » avec un exemple |
 | État · C2 plat épuisé entre-temps | Plat barré, message d'explication, confirmation bloquée |
-| État · G2 commande validée | La commande passe en vert « Prête : à remettre à Sarah Hoarau » |
+| État · G2 commande validée | La commande passe en vert « Prête : à remettre à Lucas Técher » |
 | État · G2 aucune commande | Message avant l'ouverture des commandes |
 | État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle commande · 10:15 », sans appel ni sonnerie |
 | État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |

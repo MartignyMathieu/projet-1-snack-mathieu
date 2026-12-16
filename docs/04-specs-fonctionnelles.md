@@ -140,9 +140,9 @@ Alors il voit les 5 commandes, de la plus ancienne à la plus récente, avec nom
 
 **US11 : valider une commande préparée**
 ```
-Étant donné la commande de Sarah Hoarau en attente
+Étant donné la commande de Lucas Técher en attente
 Quand le gérant touche « Valider : commande prête »
-Alors la commande passe en « Prête : à remettre à Sarah Hoarau »
+Alors la commande passe en « Prête : à remettre à Lucas Técher »
 ```
 
 **US12 : commande remise et payée**
