@@ -32,10 +32,10 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 | Élément | Choix | Pourquoi |
 | --- | --- | --- |
 | Hébergeur | InfinityFree, offre gratuite | Gratuite, sans carte bancaire et sans publicité imposée sur le site. Respecte le budget du client sans abonnement. *(alwaysdata, prévu au départ, ne fonctionnait pas.)* |
-| Langage et base | PHP 8 et MySQL, avec phpMyAdmin | Compatibles avec la stack prévue, rien à changer dans le code. |
+| Langage et base | PHP 8.4 et MySQL, avec phpMyAdmin | Compatibles avec la stack prévue, rien à changer dans le code. |
 | Espace disque | 5 Go | Largement suffisant pour le code, la base et les photos des plats. |
 | Trafic | Environ 50 000 requêtes par jour | Suffisant pour 200 repas par jour et le rechargement de la page du gérant. |
-| Adresse | Sous-domaine gratuit, par exemple `snack-ti-payet.infinityfreeapp.com` | Pas de nom de domaine à payer chaque année. *(Nom exact à confirmer à l'inscription.)* |
+| Adresse | Sous-domaine gratuit `snack-ti-payet.site.je` (compte créé le 16/12/2026, dossier `htdocs`) | Pas de nom de domaine à payer chaque année. |
 | HTTPS | Certificat SSL gratuit, installé depuis l'espace client | Les coordonnées des clients circulent chiffrées. |
 | Mise en ligne | Envoi des fichiers par FTP (FileZilla) | Outil gratuit. |
 
