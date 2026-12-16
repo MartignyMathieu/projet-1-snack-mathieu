@@ -6,15 +6,15 @@
 
 Le fichier contient deux pages :
 
-- **Téléphone** : les écrans en 390 × 844 px, leurs états, les versions petit écran 360 px, les composants et la fiche d'accessibilité RGAA.
-- **PC** : les mêmes vues en 1440 × 900 px.
+- **Téléphone** : les écrans au format iPhone 18 Pro (402 × 874 px), leurs états, les versions petit écran 360 px, les composants et la fiche d'accessibilité RGAA.
+- **PC** : les mêmes vues au format MacBook Pro 14" (1512 × 982 px).
 
-Les plats, prix, allergènes et noms de clients sont des exemples fictifs.
+Les plats, prix, allergènes et noms de clients sont des exemples fictifs. Les photos des plats ont été générées pour la maquette : elles seront remplacées par les vraies photos du snack.
 
 ### Présenter la maquette dans Figma
 
 1. Ouvrir la page **Téléphone** ou **PC** dans la colonne de gauche.
-2. Dans le panneau de droite, onglet **Prototype**, choisir l'appareil : **iPhone 16** pour la page Téléphone, **MacBook Pro 14"** ou **Bureau** pour la page PC.
+2. Dans le panneau de droite, onglet **Prototype**, choisir l'appareil : **iPhone 18 Pro** pour la page Téléphone, **MacBook Pro 14"** pour la page PC.
 3. Dans la partie **Flux** du même panneau, cliquer sur le flux à présenter : « Client · téléphone », « Gérant · téléphone », « Client · PC » ou « Gérant · PC ».
 4. Cliquer sur **▶ Présenter**, puis naviguer en cliquant sur les boutons et les liens soulignés. La touche **R** recommence le parcours depuis le début.
 5. Pour montrer les états d'erreur et les versions 360 px, revenir dans l'éditeur et zoomer sur la deuxième et la troisième rangée de la page Téléphone.
@@ -58,13 +58,13 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **C1 · Menu du jour** | Tous les plats sur l'ardoise, visibles sans faire défiler : nom, prix, allergènes et boutons « – » / « + » pour choisir ou retirer un plat. Plat épuisé barré. En bas : « Paiement en espèces », lien « Mentions légales » et bouton « Voir ma commande » avec le nombre de plats et le total. | US01, US02, US03, US04 |
-| **C2 · Ma commande et coordonnées** | Récapitulatif des plats et du total à payer en espèces, lien « Modifier ma commande », champs Nom, Prénom, Téléphone, rappel « Au comptoir, donnez simplement votre nom », bouton « Confirmer la commande ». | US04, US05, US06 |
+| **C1 · Menu du jour** | Tous les plats sur l'ardoise, visibles sans faire défiler : photo, nom, prix, allergènes et boutons « – » / « + » pour choisir ou retirer un plat. Plat épuisé barré. En bas : « Paiement en espèces », lien « Mentions légales » et bouton « Voir ma commande » avec le nombre de plats et le total. | US01, US02, US03, US04 |
+| **C2 · Ma commande et coordonnées** | Récapitulatif des plats et du total à payer en espèces, lien « Modifier ma commande », champs Nom, Prénom, Téléphone, bouton « Confirmer la commande ». | US04, US05, US06 |
 | **C3 · Confirmation** | Ardoise « Mèsi Sarah ! », nom à donner au comptoir écrit en grand, total à payer, heure de retrait. | US06 |
 | **C4 · Mentions légales** | Page ouverte par le lien du menu : éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
-| **G2 · Commandes du service** | Une carte par commande : heure, nom, plats, téléphone, total de la commande et bouton « Valider : commande prête ». Pas de total général. | US10, US11 |
-| **G3 · Ma carte** | Une ligne par plat avec interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
+| **G2 · Commandes du service** | Titre « Commandes » et onglets, puis une carte par commande : heure, nom, plats, téléphone, total de la commande et bouton « Valider : commande prête ». Pas de total général. | US10, US11 |
+| **G3 · Ma carte** | Une ligne par plat avec photo, interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
 | **G4 · Modifier un plat** | Nom, description, prix, allergènes obligatoires, photo facultative, lien « Retirer ce plat de la carte ». | US08 |
 | **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
 
@@ -81,7 +81,7 @@ flowchart TD
 | État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle commande · 10:15 », sans appel ni sonnerie |
 | État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |
 | C1 et C3 · petit écran 360 px | Mise en page vérifiée sur les téléphones étroits |
-| Page PC | C1 à C4 et G1 à G5 en 1440 × 900 px |
+| Page PC | C1 à C4 et G1 à G5 au format MacBook Pro 14" (1512 × 982 px) |
 | Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
 ## 5. Responsive : téléphone et PC
@@ -90,13 +90,14 @@ Le contenu, les couleurs et les tailles de texte sont les mêmes partout. Seule 
 
 | Largeur d'écran | Client | Gérant |
 | --- | --- | --- |
-| Moins de 768 px (téléphone) | Une colonne. C1 : ardoise du menu, puis barre fixe en bas avec le paiement, les mentions légales et « Voir ma commande ». C2 : récapitulatif puis coordonnées, bouton fixe en bas. | Une colonne de commandes ; formulaires sur une colonne. |
+| Moins de 768 px (téléphone, maquette en 402 px) | Une colonne. C1 : ardoise du menu, puis barre fixe en bas avec le paiement, les mentions légales et « Voir ma commande ». C2 : récapitulatif puis coordonnées, bouton fixe en bas. | Une colonne de commandes ; formulaires sur une colonne. |
 | 768 à 1023 px (tablette) | Disposition du téléphone, contenu centré sur 600 px. | Commandes et plats sur deux colonnes. |
-| 1024 px et plus (PC) | C1 : ardoise à gauche, encadré « Ma sélection » à droite avec le total et « Voir ma commande ». C2 : récapitulatif à gauche, coordonnées à droite. C3 et C4 centrés. | G2 : grille de commandes sur trois colonnes. G3 : plats sur deux colonnes. G4 et G5 : informations à gauche, allergènes et photo à droite. |
+| 1024 px et plus (PC, maquette en 1512 px) | C1 : ardoise à gauche, encadré « Ma sélection » à droite avec le total et « Voir ma commande ». C2 : récapitulatif à gauche, coordonnées à droite. C3 et C4 centrés. | G2 : grille de commandes sur trois colonnes. G3 : plats sur deux colonnes. G4 et G5 : informations à gauche, allergènes et photo à droite. |
 
 Règles communes :
 
 - Contenu limité à 1200 px de large sur PC, centré.
+- Marge de 62 px en haut des écrans téléphone, pour ne pas passer sous la Dynamic Island et la barre d'état.
 - Texte courant à 18 px, jamais moins de 16 px, sur tous les formats.
 - Zones cliquables d'au moins 44 × 44 px, y compris les boutons « – » et « + ».
 - Aucun défilement horizontal à 320 px de large ; mise en page vérifiée à 360 px.
@@ -111,7 +112,7 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 - **Le menu est écrit à la craie sur une ardoise** encadrée de bois : noms des plats et prix en grosses lettres manuscrites.
 - **Un plat épuisé est barré à la craie**, avec « Épuisé aujourd'hui ! » écrit à côté, comme le fait le gérant.
 - **La confirmation et le « À préparer » du gérant** sont aussi des ardoises.
-- **Pas de photos sur le menu** : c'est le nom et le prix qui priment, comme au comptoir.
+- **Une petite photo par plat**, à côté du nom : le nom et le prix restent l'information principale.
 - **La frise de lambrequins** reste la seule décoration, en haut des écrans.
 
 ### Couleurs
@@ -148,7 +149,7 @@ Référence : [Référentiel général d'amélioration de l'accessibilité](http
 
 | Critère RGAA | Application dans la maquette |
 | --- | --- |
-| 1.1 et 1.2 · Images | Texte alternatif pour le logo et les photos éventuelles ; frise de lambrequins décorative, ignorée par les lecteurs d'écran. |
+| 1.1 et 1.2 · Images | Texte alternatif pour chaque photo de plat, par exemple « Carri poulet en barquette, avec riz et grains » ; frise de lambrequins décorative, ignorée par les lecteurs d'écran. |
 | 3.1 · Information par la couleur | « Épuisé » et « Disponible » sont écrits en toutes lettres, le plat épuisé est barré, les erreurs sont expliquées en texte. |
 | 3.2 · Contraste du texte | De 5,9 : 1 à 14,6 : 1 (voir la charte). |
 | 3.3 · Contraste des composants | Bordures des champs à 4,5 : 1, boutons « – » et « + » contrastés sur l'ardoise. |
