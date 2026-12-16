@@ -338,7 +338,7 @@ final class GerantController
         Auth::exiger();
         Csrf::verifier();
         Plat::retirer($id);
-        flash('Plat retiré de la carte.');
+        flash('Plat supprimé de la carte.');
         rediriger('gerant/carte');
     }
 

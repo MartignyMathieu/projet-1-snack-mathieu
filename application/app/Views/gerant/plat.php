@@ -63,9 +63,9 @@ $action = $plat ? url('gerant/plats/' . (int) $plat['id']) : url('gerant/plats/n
     </form>
 
     <?php if ($plat): ?>
-        <form method="post" action="<?= e(url('gerant/plats/' . (int) $plat['id'] . '/retirer')) ?>" class="retirer-plat" data-confirmer="Retirer « <?= e($plat['nom']) ?> » de la carte ?">
+        <form method="post" action="<?= e(url('gerant/plats/' . (int) $plat['id'] . '/retirer')) ?>" class="retirer-plat" data-confirmer="Supprimer « <?= e($plat['nom']) ?> » de la carte ? Les commandes déjà passées sont gardées.">
             <?= Csrf::champ() ?>
-            <button class="lien lien-bouton texte-erreur">Retirer ce plat de la carte</button>
+            <button class="bouton bouton-danger">Supprimer ce plat</button>
         </form>
     <?php endif; ?>
 </main>

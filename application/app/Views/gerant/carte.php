@@ -29,7 +29,13 @@ $actif = 'carte';
                 </div>
                 <div class="ligne-plat-droite">
                     <strong><?= e(prix((float) $p['prix'])) ?></strong>
-                    <a class="lien" href="<?= e(url('gerant/plats/' . (int) $p['id'])) ?>">Modifier<span class="visuellement-cache"> <?= e($p['nom']) ?></span></a>
+                    <div class="actions-plat">
+                        <a class="lien" href="<?= e(url('gerant/plats/' . (int) $p['id'])) ?>">Modifier<span class="visuellement-cache"> <?= e($p['nom']) ?></span></a>
+                        <form method="post" action="<?= e(url('gerant/plats/' . (int) $p['id'] . '/retirer')) ?>" data-confirmer="Supprimer « <?= e($p['nom']) ?> » de la carte ? Les commandes déjà passées sont gardées.">
+                            <?= Csrf::champ() ?>
+                            <button class="lien lien-bouton texte-erreur">Supprimer<span class="visuellement-cache"> <?= e($p['nom']) ?></span></button>
+                        </form>
+                    </div>
                 </div>
             </li>
         <?php endforeach; ?>
