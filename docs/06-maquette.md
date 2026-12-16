@@ -30,6 +30,8 @@ flowchart TD
         C3 -- "Retour au menu" --> C1
     end
 
+    C1 -- "Espace gérant (bas de page)" --> G1
+
     subgraph gerant["Parcours gérant"]
         G1["G1 · Connexion"]
         G2["G2 · Commandes du service"]

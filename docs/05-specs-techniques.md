@@ -125,7 +125,7 @@ Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve 
 ## 6. Sécurité et données personnelles
 
 - Mot de passe du gérant haché avec `password_hash`, session PHP pour rester connecté.
-- Espace gérant inaccessible sans connexion (RG08).
+- Espace gérant inaccessible sans connexion (RG08). Le gérant y accède par le lien « Espace gérant » en bas de la page du menu, à côté des mentions légales.
 - Jeton anti-CSRF sur tous les formulaires.
 - Contrôle des fichiers envoyés : type image et taille maximale.
 - Coordonnées des clients supprimées automatiquement après le délai fixé avec le gérant (RG10). L'offre gratuite n'a pas de tâches planifiées (cron) : le nettoyage se lance quand le gérant ouvre son espace.
@@ -137,5 +137,5 @@ Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve 
 - Pas de tâches planifiées (cron) : les traitements automatiques se lancent à l'ouverture de l'espace gérant.
 - Assistance par forum seulement, sans garantie de disponibilité.
 - Un compte inutilisé longtemps est supprimé par l'hébergeur : ici, l'application sert tous les jours.
-- Localisation des serveurs à vérifier à l'inscription, pour l'information RGPD des clients.
+- Serveurs chez iFastNet, partenaire d'InfinityFree, au Royaume-Uni : pays reconnu par l'Union européenne comme protégeant les données personnelles. C'est indiqué aux clients dans les mentions légales.
 - Si le snack grandit, InfinityFree propose des offres payantes. Ce ne sera pas nécessaire pour 200 repas par jour.
