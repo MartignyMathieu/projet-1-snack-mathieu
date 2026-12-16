@@ -4,7 +4,7 @@
 
 - Snack traiteur, service du midi.
 - Aujourd'hui, les clients appellent ou envoient un message pour commander. Cela prend trop de temps au traiteur.
-- Souhait : une application de commande sur téléphone, ouverte par QR code. Le client voit les repas en photo et commande ; le traiteur reçoit la commande directement sur son téléphone.
+- Souhait : une application de commande sur téléphone, ouverte par QR code. Le client voit les repas en photo et commande. Le traiteur reçoit la commande directement sur son téléphone.
 - Le snack veut garder la main pour modifier lui-même les fiches repas.
 - Pas de budget pour un abonnement.
 
@@ -26,7 +26,7 @@
 
 | | Positif | Négatif |
 | --- | --- | --- |
-| **Interne** | **Forces** : besoin clair et limité ; un seul service par jour ; clientèle déjà habituée à commander à distance ; client motivé. | **Faiblesses** : aucun budget récurrent ; peu de temps pour gérer un outil ; un seul téléphone pour recevoir les commandes pendant le rush ; aisance technique du traiteur inconnue. |
-| **Externe** | **Opportunités** : clients habitués aux QR codes et à la commande en ligne ; historique des commandes pour prévoir les quantités et limiter le gaspillage ; application web sans passer par les stores. | **Menaces** : plateformes de livraison concurrentes ; obligation d'informer sur les 14 allergènes, y compris en vente à distance ; RGPD pour les noms et numéros des clients ; frais et sécurité du paiement en ligne ; commandes fantômes ; panne réseau pendant le service. |
+| **Interne** | **Forces** : un besoin clair et limité, un seul service par jour, une clientèle déjà habituée à commander à distance et un client motivé. | **Faiblesses** : aucun budget récurrent, peu de temps pour gérer un outil et un seul téléphone pour recevoir les commandes pendant le rush. L'aisance technique du traiteur n'est pas connue. |
+| **Externe** | **Opportunités** : des clients habitués aux QR codes et à la commande en ligne, un historique des commandes pour prévoir les quantités et limiter le gaspillage, une application web sans passer par les stores. | **Menaces** : les plateformes de livraison concurrentes, l'obligation d'informer sur les 14 allergènes (y compris en vente à distance) et le RGPD pour les noms et numéros des clients. S'y ajoutent les frais et la sécurité du paiement en ligne, les commandes fantômes et une panne réseau pendant le service. |
 
 Points légaux à vérifier avant de développer : affichage des allergènes, mentions légales, information des clients sur leurs données.

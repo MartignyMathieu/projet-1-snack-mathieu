@@ -36,7 +36,7 @@ flowchart LR
     UC10 -.->|«extend»| UC8
 ```
 
-Le cadre est l'application. Les acteurs restent dehors. «include» : étape obligatoire ; «extend» : étape optionnelle.
+Le cadre est l'application. Les acteurs restent dehors. «include» désigne une étape obligatoire et «extend» une étape optionnelle.
 
 ## 2. Des cas d'utilisation aux user stories
 
@@ -181,7 +181,7 @@ Alors elle quitte la liste et passe au statut « non retirée »
 | US11 | Valider une commande préparée | Must |
 | US12 | Marquer une commande remise et payée | Must |
 | US13 | Marquer une commande non retirée | Must |
-| – | Paiement en ligne | Won't : paiement en espèces uniquement |
+| Aucune | Paiement en ligne | Won't : paiement en espèces uniquement |
 
 ## 5. Story map
 
@@ -224,10 +224,10 @@ VERSION 2
 | RG06 | Le prix est affiché en euros, toutes taxes comprises. Le total de la commande est la somme des barquettes. |
 | RG07 | Le paiement se fait uniquement en espèces, au retrait au snack. |
 | RG08 | Seul le gérant, connecté, accède aux commandes et à la gestion de la carte. |
-| RG09 | Une commande se retire pendant le service qui suit : 12 h – 14 h pour le midi, à partir de 16 h pour le soir. |
+| RG09 | Une commande se retire pendant le service qui suit : de 12 h à 14 h pour le midi, à partir de 16 h pour le soir. |
 | RG10 | Les coordonnées des clients ne servent qu'à la commande et sont supprimées après un délai fixé avec le gérant. |
 | RG11 | Un changement de prix ne modifie pas les commandes déjà passées. |
 | RG12 | Au comptoir, le client donne son nom et son prénom pour retirer sa commande. Il n'y a pas de numéro de commande. |
 | RG13 | Le gérant voit le total de chaque commande, pas de total général du service. |
-| RG14 | Une commande passe par les statuts : en attente → prête → retirée, ou non retirée. *(Le délai avant de marquer une commande « non retirée » est à valider avec le gérant, par exemple 30 minutes après la fin du service.)* |
+| RG14 | Une commande passe par les statuts « en attente », puis « prête », puis « retirée » ou « non retirée ». *(Le délai avant de marquer une commande « non retirée » est à valider avec le gérant, par exemple 30 minutes après la fin du service.)* |
 | RG15 | La liste des allergènes est fixe : ce sont les 14 allergènes réglementaires (règlement européen INCO n° 1169/2011) : gluten, crustacés, œufs, poisson, arachides, soja, lait, fruits à coque, céleri, moutarde, sésame, sulfites, lupin, mollusques. Le gérant coche ceux du plat, ou « Aucun allergène ». Il n'a pas besoin d'en créer de nouveaux. |

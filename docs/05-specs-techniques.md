@@ -99,7 +99,7 @@ erDiagram
     }
 ```
 
-La table `ALLERGENE` contient les 14 allergènes réglementaires, remplis une fois à l'installation (RG15). Le lien entre un plat et ses allergènes se fait par une table de liaison `barquette_allergene` ; `aucun_allergene` est coché quand le plat n'en contient aucun.
+La table `ALLERGENE` contient les 14 allergènes réglementaires, remplis une fois à l'installation (RG15). Le lien entre un plat et ses allergènes se fait par une table de liaison `barquette_allergene`. Le champ `aucun_allergene` est coché quand le plat n'en contient aucun.
 
 `prix_unitaire` garde le prix au moment de la commande : un changement de prix ne modifie pas les commandes déjà passées (RG11).
 
@@ -117,8 +117,8 @@ Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve 
 | Besoin | Solution |
 | --- | --- |
 | Horaires de commande (RG01) | Le serveur vérifie l'heure de La Réunion avant d'enregistrer une commande. |
-| Barquette épuisée (RG02) | Champ `disponible` ; une commande qui contient une barquette épuisée est refusée par le serveur. |
-| Validation d'une commande (US11 à US13) | Un clic sur « Valider », « Remise et payée » ou « Non retirée » met à jour le champ `statut` ; seul un changement dans l'ordre prévu est accepté par le serveur. |
+| Barquette épuisée (RG02) | Champ `disponible`. Une commande qui contient une barquette épuisée est refusée par le serveur. |
+| Validation d'une commande (US11 à US13) | Un clic sur « Valider », « Remise et payée » ou « Non retirée » met à jour le champ `statut`. Le serveur n'accepte que les changements dans l'ordre prévu. |
 | Liste des commandes à jour, sans appel | La page du gérant se recharge toute seule toutes les 30 secondes. |
 | Photos | Formats JPEG ou WebP, réduites à l'envoi pour que les pages restent légères. |
 

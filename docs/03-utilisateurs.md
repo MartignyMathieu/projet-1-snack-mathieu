@@ -5,9 +5,9 @@
 ### 1. Jérôme, le gérant
 
 - **Qui :** 45 ans, gérant de Snack Ti-Payet, travaille seul.
-- **Contexte :** sur son téléphone, entre deux préparations, de 10 h à 14 h puis de 18 h à 21 h.
+- **Contexte :** sur son téléphone, entre deux préparations, de 9 h à 14 h puis de 16 h à 21 h.
 - **Objectifs :** recevoir les commandes sans décrocher, savoir combien de barquettes préparer, marquer un plat épuisé en un geste.
-- **Frustrations :** les appels pendant qu'il cuisine ; il note les commandes à la main ; certaines barquettes ne sont jamais retirées.
+- **Frustrations :** les appels pendant qu'il cuisine, les commandes notées à la main et les barquettes jamais retirées.
 - **Rapport au numérique :** utilise Facebook et Instagram pour son snack, pas d'outil de gestion. Smartphone uniquement.
 - **Une phrase :** « Je veux cuisiner, pas répondre au téléphone. »
 
@@ -16,7 +16,7 @@
 - **Qui :** 32 ans, secrétaire dans une entreprise proche du snack.
 - **Contexte :** commande depuis son bureau vers 10 h, sur son téléphone, pour retirer à midi.
 - **Objectifs :** commander vite, être sûre que sa barquette sera prête, connaître le prix exact.
-- **Frustrations :** la ligne est occupée ; elle ne sait pas si son plat préféré est encore disponible.
+- **Frustrations :** la ligne est occupée, et elle ne sait pas si son plat préféré est encore disponible.
 - **Rapport au numérique :** très à l'aise, commande souvent en ligne.
 - **Une phrase :** « J'ai 45 minutes de pause, je ne veux pas attendre au comptoir. »
 
@@ -25,7 +25,7 @@
 - **Qui :** 67 ans, retraité, client fidèle du vendredi pour le carri poisson.
 - **Contexte :** scanne le QR code au comptoir, puis commande depuis chez lui le matin.
 - **Objectifs :** réserver son carri poisson avant qu'il n'y en ait plus, payer en espèces comme d'habitude.
-- **Frustrations :** les applications compliquées ; les textes trop petits ; ne veut pas créer de compte.
+- **Frustrations :** les applications compliquées et les textes trop petits. Il ne veut pas créer de compte.
 - **Rapport au numérique :** peu à l'aise, utilise son téléphone surtout pour appeler et pour Facebook.
 - **Une phrase :** « Moi je veux juste mon carri poisson le vendredi. »
 
@@ -50,6 +50,6 @@
 
 | Solution | Ce qu'on garde | Ce qu'on évite |
 | --- | --- | --- |
-| **Plateforme de livraison** type Uber Eats | Fiches avec photo, prix et allergènes ; plat marqué « indisponible » ; suivi de l'état de la commande | Commission sur chaque commande ; livraison et paiement en ligne, inutiles ici |
-| **Click & collect d'une chaîne de restauration rapide** | Parcours court : choisir, confirmer, retirer ; heure de retrait affichée | Création de compte obligatoire ; trop de menus et d'options |
-| **Catalogue WhatsApp Business** | Gratuit ; le gérant met à jour ses produits seul ; outil déjà connu des clients | Commandes par messages, donc encore des notifications ; pas de vue d'ensemble des commandes du jour |
+| **Plateforme de livraison** type Uber Eats | Fiches avec photo, prix et allergènes, plat marqué « indisponible », suivi de l'état de la commande | Commission sur chaque commande. Livraison et paiement en ligne, inutiles ici |
+| **Click & collect d'une chaîne de restauration rapide** | Parcours court (choisir, confirmer, retirer) et heure de retrait affichée | Création de compte obligatoire, trop de menus et d'options |
+| **Catalogue WhatsApp Business** | Gratuit, mis à jour par le gérant seul, déjà connu des clients | Commandes par messages, donc encore des notifications, et pas de vue d'ensemble des commandes du jour |
