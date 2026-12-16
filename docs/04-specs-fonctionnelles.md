@@ -220,7 +220,7 @@ VERSION 2
 | RG02 | Une barquette marquée épuisée ne peut pas être commandée. |
 | RG03 | Nom, prénom et numéro de téléphone sont obligatoires pour valider une commande. Le numéro compte 10 chiffres. |
 | RG04 | Une commande contient au moins une barquette. |
-| RG05 | Une fiche repas ne peut être publiée sans nom, prix, photo et allergènes. Une fiche sans allergène porte la mention « aucun allergène ». |
+| RG05 | Une fiche repas ne peut être publiée sans nom, prix et allergènes. La photo est facultative. Une fiche sans allergène porte la mention « aucun allergène ». |
 | RG06 | Le prix est affiché en euros, toutes taxes comprises. Le total de la commande est la somme des barquettes. |
 | RG07 | Le paiement se fait uniquement en espèces, au retrait au snack. |
 | RG08 | Seul le gérant, connecté, accède aux commandes et à la gestion de la carte. |
