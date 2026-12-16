@@ -36,11 +36,7 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
                 ?>
                 <li id="plat-<?= (int) $p['id'] ?>" class="carte-plat<?= $q > 0 ? ' est-choisi' : '' ?><?= $epuise ? ' est-epuise' : '' ?>">
                     <div class="carte-photo">
-                        <?php if ($p['photo']): ?>
-                            <img src="<?= e(url('uploads/' . $p['photo'])) ?>" alt="<?= e($p['nom']) ?> en barquette" loading="lazy">
-                        <?php else: ?>
-                            <img src="<?= e(url('assets/img/plat.svg')) ?>" alt="">
-                        <?php endif; ?>
+                        <img src="<?= e(photo_plat($p)) ?>" alt="<?= e($p['nom']) ?> en barquette" loading="lazy">
                         <?php if ($epuise): ?><span class="badge-epuise">Épuisé</span><?php endif; ?>
                         <span class="pastille-prix"><?= e(prix((float) $p['prix'])) ?></span>
                     </div>

@@ -14,7 +14,7 @@ $actif = 'carte';
     <ul class="grille-carte" role="list">
         <?php foreach ($plats as $p): $dispo = (bool) $p['disponible']; ?>
             <li id="plat-<?= (int) $p['id'] ?>" class="ligne-plat<?= $dispo ? '' : ' est-epuise' ?>">
-                <img class="vignette" src="<?= e($p['photo'] ? url('uploads/' . $p['photo']) : url('assets/img/plat.svg')) ?>" alt="">
+                <img class="vignette" src="<?= e(photo_plat($p)) ?>" alt="">
                 <div class="ligne-plat-infos">
                     <h2 class="ligne-plat-nom"><?= e($p['nom']) ?></h2>
                     <form method="post" action="<?= e(url('gerant/plats/' . (int) $p['id'] . '/disponibilite')) ?>">

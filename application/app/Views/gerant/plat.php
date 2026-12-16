@@ -50,8 +50,8 @@ $action = $plat ? url('gerant/plats/' . (int) $plat['id']) : url('gerant/plats/n
 
             <div class="champ<?= $err('photo') ? ' champ-erreur' : '' ?>">
                 <label for="photo"><?= $plat && $plat['photo'] ? 'Changer la photo' : 'Ajouter une photo' ?> (facultatif)</label>
-                <?php if ($plat && $plat['photo']): ?>
-                    <img class="apercu-photo" src="<?= e(url('uploads/' . $plat['photo'])) ?>" alt="Photo actuelle de <?= e($plat['nom']) ?>">
+                <?php if ($plat): ?>
+                    <img class="apercu-photo" src="<?= e(photo_plat($plat)) ?>" alt="Photo actuelle de <?= e($plat['nom']) ?>">
                 <?php endif; ?>
                 <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="aide-photo">
                 <p id="aide-photo" class="aide">JPEG, PNG ou WebP, 5 Mo au plus.</p>

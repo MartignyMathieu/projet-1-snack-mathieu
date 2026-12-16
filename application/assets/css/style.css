@@ -146,7 +146,8 @@ a { color: inherit; }
 }
 .carte-plat.est-choisi { border: 2px solid var(--marque); }
 .carte-photo { position: relative; aspect-ratio: 16 / 9; background: var(--bordure-carte); }
-.carte-photo img { width: 100%; height: 100%; object-fit: cover; }
+.carte-photo { overflow: hidden; }
+.carte-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .est-epuise .carte-photo img { filter: grayscale(1); }
 .pastille-prix {
     position: absolute; right: 8px; bottom: 8px;

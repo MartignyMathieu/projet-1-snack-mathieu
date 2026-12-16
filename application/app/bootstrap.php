@@ -62,6 +62,20 @@ function url(string $chemin = ''): string
     return $base . '/' . ltrim($chemin, '/');
 }
 
+/** Adresse de la photo d'un plat : photo envoyée par le gérant, sinon photo d'exemple, sinon dessin. */
+function photo_plat(array $plat): string
+{
+    if (!empty($plat['photo'])) {
+        return url('uploads/' . $plat['photo']);
+    }
+    $slug = strtolower(trim((string) preg_replace('/[^a-z0-9]+/i', '-',
+        iconv('UTF-8', 'ASCII//TRANSLIT', (string) $plat['nom'])), '-'));
+    if ($slug !== '' && is_file(ROOT_DIR . '/assets/img/plats/' . $slug . '.jpg')) {
+        return url('assets/img/plats/' . $slug . '.jpg');
+    }
+    return url('assets/img/plat.svg');
+}
+
 function prix(float $montant): string
 {
     return number_format($montant, 2, ',', ' ') . ' €';
