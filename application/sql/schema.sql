@@ -73,7 +73,7 @@ INSERT INTO barquette (id, nom, description, prix, aucun_allergene, disponible, 
 (1, 'Carri poulet', 'Poulet au curcuma, riz, grains et rougail', 8.00, 0, 1, 1),
 (2, 'Rougail saucisse', 'Saucisses fumées, riz, grains et rougail', 8.00, 1, 1, 2),
 (3, 'Carri porc', 'Porc mijoté, riz, grains et rougail', 8.50, 0, 1, 3),
-(4, 'Carri poisson', 'Poisson au curcuma, riz, grains (le vendredi)', 9.00, 0, 1, 4);
+(4, 'Carri poisson', 'Poisson au curcuma, riz, grains et rougail', 9.00, 0, 1, 4);
 
 INSERT INTO barquette_allergene (barquette_id, allergene_id) VALUES (1, 9), (3, 9), (4, 4);
 
