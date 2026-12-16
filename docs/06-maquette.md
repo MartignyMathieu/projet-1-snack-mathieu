@@ -58,12 +58,12 @@ flowchart TD
 
 | Écran | Contenu | User stories |
 | --- | --- | --- |
-| **C1 · Menu du jour** | Tous les plats sur l'ardoise, visibles sans faire défiler : photo, nom, prix, allergènes et boutons « – » / « + » pour choisir ou retirer un plat. Plat épuisé barré. En bas : « Paiement en espèces », lien « Mentions légales » et bouton « Voir ma commande » avec le nombre de plats et le total. | US01, US02, US03, US04 |
+| **C1 · Menu du jour** | Tous les plats sur l'ardoise, visibles sans faire défiler : photo, nom, prix, allergènes (« Allergènes indiqués sous chaque plat » sous le titre) et boutons « – » / « + » pour choisir ou retirer un plat. Plat épuisé barré. En bas : « Paiement en espèces », lien « Mentions légales » et bouton « Voir ma commande » avec le nombre de plats et le total. | US01, US02, US03, US04 |
 | **C2 · Ma commande et coordonnées** | Récapitulatif des plats et du total à payer en espèces, lien « Modifier ma commande », champs Nom, Prénom, Téléphone, bouton « Confirmer la commande ». | US04, US05, US06 |
 | **C3 · Confirmation** | Ardoise « Mèsi Sarah ! », nom à donner au comptoir écrit en grand, total à payer, heure de retrait. | US06 |
 | **C4 · Mentions légales** | Page ouverte par le lien du menu : éditeur, hébergeur, usage des données, droits des clients. | RG10 |
 | **G1 · Connexion** | Identifiant, mot de passe, bouton « Se connecter ». | US07 |
-| **G2 · Commandes du service** | Titre « Commandes » et onglets, puis une carte par commande : heure, nom, plats, téléphone, total de la commande et bouton « Valider : commande prête ». Pas de total général. | US10, US11 |
+| **G2 · Commandes du service** | Titre « Commandes » et onglets. Section « À préparer » : une carte par commande (heure, nom, plats, téléphone, total de la commande) avec « Valider : commande prête ». Section « Prêtes à remettre » : boutons « Remise et payée » et « Non retirée ». Pas de total général. | US10 à US13 |
 | **G3 · Ma carte** | Une ligne par plat avec photo, interrupteur et libellé « Disponible » ou « Épuisé », lien « Modifier », bouton « + Ajouter un plat ». | US08, US09 |
 | **G4 · Modifier un plat** | Nom, description, prix, allergènes obligatoires, photo facultative, lien « Retirer ce plat de la carte ». | US08 |
 | **G5 · Ajouter un plat** | Même formulaire, vide, avec des exemples de saisie. | US08 |
@@ -81,7 +81,9 @@ flowchart TD
 | État · G2 nouvelle commande | Bandeau vert silencieux « Nouvelle commande · 10:15 », sans appel ni sonnerie |
 | État · G4 allergènes manquants | Allergènes en rouge et message : le plat ne peut pas être enregistré |
 | C1 et C3 · petit écran 360 px | Mise en page vérifiée sur les téléphones étroits |
-| Page PC | C1 à C4 et G1 à G5 au format MacBook Pro 14" (1512 × 982 px) |
+| Page PC | C1 à C4 et G1 à G5 au format MacBook Pro 14" (1512 × 982 px), plus les 7 états ci-dessus en version PC (cadres « PC · État · … ») |
+| Affiche QR code (format A5) | Affiche pour le comptoir et les réseaux sociaux : « Commandez sans appeler », QR code, les 3 étapes, horaires, paiement en espèces. Le QR code dessiné est factice : il sera généré avec l'adresse réelle à la mise en ligne. |
+| États de focus clavier | Exemples de contour de focus sur un bouton, un lien, un champ et le bouton « + » de l'ardoise (RGAA 10.7) |
 | Icône d'application | Icône 180 px pour l'écran d'accueil du gérant |
 
 ## 5. Responsive : téléphone et PC
@@ -136,12 +138,19 @@ Retours sur les versions précédentes : textes trop petits, couleurs trop sombr
 
 | Usage | Police | Taille |
 | --- | --- | --- |
-| Titres, noms des plats, prix, numéro de commande | Caveat, gras (écriture à la craie) | 30 à 56 px ; 96 px pour le numéro |
+| Titres et nom du client sur la confirmation | Caveat, gras (écriture à la craie) | 34 à 72 px |
+| Noms des plats et prix | Atkinson Hyperlegible, gras, plus lisible pour les personnes dyslexiques | 22 px sur téléphone, 26 px sur PC |
 | Texte courant, boutons, formulaires | Atkinson Hyperlegible, conçue pour les personnes malvoyantes | 18 px |
 | Libellés, allergènes, heures | Atkinson Hyperlegible | 16 px minimum |
 | Boutons | Atkinson Hyperlegible, gras | 18 px, bouton de 60 px de haut |
 
-L'écriture manuscrite est réservée aux textes courts et en grand. Tout ce qui se lit en détail reste en Atkinson Hyperlegible.
+L'écriture manuscrite est réservée aux titres. Tout ce qui se lit en détail, y compris les noms des plats et les prix, est en Atkinson Hyperlegible.
+
+### Dans Figma : variables, styles et composants
+
+- **15 variables de couleur** dans la collection « Snack Ti-Payet » (Fond, Texte, Ardoise, Craie, État, Bordure), reliées à tous les écrans des deux pages. Changer une couleur dans les variables la change partout.
+- **Styles de texte** nommés par usage et taille : « Craie/52 », « Texte gras/18 », « Texte/17 »…
+- **Composants regroupés en variantes** : Bouton (Principal, Secondaire, Danger), Plat ardoise (Zéro, Choisi, Épuisé), Interrupteur (Disponible, Épuisé), Onglets (Commandes, Carte). Ils servent de base pour coder les composants de l'interface.
 
 ## 7. Accessibilité (RGAA 4.1.2)
 
@@ -159,9 +168,10 @@ Référence : [Référentiel général d'amélioration de l'accessibilité](http
 | 8.5 et 8.6 · Titre de page | Un titre précis par page, par exemple « Ma commande · Snack Ti-Payet ». |
 | 9.1 · Titres | Un titre de niveau 1 par page (Menu du jour, Ma commande), puis des titres de niveau 2 (Vos coordonnées). |
 | 10.4 · Zoom à 200 % | Texte lisible à 200 % sans perte d'information. |
-| 10.7 · Focus visible | Contour de 3 px autour de l'élément sélectionné au clavier. |
+| 10.7 · Focus visible | Contour de 3 px autour de l'élément sélectionné au clavier ; jaune craie sur l'ardoise. Exemples dans le cadre « États de focus clavier ». |
 | 10.11 · Petit écran | Aucun défilement horizontal à 320 px de large. |
 | 11.1 et 11.2 · Étiquettes | Nom, Prénom, Téléphone : étiquettes visibles et reliées à leur champ, jamais remplacées par un texte d'exemple. |
+| 11.9 · Intitulé des boutons | Les boutons « – » et « + » sont annoncés « Retirer un carri poulet » et « Ajouter un carri poulet ». « Valider : commande prête », « Remise et payée » et « Non retirée » disent l'action. |
 | 11.10 et 11.11 · Erreurs de saisie | Message en texte sous le champ concerné, avec un exemple de saisie correcte. |
 | 11.13 · Remplissage automatique | Champs déclarés comme nom, prénom et téléphone. |
 | 12.7 · Lien d'évitement | Lien « Aller au contenu » en premier dans la page. |

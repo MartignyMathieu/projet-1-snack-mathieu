@@ -76,7 +76,7 @@ erDiagram
         string prenom_client
         string telephone
         decimal total
-        string statut
+        string statut "en_attente, prete, retiree, non_retiree"
     }
     LIGNE_COMMANDE {
         int id
@@ -92,12 +92,22 @@ erDiagram
 
 `prix_unitaire` garde le prix au moment de la commande : un changement de prix ne modifie pas les commandes déjà passées (RG11).
 
+Il n'y a pas de numéro de commande affiché : au comptoir, le gérant retrouve la commande grâce au nom et au prénom du client (RG12). `id` reste un identifiant interne.
+
+| Statut | Quand | Écran |
+| --- | --- | --- |
+| `en_attente` | La commande vient d'être confirmée par le client | G2, section « À préparer » |
+| `prete` | Le gérant touche « Valider : commande prête » | G2, section « Prêtes à remettre » |
+| `retiree` | Le gérant touche « Remise et payée » | Disparaît de la liste |
+| `non_retiree` | Le gérant touche « Non retirée » | Disparaît de la liste, gardée dans l'historique |
+
 ## 5. Fonctionnement technique
 
 | Besoin | Solution |
 | --- | --- |
 | Horaires de commande (RG01) | Le serveur vérifie l'heure de La Réunion avant d'enregistrer une commande. |
 | Barquette épuisée (RG02) | Champ `disponible` ; une commande qui contient une barquette épuisée est refusée par le serveur. |
+| Validation d'une commande (US11 à US13) | Un clic sur « Valider », « Remise et payée » ou « Non retirée » met à jour le champ `statut` ; seul un changement dans l'ordre prévu est accepté par le serveur. |
 | Liste des commandes à jour, sans appel | La page du gérant se recharge toute seule toutes les 30 secondes. |
 | Photos | Formats JPEG ou WebP, réduites à l'envoi pour tenir dans les 100 Mo. |
 

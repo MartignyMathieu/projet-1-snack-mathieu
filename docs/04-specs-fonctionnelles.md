@@ -18,6 +18,7 @@ flowchart LR
         UC7(["Gérer le stock"])
         UC8(["Consulter les commandes"])
         UC9(["Marquer une commande retirée"])
+        UC10(["Marquer une commande non retirée"])
     end
 
     client --- UC1
@@ -32,6 +33,7 @@ flowchart LR
     UC7 -.->|«include»| UC5
     UC8 -.->|«include»| UC5
     UC9 -.->|«extend»| UC8
+    UC10 -.->|«extend»| UC8
 ```
 
 Le cadre est l'application. Les acteurs restent dehors. «include» : étape obligatoire ; «extend» : étape optionnelle.
@@ -51,7 +53,8 @@ Le cadre est l'application. Les acteurs restent dehors. «include» : étape obl
 | **Gérer le stock** | US09 : En tant que gérant, je veux marquer une barquette comme épuisée d'un geste afin de ne plus recevoir de commande dessus. |
 | **Consulter les commandes** | US10 : En tant que gérant, je veux voir la liste des commandes du service avec les coordonnées des clients afin de les préparer sans décrocher le téléphone. |
 | | US11 : En tant que gérant, je veux valider une commande quand elle est préparée afin de savoir lesquelles sont prêtes à remettre. |
-| **Marquer une commande retirée** | US12 : En tant que gérant, je veux marquer une commande comme retirée et payée afin de savoir ce qui reste à remettre. |
+| **Marquer une commande retirée** | US12 : En tant que gérant, je veux marquer une commande prête comme remise et payée afin de savoir ce qui reste à remettre. |
+| **Marquer une commande non retirée** | US13 : En tant que gérant, je veux marquer une commande comme non retirée afin de garder une trace des commandes abandonnées. |
 
 ## 3. Critères d'acceptation
 
@@ -142,11 +145,18 @@ Quand le gérant touche « Valider : commande prête »
 Alors la commande passe en « Prête : à remettre à Sarah Hoarau »
 ```
 
-**US12 : commande retirée**
+**US12 : commande remise et payée**
 ```
-Étant donné une commande en attente
-Quand le gérant la marque retirée et payée
-Alors elle quitte la liste des commandes à remettre
+Étant donné la commande de Jean-Luc Payet dans « Prêtes à remettre »
+Quand le gérant touche « Remise et payée »
+Alors elle quitte la liste et passe au statut « retirée »
+```
+
+**US13 : commande non retirée**
+```
+Étant donné une commande prête que le client n'est pas venu chercher
+Quand le gérant touche « Non retirée »
+Alors elle quitte la liste et passe au statut « non retirée »
 ```
 
 ## 4. Backlog
@@ -164,7 +174,8 @@ Alors elle quitte la liste des commandes à remettre
 | US09 | Marquer une barquette épuisée | Must |
 | US10 | Voir la liste des commandes | Must |
 | US11 | Valider une commande préparée | Must |
-| US12 | Marquer une commande retirée | Should |
+| US12 | Marquer une commande remise et payée | Must |
+| US13 | Marquer une commande non retirée | Must |
 | – | Paiement en ligne | Won't : paiement en espèces uniquement |
 
 ## 5. Story map
@@ -182,16 +193,17 @@ US01 Voir la carte    US02 Allergènes       US04 Composer         US07 Connexio
                       US03 Épuisé           US05 Coordonnées      US08 Fiches repas
                                             US06 Confirmation     US09 Stock
                                                                   US10 Liste
-                                                                  US11 Valider
+                                                                  US11 Valider          US12 Remise
+                                                                                        US13 Non retirée
 
 ------------------------------------- ✂ ligne de coupe du MVP --------------------------------------
 
 VERSION 2
 
-                                                                                        US12 Retirée
+(aucune story pour le moment)
 ```
 
-**Au-dessus de la ligne de coupe : le MVP.** Le client commande sans appeler. Le gérant reçoit les commandes, valide chacune quand elle est prête et gère seul sa carte et son stock.
+**Au-dessus de la ligne de coupe : le MVP.** Le client commande sans appeler. Le gérant reçoit les commandes, valide chacune quand elle est prête, la marque remise et payée ou non retirée, et gère seul sa carte et son stock.
 
 **En dessous : la version 2.** Utile, mais l'application fonctionne sans. Au début, le gérant remet la barquette et encaisse sans passer par l'application.
 
@@ -212,3 +224,4 @@ VERSION 2
 | RG11 | Un changement de prix ne modifie pas les commandes déjà passées. |
 | RG12 | Au comptoir, le client donne son nom et son prénom pour retirer sa commande. Il n'y a pas de numéro de commande. |
 | RG13 | Le gérant voit le total de chaque commande, pas de total général du service. |
+| RG14 | Une commande passe par les statuts : en attente → prête → retirée, ou non retirée. *(Le délai avant de marquer une commande « non retirée » est à valider avec le gérant, par exemple 30 minutes après la fin du service.)* |
