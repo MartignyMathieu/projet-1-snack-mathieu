@@ -27,6 +27,6 @@ $titrePage = $titrePage ?? ($titre ?? 'Snack Ti-Payet');
 <body class="espace-<?= e($espace) ?>">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <?= $contenu ?>
-    <script src="<?= e(url('assets/js/app.js')) ?>?v=5" defer></script>
+    <script src="<?= e(url('assets/js/app.js')) ?>?v=6" defer></script>
 </body>
 </html>

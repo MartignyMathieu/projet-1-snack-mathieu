@@ -48,7 +48,7 @@ Première installation chez un nouvel hébergeur : importer `sql/schema.sql` ave
 
 ## Accessibilité (RGAA)
 
-Langue déclarée, lien d'évitement, titre précis sur chaque page, un seul titre principal, vrais boutons et étiquettes, boutons « − » et « + » annoncés avec le nom du plat, messages d'erreur reliés aux champs, focus visible, textes de 16 px minimum, cibles tactiles de 44 px, contrastes vérifiés. La mise à jour automatique des commandes peut être mise en pause. Tout fonctionne sans JavaScript.
+Langue déclarée, lien d'évitement, titre précis sur chaque page, un seul titre principal, vrais boutons et étiquettes, boutons « − » et « + » annoncés avec le nom du plat, messages d'erreur reliés aux champs, focus visible, textes de 16 px minimum, cibles tactiles de 44 px, contrastes vérifiés. Tout fonctionne sans JavaScript.
 
 ## Éco-conception
 

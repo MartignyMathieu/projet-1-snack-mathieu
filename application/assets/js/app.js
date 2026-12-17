@@ -78,23 +78,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // US10 : liste des commandes mise à jour toutes les 30 secondes.
-    // Seulement quand l'onglet est affiché (éco-conception) et avec un bouton pause (RGAA 13.1).
+    // US10 : liste des commandes mise à jour toutes les 30 secondes,
+    // seulement quand l'onglet est affiché (éco-conception) et jamais pendant une saisie.
     const zone = document.querySelector('[data-actualiser]');
     if (zone) {
-        const pause = zone.querySelector('.bouton-pause');
-        let enPause = false;
-        pause.hidden = false;
-        pause.addEventListener('click', () => {
-            enPause = !enPause;
-            pause.setAttribute('aria-pressed', String(enPause));
-            pause.textContent = enPause ? 'Reprendre' : 'Mettre en pause';
-            pause.setAttribute('aria-label', (enPause ? 'Reprendre' : 'Mettre en pause') + ' la mise à jour automatique');
-        });
         const delai = Number(zone.dataset.actualiser) * 1000;
         setInterval(() => {
             const champActif = document.activeElement && document.activeElement.closest('form');
-            if (!enPause && !document.hidden && !champActif) window.location.reload();
+            if (!document.hidden && !champActif) window.location.reload();
         }, delai);
     }
 
