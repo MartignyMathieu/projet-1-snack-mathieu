@@ -15,6 +15,7 @@ Application en ligne : https://snack-ti-payet.site.je
 | [docs/05-specs-techniques.md](docs/05-specs-techniques.md) | Schéma d'architecture, serveur, technologies, modèle de données |
 | [docs/06-maquette.md](docs/06-maquette.md) | Lien Figma, schéma d'enchaînement des écrans |
 | [docs/07-cahier-de-recette.md](docs/07-cahier-de-recette.md) | Cahier de recette : un cas de test par critère d'acceptation |
+| [docs/07-cahier-de-recette.xlsx](docs/07-cahier-de-recette.xlsx) | Le même cahier en Excel, à remplir pendant la recette |
 | [application/](application/) | Code de l'application (PHP 8, MySQL) |
 | [tests/](tests/) | Tests automatiques de recette et de non-régression |
 
