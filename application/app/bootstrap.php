@@ -78,8 +78,8 @@ function photo_plat(array $plat): string
     }
     $slug = strtolower(trim((string) preg_replace('/[^a-z0-9]+/i', '-',
         iconv('UTF-8', 'ASCII//TRANSLIT', (string) $plat['nom'])), '-'));
-    if ($slug !== '' && is_file(ROOT_DIR . '/assets/img/plats/' . $slug . '.jpg')) {
-        return url('assets/img/plats/' . $slug . '.jpg');
+    if ($slug !== '' && is_file(ROOT_DIR . '/assets/img/barquettes/' . $slug . '.jpg')) {
+        return url('assets/img/barquettes/' . $slug . '.jpg');
     }
     return url('assets/img/plat.svg');
 }

@@ -312,7 +312,7 @@ test('T-21', 'Éco', 'Menu : moins de 500 Ko, moins de 15 requêtes, aucune ress
     foreach ($fonds[1] as $f) {
         $ressources['/assets/img/' . $f] = true;
     }
-    unset($ressources['/manifest.webmanifest'], $ressources['/assets/img/icone-appli-192.png'], $ressources['/apple-touch-icon.png']);
+    unset($ressources['/manifest.webmanifest'], $ressources['/assets/img/icone-appli-192.png'], $ressources['/assets/img/icone-apple.png']);
     $poids = strlen($html);
     foreach (array_keys($ressources) as $chemin) {
         $fichier = RACINE . '/application' . $chemin;
@@ -327,7 +327,7 @@ test('T-21', 'Éco', 'Menu : moins de 500 Ko, moins de 15 requêtes, aucune ress
 });
 
 test('T-22', 'Éco', 'Images légères et police du système', function () {
-    foreach (glob(RACINE . '/application/assets/img/plats/*.jpg') ?: [] as $photo) {
+    foreach (glob(RACINE . '/application/assets/img/barquettes/*.jpg') ?: [] as $photo) {
         [$largeur] = getimagesize($photo);
         verifier($largeur <= 640, basename($photo) . " fait $largeur px de large (640 au plus).");
         verifier(filesize($photo) < 80 * 1024, basename($photo) . ' dépasse 80 Ko.');

@@ -33,20 +33,22 @@ envoyer() {
     ftp "$cmds" || true
 }
 
-A_ENVOYER=("${FICHIERS[@]}")
-for essai in 1 2 3 4; do
-    echo "::group::Envoi $essai : ${#A_ENVOYER[@]} fichiers"
-    envoyer "${A_ENVOYER[@]}"
-    echo "::endgroup::"
-    sleep 5
-
-    echo "::group::Vérification $essai"
+XX
     rm -rf /tmp/serveur && mkdir -p /tmp/serveur
     cmds=""
     for f in "${FICHIERS[@]}"; do
         cmds+="get -O /tmp/serveur/$(dirname "$f") $DISTANT/$f; "
     done
     for f in "${FICHIERS[@]}"; do mkdir -p "/tmp/serveur/$(dirname "$f")"; done
+    ftp "$cmds" > /dev/null 2>&1 || true
+    # Compare le serveur au dépôt et remplit A_ENVOYER avec les fichiers absents, vides ou différents
+verifier() {
+    rm -rf /tmp/serveur && mkdir -p /tmp/serveur
+    local cmds="" f
+    for f in "${FICHIERS[@]}"; do
+        mkdir -p "/tmp/serveur/$(dirname "$f")"
+        cmds+="get -O /tmp/serveur/$(dirname "$f") $DISTANT/$f; "
+    done
     ftp "$cmds" > /dev/null 2>&1 || true
     A_ENVOYER=()
     for f in "${FICHIERS[@]}"; do
@@ -55,19 +57,30 @@ for essai in 1 2 3 4; do
                 if [ -s "/tmp/serveur/$f" ]; then continue; fi ;;
         esac
         if ! cmp -s "$LOCAL/$f" "/tmp/serveur/$f"; then
-            echo "Différent ou absent : $f"
+            echo "Absent ou différent : $f"
             A_ENVOYER+=("$f")
         fi
     done
-    echo "::endgroup::"
+}
 
+# Fichiers retirés du projet à effacer du serveur
+ftp "rm -f $DISTANT/diag.php" > /dev/null 2>&1 || true
+
+# On n'envoie que ce qui a changé : chaque envoi inutile est une occasion pour l'hébergeur d'abîmer un fichier
+for essai in 1 2 3 4 5; do
+    echo "::group::Vérification $essai"
+    verifier
+    echo "::endgroup::"
     if [ ${#A_ENVOYER[@]} -eq 0 ]; then
-        echo "Les ${#FICHIERS[@]} fichiers du serveur sont identiques à ceux du dépôt."
+        echo "Les ${#FICHIERS[@]} fichiers du serveur sont à jour."
         exit 0
     fi
-    echo "${#A_ENVOYER[@]} fichiers à renvoyer"
-    sleep 15
+    [ "$essai" -eq 5 ] && break
+    echo "::group::Envoi $essai : ${#A_ENVOYER[@]} fichiers"
+    envoyer "${A_ENVOYER[@]}"
+    echo "::endgroup::"
+    sleep 10
 done
 
-echo "::error::Fichiers toujours différents sur le serveur : ${A_ENVOYER[*]}"
+echo "::error::Fichiers toujours absents ou différents sur le serveur : ${A_ENVOYER[*]}"
 exit 1
