@@ -1,4 +1,9 @@
 <?php
+/**
+ * G4 Modifier un plat et G5 Ajouter un plat.
+ * US08a : prix modifiable. US08b, RG05 : allergènes obligatoires. US08c, RG15 : 14 allergènes en cases à cocher.
+ * Photo facultative.
+ */
 use App\Core\Csrf;
 
 $err = fn (string $c) => $erreurs[$c] ?? null;

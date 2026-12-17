@@ -1,4 +1,5 @@
 <?php
+/** Premier passage : création du compte gérant (US07). Mot de passe de 10 caractères au moins. */
 use App\Core\Csrf;
 
 $err = fn (string $c) => $erreurs[$c] ?? null;
@@ -23,7 +24,7 @@ $err = fn (string $c) => $erreurs[$c] ?? null;
                     <?php if ($err($champ)): ?><p class="message-erreur"><?= e($err($champ)) ?></p><?php endif; ?>
                 </div>
             <?php endforeach; ?>
-            <label class="case"><input type="checkbox" name="rester_connecte" value="1" checked> Rester connecté sur cet appareil</label>
+            <label class="case"><input type="checkbox" name="rester_connecte" value="1"> Rester connecté sur cet appareil</label>
             <button class="bouton bouton-principal">Créer le compte</button>
         </form>
     </section>

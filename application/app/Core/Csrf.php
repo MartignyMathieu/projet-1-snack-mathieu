@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/** Jeton anti-CSRF pour tous les formulaires. */
+/**
+ * Sécurité : jeton anti-CSRF sur tous les formulaires.
+ * Un autre site ne peut pas envoyer une commande ou changer un statut à la place de l'utilisateur.
+ */
 final class Csrf
 {
     public static function jeton(): string

@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Numéros de téléphone français (La Réunion et métropole).
+ * US05 et RG03 : numéros de téléphone français (La Réunion et métropole).
  * Accepte « 0693 27 54 81 », « 0693.27.54.81 », « +262 693 27 54 81 », « 00262693275481 »,
  * « +33 6 12 34 56 78 »… et les ramène tous à 10 chiffres commençant par 0.
  */

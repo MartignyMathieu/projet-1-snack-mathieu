@@ -1,0 +1,47 @@
+# Lance les tests automatiques (dossier tests/).
+# Ils tournent avant chaque déploiement (voir deploiement.yml), et seuls quand on modifie les tests eux-mêmes.
+# Le tableau des résultats s'affiche dans l'onglet Actions, sur la page de l'exécution.
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tests/**"
+      - ".github/workflows/tests.yml"
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  tests:
+    name: Tests de recette et de non-régression
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP 8.4 (même version que l'hébergeur)
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          extensions: pdo_sqlite, curl, gd, mbstring, fileinfo, iconv
+          coverage: none
+
+      - name: Vérifier la syntaxe PHP
+        run: find application tests -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Lancer les tests
+        run: php tests/lancer.php --rapport=rapport-tests.md
+
+      - name: Afficher le rapport
+        if: always()
+        run: cat rapport-tests.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Garder le rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests
+          path: rapport-tests.md

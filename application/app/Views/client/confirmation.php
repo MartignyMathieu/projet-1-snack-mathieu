@@ -1,3 +1,9 @@
+<?php
+/**
+ * C3 Confirmation. US06a : récapitulatif des barquettes, total à payer en espèces (RG07),
+ * heure de retrait (RG09) et nom à donner au comptoir, sans numéro de commande (RG12).
+ */
+?>
 <main id="contenu" class="page page-etroite page-centree page-confirmation">
     <section class="carte-blanche carte-confirmation" aria-labelledby="titre-conf">
         <h1 id="titre-conf" class="confirmation-titre" role="status">Votre commande est enregistrée.</h1>

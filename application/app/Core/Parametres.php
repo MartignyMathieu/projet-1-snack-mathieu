@@ -4,12 +4,11 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Réglages modifiés depuis l'espace gérant, gardés dans config/parametres.json.
+ * Réglages modifiés depuis l'espace gérant (mode démonstration), gardés dans config/parametres.json.
  * Ce fichier n'est pas dans le dépôt : le déploiement ne l'écrase jamais.
  */
 final class Parametres
 {
-    private const FICHIER = '/config/parametres.json';
 
     public static function lire(string $cle, mixed $defaut = null): mixed
     {
@@ -20,12 +19,18 @@ final class Parametres
     {
         $tous = self::tous();
         $tous[$cle] = $valeur;
-        file_put_contents(ROOT_DIR . self::FICHIER, json_encode($tous, JSON_PRETTY_PRINT), LOCK_EX);
+        file_put_contents(self::fichier(), json_encode($tous, JSON_PRETTY_PRINT), LOCK_EX);
+    }
+
+    /** Emplacement du fichier (les tests utilisent un fichier temporaire). */
+    private static function fichier(): string
+    {
+        return (string) config('fichier_parametres', ROOT_DIR . '/config/parametres.json');
     }
 
     private static function tous(): array
     {
-        $fichier = ROOT_DIR . self::FICHIER;
+        $fichier = self::fichier();
         if (!is_file($fichier)) {
             return [];
         }

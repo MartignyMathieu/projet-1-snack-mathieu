@@ -5,10 +5,10 @@ namespace App\Models;
 
 use App\Core\Database;
 
-/** Barquettes de la carte. */
+/** Barquettes de la carte : US01 à US03 côté client, US08 et US09 côté gérant. */
 final class Plat
 {
-    /** Plats publiés, avec leurs allergènes, dans l'ordre de la carte. */
+    /** US01 et US02 : plats publiés, avec leurs allergènes, dans l'ordre de la carte. */
     public static function carte(): array
     {
         $plats = Database::query(
@@ -17,6 +17,7 @@ final class Plat
         return self::avecAllergenes($plats);
     }
 
+    /** Un plat publié, ou null s'il n'existe pas ou a été supprimé de la carte. */
     public static function trouver(int $id): ?array
     {
         $plat = Database::query('SELECT * FROM barquette WHERE id = ? AND publiee = 1', [$id])->fetch();
@@ -26,7 +27,7 @@ final class Plat
         return self::avecAllergenes([$plat])[0];
     }
 
-    /** Plats publiés indexés par id, pour vérifier une commande. */
+    /** Plats publiés indexés par id, pour revérifier une commande au moment de la valider (RG02). */
     public static function parIds(array $ids): array
     {
         if ($ids === []) {
@@ -44,6 +45,7 @@ final class Plat
         return $resultat;
     }
 
+    /** Ajoute à chaque plat la liste de ses allergènes, en une seule requête (éco-conception). */
     private static function avecAllergenes(array $plats): array
     {
         if ($plats === []) {
@@ -67,7 +69,7 @@ final class Plat
         return $plats;
     }
 
-    /** Texte des allergènes affiché sous le nom du plat. */
+    /** US02 : texte des allergènes affiché sous le nom du plat. */
     public static function texteAllergenes(array $plat): string
     {
         if (!empty($plat['allergenes'])) {
@@ -76,12 +78,16 @@ final class Plat
         return 'Aucun allergène';
     }
 
+    /** US09 et RG02 : plat disponible ou épuisé pour la journée. */
     public static function changerDisponibilite(int $id, bool $disponible): void
     {
         Database::query('UPDATE barquette SET disponible = ? WHERE id = ?', [$disponible ? 1 : 0, $id]);
     }
 
-    /** Crée ou modifie un plat et ses allergènes. Renvoie l'id. */
+    /**
+     * US08 : crée ou modifie un plat et ses allergènes, en une transaction. Renvoie l'id.
+     * Sans nouvelle photo, l'ancienne est gardée (COALESCE).
+     */
     public static function enregistrer(?int $id, array $d): int
     {
         $pdo = Database::pdo();
@@ -117,7 +123,7 @@ final class Plat
         return $id;
     }
 
-    /** Retire le plat de la carte sans effacer l'historique des commandes. */
+    /** US08 : retire le plat de la carte sans effacer l'historique des commandes. */
     public static function retirer(int $id): void
     {
         Database::query('UPDATE barquette SET publiee = 0 WHERE id = ?', [$id]);

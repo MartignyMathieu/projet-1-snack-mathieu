@@ -3,9 +3,13 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/** Sélection du client, gardée en session : [id du plat => quantité]. */
+/**
+ * US04 : sélection du client, gardée en session : [id du plat => quantité].
+ * Rien n'est enregistré en base avant la validation de la commande.
+ */
 final class Panier
 {
+    /** Limite par plat, pour éviter une commande fantaisiste de centaines de barquettes. */
     public const QUANTITE_MAX = 20;
 
     public static function lignes(): array

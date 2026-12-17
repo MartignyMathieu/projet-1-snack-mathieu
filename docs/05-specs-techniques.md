@@ -37,9 +37,9 @@ Une seule application web, sur un seul serveur. Le client et le gérant utilisen
 | Trafic | Environ 50 000 requêtes par jour | Suffisant pour 200 repas par jour et le rechargement de la page du gérant. |
 | Adresse | Sous-domaine gratuit `snack-ti-payet.site.je` (compte créé le 16/12/2026, dossier `htdocs`) | Pas de nom de domaine à payer chaque année. |
 | HTTPS | Certificat SSL fourni automatiquement par l'hébergeur pour les sous-domaines gratuits | Les coordonnées des clients circulent chiffrées. |
-| Mise en ligne | Envoi des fichiers par FTP (FileZilla) | Outil gratuit. |
+| Mise en ligne | Envoi automatique par FTP avec GitHub Actions, après réussite des tests | Gratuit, aucune manipulation pour le gérant. |
 
-Développement en local sur WampServer, puis mise en ligne sur InfinityFree.
+Chaque modification poussée sur GitHub passe les tests automatiques, puis part en ligne sur InfinityFree.
 
 **Solution de secours :** si InfinityFree pose problème (limites atteintes), l'application passe sur **GoogieHost**, également gratuit avec PHP, MySQL, phpMyAdmin et SSL. Le code ne change pas : il suffit d'envoyer les fichiers par FTP et d'importer la base.
 

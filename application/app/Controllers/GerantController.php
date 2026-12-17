@@ -5,18 +5,35 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Csrf;
+use App\Core\Horaires;
+use App\Core\Parametres;
+use App\Core\Souvenir;
 use App\Core\View;
 use App\Models\Allergene;
 use App\Models\Commande;
 use App\Models\Gerant;
 use App\Models\Plat;
 
-/** Espace Ti-Payet (gérant) : G1 Connexion, G2 Commandes, G3 Ma carte, G4 et G5 fiche d'un plat. */
+/**
+ * Espace Ti-Payet, réservé au gérant.
+ *
+ * Écrans de la maquette : G1 Connexion, G2 Commandes du service, G3 Ma carte,
+ * G4 Modifier un plat, G5 Ajouter un plat.
+ * User stories : US07 à US13. Règles de gestion : RG05, RG08, RG10, RG11, RG13, RG14, RG15.
+ */
 final class GerantController
 {
+    /** Statuts qu'un bouton peut demander (RG14). */
     private const STATUTS = ['prete' => 'prete', 'retiree' => 'retiree', 'non_retiree' => 'non_retiree'];
 
-    /** G1 Connexion, ou création du compte au tout premier passage. */
+    /** Largeur maximale des photos enregistrées (éco-conception : images légères). */
+    private const LARGEUR_PHOTO = 640;
+
+    // ------------------------------------------------------------------
+    // US07 : accéder à un espace protégé (RG08)
+    // ------------------------------------------------------------------
+
+    /** G1 Connexion. Au tout premier passage, la même adresse sert à créer le compte gérant. */
     public static function connexion(array $erreurs = [], string $identifiant = ''): void
     {
         if (Auth::estConnecte()) {
@@ -31,6 +48,7 @@ final class GerantController
         ]);
     }
 
+    /** Traite la création du compte (premier passage) ou la connexion. */
     public static function connexionPost(): void
     {
         Csrf::verifier();
@@ -52,15 +70,13 @@ final class GerantController
                 self::connexion($erreurs, $identifiant);
                 return;
             }
-            $nouveau = Gerant::creer($identifiant, $motDePasse);
-            Auth::connecter($nouveau);
-            if (!empty($_POST['rester_connecte'])) {
-                \App\Core\Souvenir::memoriserConnexion($nouveau, (string) Gerant::hache($nouveau));
-            }
-            self::afficherCode(Gerant::nouveauCodeSecours(), 'Compte créé. Notez votre code de secours');
-            return;
+            $id = Gerant::creer($identifiant, $motDePasse);
+            self::ouvrirSession($id);
+            flash('Compte gérant créé. Gardez bien votre mot de passe.');
+            rediriger('gerant/commandes');
         }
 
+        // Sécurité : 5 essais, puis 5 minutes d'attente
         if (Auth::tropDEssais()) {
             self::connexion(['general' => 'Trop d’essais. Patientez 5 minutes avant de réessayer.'], $identifiant);
             return;
@@ -68,76 +84,21 @@ final class GerantController
         $id = Gerant::verifier($identifiant, $motDePasse);
         if ($id === null) {
             Auth::noterEchec();
+            // Message volontairement vague : on ne dit pas lequel des deux est faux
             self::connexion(['general' => 'Identifiant ou mot de passe incorrect.'], $identifiant);
             return;
         }
-        Auth::connecter($id);
-        if (!empty($_POST['rester_connecte'])) {
-            \App\Core\Souvenir::memoriserConnexion($id, (string) Gerant::hache($id));
-        }
+        self::ouvrirSession($id);
         rediriger('gerant/commandes');
     }
 
-    /** Page qui montre une seule fois le code de secours. */
-    private static function afficherCode(string $code, string $titre): void
+    /** Connecte le gérant et, s'il l'a demandé, garde la connexion 30 jours sur cet appareil. */
+    private static function ouvrirSession(int $id): void
     {
-        View::afficher('gerant/code', [
-            'titrePage' => $titre,
-            'code'      => $code,
-            'espace'    => 'gerant',
-        ]);
-    }
-
-    /** Génère un nouveau code de secours (l'ancien ne marche plus). */
-    public static function codeSecours(): void
-    {
-        Auth::exiger();
-        Csrf::verifier();
-        self::afficherCode(Gerant::nouveauCodeSecours(), 'Nouveau code de secours');
-    }
-
-    /** Mot de passe oublié : identifiant + code de secours, puis nouveau mot de passe. */
-    public static function oubli(array $erreurs = [], string $identifiant = ''): void
-    {
-        View::afficher('gerant/oubli', [
-            'titrePage'   => 'Mot de passe oublié',
-            'erreurs'     => $erreurs,
-            'identifiant' => $identifiant,
-            'espace'      => 'gerant',
-        ]);
-    }
-
-    public static function oubliPost(): void
-    {
-        Csrf::verifier();
-        $identifiant = trim((string) ($_POST['identifiant'] ?? ''));
-        $code = (string) ($_POST['code'] ?? '');
-        $motDePasse = (string) ($_POST['mot_de_passe'] ?? '');
-        $confirmation = (string) ($_POST['confirmation'] ?? '');
-
-        if (Auth::tropDEssais()) {
-            self::oubli(['general' => 'Trop d’essais. Patientez 5 minutes avant de réessayer.'], $identifiant);
-            return;
-        }
-        $erreurs = [];
-        if (mb_strlen($motDePasse) < 10) {
-            $erreurs['mot_de_passe'] = 'Au moins 10 caractères.';
-        } elseif ($motDePasse !== $confirmation) {
-            $erreurs['confirmation'] = 'Les deux mots de passe ne sont pas identiques.';
-        }
-        $id = Gerant::idParIdentifiant($identifiant);
-        if (!$erreurs && ($id === null || !Gerant::verifierCodeSecours($code))) {
-            Auth::noterEchec();
-            $erreurs['general'] = 'Identifiant ou code de secours incorrect.';
-        }
-        if ($erreurs) {
-            self::oubli($erreurs, $identifiant);
-            return;
-        }
-        Gerant::changerMotDePasse($id, $motDePasse);
         Auth::connecter($id);
-        // Le code utilisé ne sert plus : on en donne un nouveau
-        self::afficherCode(Gerant::nouveauCodeSecours(), 'Mot de passe changé. Notez votre nouveau code de secours');
+        if (!empty($_POST['rester_connecte'])) {
+            Souvenir::memoriserConnexion($id, (string) Gerant::hache($id));
+        }
     }
 
     public static function deconnexion(): void
@@ -147,27 +108,32 @@ final class GerantController
         rediriger('gerant/connexion');
     }
 
-    /** G2 Commandes du service */
+    // ------------------------------------------------------------------
+    // US10 : voir la liste des commandes du service (RG13 : total par commande, pas de total général)
+    // ------------------------------------------------------------------
+
+    /** G2 Commandes du service. */
     public static function commandes(): void
     {
         Auth::exiger();
+
+        // RG10 et RGPD : les coordonnées de plus de 30 jours sont effacées à l'ouverture de l'espace
+        // (l'hébergeur gratuit ne propose pas de tâche planifiée).
         Commande::anonymiserAnciennes((int) config('conservation_jours', 30));
+
         $aPreparer = Commande::duJour('en_attente');
         $pretes = Commande::duJour('prete');
 
-        // Bandeau silencieux « Nouvelle commande » (pas de sonnerie, pas d'appel)
+        // Bandeau silencieux « Nouvelle commande » : le gérant ne veut plus être dérangé par des appels.
         $dernierId = 0;
+        $heureDerniere = null;
         foreach ($aPreparer as $c) {
-            $dernierId = max($dernierId, (int) $c['id']);
-        }
-        $nouvelle = null;
-        if (isset($_SESSION['dernier_vu']) && $dernierId > $_SESSION['dernier_vu']) {
-            foreach ($aPreparer as $c) {
-                if ((int) $c['id'] === $dernierId) {
-                    $nouvelle = substr($c['date_commande'], 11, 5);
-                }
+            if ((int) $c['id'] > $dernierId) {
+                $dernierId = (int) $c['id'];
+                $heureDerniere = substr($c['date_commande'], 11, 5);
             }
         }
+        $nouvelle = isset($_SESSION['dernier_vu']) && $dernierId > $_SESSION['dernier_vu'] ? $heureDerniere : null;
         $_SESSION['dernier_vu'] = max($dernierId, (int) ($_SESSION['dernier_vu'] ?? 0));
 
         View::afficher('gerant/commandes', [
@@ -177,10 +143,14 @@ final class GerantController
             'nouvelle'  => $nouvelle,
             'message'   => flash(),
             'espace'    => 'gerant',
-            'rafraichir' => 30,
         ]);
     }
 
+    /**
+     * Boutons de la carte d'une commande :
+     * US11 « Valider : commande prête », US12 « Remise et payée », US13 « Non retirée ».
+     * RG14 : le serveur refuse un changement de statut qui ne suit pas l'ordre prévu.
+     */
     public static function statut(int $id): void
     {
         Auth::exiger();
@@ -191,6 +161,7 @@ final class GerantController
         } else {
             $c = Commande::trouver($id);
             flash(match ($nouveau) {
+                // RG12 : on remet la commande au nom et prénom du client, sans numéro de commande
                 'prete'       => 'Prête : à remettre à ' . $c['prenom_client'] . ' ' . $c['nom_client'] . '.',
                 'retiree'     => 'Commande remise et payée.',
                 'non_retiree' => 'Commande marquée non retirée.',
@@ -199,32 +170,24 @@ final class GerantController
         rediriger('gerant/commandes');
     }
 
-    /** G3 Ma carte */
+    // ------------------------------------------------------------------
+    // US08 : gérer les fiches repas, US09 : marquer une barquette épuisée
+    // ------------------------------------------------------------------
+
+    /** G3 Ma carte. */
     public static function carte(): void
     {
         Auth::exiger();
         View::afficher('gerant/carte', [
             'titrePage' => 'Ma carte',
             'plats'     => Plat::carte(),
-            'demo'      => \App\Core\Horaires::modeDemonstration(),
+            'demo'      => Horaires::modeDemonstration(),
             'message'   => flash(),
             'espace'    => 'gerant',
         ]);
     }
 
-    /** Active ou coupe le mode démonstration (commandes ouvertes à toute heure). */
-    public static function demonstration(): void
-    {
-        Auth::exiger();
-        Csrf::verifier();
-        $actif = ($_POST['actif'] ?? '') === '1';
-        \App\Core\Parametres::ecrire('demonstration', $actif);
-        flash($actif
-            ? 'Mode démonstration activé : les clients peuvent commander à toute heure.'
-            : 'Mode démonstration coupé : les commandes suivent de nouveau les horaires.');
-        rediriger('gerant/carte');
-    }
-
+    /** US09 : l'interrupteur Disponible / Épuisé (RG02 côté client). */
     public static function disponibilite(int $id): void
     {
         Auth::exiger();
@@ -234,7 +197,20 @@ final class GerantController
         exit;
     }
 
-    /** G5 Ajouter un plat / G4 Modifier un plat */
+    /** Mode démonstration : commandes ouvertes à toute heure pour présenter l'application (RG01 suspendue). */
+    public static function demonstration(): void
+    {
+        Auth::exiger();
+        Csrf::verifier();
+        $actif = ($_POST['actif'] ?? '') === '1';
+        Parametres::ecrire('demonstration', $actif);
+        flash($actif
+            ? 'Mode démonstration activé : les clients peuvent commander à toute heure.'
+            : 'Mode démonstration coupé : les commandes suivent de nouveau les horaires.');
+        rediriger('gerant/carte');
+    }
+
+    /** G4 Modifier un plat et G5 Ajouter un plat : même formulaire. */
     public static function formulaire(?int $id = null, array $erreurs = [], ?array $saisie = null): void
     {
         Auth::exiger();
@@ -258,7 +234,7 @@ final class GerantController
             'plat'       => $plat,
             'saisie'     => $saisie,
             'erreurs'    => $erreurs,
-            'allergenes' => Allergene::tous(),
+            'allergenes' => Allergene::tous(), // RG15 : les 14 allergènes réglementaires
             'espace'     => 'gerant',
         ]);
     }
@@ -273,6 +249,7 @@ final class GerantController
         self::formulaire($id);
     }
 
+    /** US08 : enregistre un plat après contrôle des règles RG05 et RG15. */
     public static function enregistrer(?int $id = null): void
     {
         Auth::exiger();
@@ -289,6 +266,8 @@ final class GerantController
             'allergenes'      => $choisis,
             'aucun_allergene' => isset($_POST['aucun_allergene']) ? 1 : 0,
         ];
+
+        // RG05 : nom, prix et allergènes obligatoires, photo facultative
         $erreurs = [];
         if ($saisie['nom'] === '' || mb_strlen($saisie['nom']) > 80) {
             $erreurs['nom'] = 'Indiquez le nom du plat (80 caractères au plus).';
@@ -296,11 +275,12 @@ final class GerantController
         if (mb_strlen($saisie['description']) > 255) {
             $erreurs['description'] = 'La description est trop longue (255 caractères au plus).';
         }
+        // RG06 : prix en euros TTC, deux décimales au plus
         $prix = (float) str_replace(',', '.', $saisie['prix']);
         if (!preg_match('/^\d{1,3}([.,]\d{1,2})?$/', $saisie['prix']) || $prix <= 0) {
             $erreurs['prix'] = 'Indiquez un prix, par exemple 8,50.';
         }
-        // RG05 et RG15 : au moins un allergène coché, ou « Aucun allergène »
+        // RG05 et RG15 : au moins un allergène coché, ou « Aucun allergène », mais pas les deux
         if ($choisis === [] && !$saisie['aucun_allergene']) {
             $erreurs['allergenes'] = 'Cochez au moins un allergène, ou « Aucun allergène ». Le plat ne peut pas être enregistré sans.';
         }
@@ -321,6 +301,7 @@ final class GerantController
             return;
         }
 
+        // RG11 : le nouveau prix ne touche pas les commandes déjà passées (prix figé dans ligne_commande)
         Plat::enregistrer($id, [
             'nom'             => $saisie['nom'],
             'description'     => $saisie['description'],
@@ -333,6 +314,7 @@ final class GerantController
         rediriger('gerant/carte');
     }
 
+    /** US08 : supprimer un plat de la carte (l'historique des commandes est gardé). */
     public static function retirer(int $id): void
     {
         Auth::exiger();
@@ -342,7 +324,11 @@ final class GerantController
         rediriger('gerant/carte');
     }
 
-    /** Vérifie l'image (type et taille), la réduit et l'enregistre dans uploads/. */
+    /**
+     * Photo facultative d'un plat (RG05).
+     * Sécurité : type réel vérifié, 5 Mo au plus, image réenregistrée (ce qui supprime tout contenu caché).
+     * Éco-conception : réduite à 640 px de large et compressée en JPEG.
+     */
     private static function enregistrerPhoto(array $fichier, ?string &$erreur): ?string
     {
         if ($fichier['error'] !== UPLOAD_ERR_OK) {
@@ -359,8 +345,6 @@ final class GerantController
             $erreur = 'Format accepté : JPEG, PNG ou WebP.';
             return null;
         }
-        $nom = bin2hex(random_bytes(12)) . '.jpg';
-        $cible = ROOT_DIR . '/uploads/' . $nom;
 
         if (function_exists('imagecreatefromstring')) {
             $image = @imagecreatefromstring((string) file_get_contents($fichier['tmp_name']));
@@ -370,17 +354,18 @@ final class GerantController
             }
             $l = imagesx($image);
             $h = imagesy($image);
-            $max = 900;
-            if ($l > $max) {
-                $reduite = imagescale($image, $max, (int) round($h * $max / $l));
+            if ($l > self::LARGEUR_PHOTO) {
+                $reduite = imagescale($image, self::LARGEUR_PHOTO, (int) round($h * self::LARGEUR_PHOTO / $l));
                 imagedestroy($image);
                 $image = $reduite;
             }
-            imagejpeg($image, $cible, 82);
+            $nom = bin2hex(random_bytes(12)) . '.jpg';
+            imagejpeg($image, ROOT_DIR . '/uploads/' . $nom, 80);
             imagedestroy($image);
             return $nom;
         }
 
+        // Sans l'extension GD : on garde le fichier tel quel, avec un nom aléatoire
         $nom = bin2hex(random_bytes(12)) . '.' . $types[$type];
         if (!move_uploaded_file($fichier['tmp_name'], ROOT_DIR . '/uploads/' . $nom)) {
             $erreur = 'La photo n’a pas pu être enregistrée.';

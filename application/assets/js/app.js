@@ -1,6 +1,7 @@
-// Petites améliorations : l'application fonctionne aussi sans JavaScript.
+// Petites améliorations : l'application fonctionne aussi sans JavaScript (RGAA, éco-conception).
+// Aucune bibliothèque : un seul fichier de quelques Ko.
 document.addEventListener('DOMContentLoaded', () => {
-    // Confirmation avant de retirer un plat de la carte
+    // US08 : confirmation avant de supprimer un plat de la carte
     document.querySelectorAll('form[data-confirmer]').forEach((form) => {
         form.addEventListener('submit', (e) => {
             if (!window.confirm(form.dataset.confirmer)) {
@@ -9,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // « Aucun allergène » décoche les autres allergènes, et inversement
+    // US08b, RG15 : « Aucun allergène » décoche les autres allergènes, et inversement
     const aucun = document.querySelector('input[name="aucun_allergene"]');
     const autres = document.querySelectorAll('input[name="allergenes[]"]');
     if (aucun) {
@@ -21,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }));
     }
 
-    // Boutons + et − du menu : mise à jour sans recharger la page.
+    // US04 : boutons + et − du menu, mise à jour sans recharger la page.
     // Sans JavaScript, le formulaire fonctionne quand même (rechargement classique).
     document.addEventListener('submit', async (e) => {
         const form = e.target.closest('form.selecteur');
@@ -60,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Téléphone : garde seulement chiffres, espaces et +, et regroupe les chiffres pendant la saisie
+    // US05 et RG03 : téléphone, garde seulement chiffres, espaces et +, et regroupe les chiffres pendant la saisie
     document.querySelectorAll('input[data-telephone]').forEach((champ) => {
         champ.addEventListener('input', () => {
             const brut = champ.value.replace(/[^\d+]/g, '');
@@ -76,6 +77,25 @@ document.addEventListener('DOMContentLoaded', () => {
             champ.value = groupes.filter(Boolean).join(' ');
         });
     });
+
+    // US10 : liste des commandes mise à jour toutes les 30 secondes.
+    // Seulement quand l'onglet est affiché (éco-conception) et avec un bouton pause (RGAA 13.1).
+    const zone = document.querySelector('[data-actualiser]');
+    if (zone) {
+        const pause = zone.querySelector('.bouton-pause');
+        let enPause = false;
+        pause.hidden = false;
+        pause.addEventListener('click', () => {
+            enPause = !enPause;
+            pause.setAttribute('aria-pressed', String(enPause));
+            pause.textContent = enPause ? 'Reprendre la mise à jour' : 'Mettre en pause la mise à jour';
+        });
+        const delai = Number(zone.dataset.actualiser) * 1000;
+        setInterval(() => {
+            const champActif = document.activeElement && document.activeElement.closest('form');
+            if (!enPause && !document.hidden && !champActif) window.location.reload();
+        }, delai);
+    }
 
     // Garde la position dans le menu après un clic sur + ou −
     const ancre = window.location.hash;

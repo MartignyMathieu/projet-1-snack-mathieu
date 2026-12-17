@@ -1,4 +1,9 @@
 <?php
+/**
+ * G3 Ma carte.
+ * US09 : interrupteur Disponible / Épuisé. US08 : modifier, ajouter ou supprimer un plat.
+ * Mode démonstration : commandes ouvertes à toute heure pour présenter l'application.
+ */
 use App\Core\Csrf;
 
 $actif = 'carte';
@@ -14,7 +19,7 @@ $actif = 'carte';
     <ul class="grille-carte" role="list">
         <?php foreach ($plats as $p): $dispo = (bool) $p['disponible']; ?>
             <li id="plat-<?= (int) $p['id'] ?>" class="ligne-plat<?= $dispo ? '' : ' est-epuise' ?>">
-                <img class="vignette" src="<?= e(photo_plat($p)) ?>" alt="">
+                <img class="vignette" src="<?= e(photo_plat($p)) ?>" alt="" width="640" height="394" loading="lazy" decoding="async">
                 <div class="ligne-plat-infos">
                     <h2 class="ligne-plat-nom"><?= e($p['nom']) ?></h2>
                     <form method="post" action="<?= e(url('gerant/plats/' . (int) $p['id'] . '/disponibilite')) ?>">
@@ -52,15 +57,6 @@ $actif = 'carte';
                 <span class="interrupteur-piste" aria-hidden="true"></span>
                 <span class="interrupteur-texte"><?= $demo ? 'Commandes ouvertes à toute heure' : 'Commandes selon les horaires' ?></span>
             </button>
-        </form>
-    </section>
-
-    <section class="carte-blanche bloc-demo" aria-labelledby="titre-secours">
-        <h2 id="titre-secours" class="titre-carte">Code de secours</h2>
-        <p class="aide">Il sert à choisir un nouveau mot de passe en cas d’oubli. Générez-en un nouveau si vous avez perdu l’ancien : l’ancien ne marchera plus.</p>
-        <form method="post" action="<?= e(url('gerant/code-secours')) ?>">
-            <?= Csrf::champ() ?>
-            <button class="bouton bouton-secondaire">Générer un nouveau code de secours</button>
         </form>
     </section>
 </main>

@@ -1,8 +1,10 @@
 -- Base de données de l'application Snack Ti-Payet (MySQL / MariaDB)
--- À importer une fois avec phpMyAdmin, en local (WampServer) puis sur l'hébergeur.
+-- À importer une seule fois avec phpMyAdmin chez l'hébergeur.
 
 SET NAMES utf8mb4;
 
+-- Fiches repas (US01, US08). publiee = 0 : plat supprimé de la carte mais gardé pour l'historique.
+-- disponible = 0 : plat épuisé pour la journée (US09, RG02).
 CREATE TABLE barquette (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     nom VARCHAR(80) NOT NULL,
@@ -31,6 +33,7 @@ CREATE TABLE barquette_allergene (
     FOREIGN KEY (allergene_id) REFERENCES allergene(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Commandes (US05, US06, US10). Nom, prénom et téléphone effacés après 30 jours (RG10, RGPD).
 CREATE TABLE commande (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     date_commande DATETIME NOT NULL,
@@ -44,6 +47,7 @@ CREATE TABLE commande (
     KEY idx_commande_date (date_commande)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Barquettes d'une commande. Nom et prix figés au moment de la commande (RG11).
 CREATE TABLE ligne_commande (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     commande_id INT UNSIGNED NOT NULL,
@@ -55,6 +59,7 @@ CREATE TABLE ligne_commande (
     FOREIGN KEY (commande_id) REFERENCES commande(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Compte du gérant (US07, RG08). Mot de passe haché, jamais en clair.
 CREATE TABLE gerant (
     id INT UNSIGNED NOT NULL AUTO_INCREMENT,
     identifiant VARCHAR(40) NOT NULL,

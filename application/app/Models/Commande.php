@@ -5,18 +5,19 @@ namespace App\Models;
 
 use App\Core\Database;
 
-/** Commandes des clients et leurs statuts (RG14). */
+/** Commandes des clients (US05, US06) et leur suivi par le gérant (US10 à US13, RG14). */
 final class Commande
 {
-    /** Changements de statut autorisés, dans l'ordre prévu. */
+    /** RG14 : changements de statut autorisés, dans l'ordre prévu. Une commande traitée ne revient pas en arrière. */
     private const TRANSITIONS = [
         'en_attente' => ['prete'],
         'prete'      => ['retiree', 'non_retiree'],
     ];
 
     /**
-     * Enregistre une commande. $lignes : [['plat' => array, 'quantite' => int], ...]
-     * Le prix est figé au moment de la commande (RG11).
+     * US05 et US06 : enregistre une commande. $lignes : [['plat' => array, 'quantite' => int], ...]
+     * Le prix et le nom du plat sont figés au moment de la commande (RG11).
+     * RG07 : le total est payé en espèces au retrait, rien n'est encaissé en ligne.
      */
     public static function creer(string $service, string $nom, string $prenom, string $telephone, array $lignes): int
     {
@@ -48,6 +49,7 @@ final class Commande
         return $id;
     }
 
+    /** Une commande et ses lignes (écran C3 Confirmation). */
     public static function trouver(int $id): ?array
     {
         $c = Database::query('SELECT * FROM commande WHERE id = ?', [$id])->fetch();
@@ -61,7 +63,7 @@ final class Commande
         return $c;
     }
 
-    /** Commandes du jour pour un statut donné, les plus anciennes d'abord. */
+    /** US10 : commandes du jour pour un statut donné, les plus anciennes d'abord. */
     public static function duJour(string $statut): array
     {
         $commandes = Database::query(
@@ -78,7 +80,7 @@ final class Commande
         return $commandes;
     }
 
-    /** Change le statut si la transition est autorisée. Renvoie false sinon. */
+    /** US11, US12, US13 : change le statut si la transition est autorisée (RG14). Renvoie false sinon. */
     public static function changerStatut(int $id, string $nouveau): bool
     {
         $c = Database::query('SELECT statut FROM commande WHERE id = ?', [$id])->fetch();
@@ -89,7 +91,10 @@ final class Commande
         return true;
     }
 
-    /** Efface les coordonnées des clients après le délai de conservation (RG10). */
+    /**
+     * RG10 et RGPD (limitation de la conservation) : efface nom, prénom et téléphone
+     * des commandes plus anciennes que le délai (30 jours). La commande reste pour l'historique, sans donnée personnelle.
+     */
     public static function anonymiserAnciennes(int $jours): void
     {
         Database::query(
@@ -99,6 +104,7 @@ final class Commande
         );
     }
 
+    /** US10 : « 2 × Carri poulet, 1 × Carri poisson ». */
     public static function texteLignes(array $commande): string
     {
         return implode(', ', array_map(

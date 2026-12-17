@@ -1,4 +1,10 @@
 <?php
+/**
+ * C1 Menu du jour.
+ * US01 : photo, nom, prix et courte description de chaque barquette.
+ * US02 : allergènes sous chaque plat. US03 et RG02 : plat épuisé signalé, bouton + absent.
+ * US04 : boutons + et −, sélection et total. US06b et RG01 : message quand les commandes sont fermées.
+ */
 use App\Core\Csrf;
 use App\Core\Panier;
 use App\Models\Plat;
@@ -40,7 +46,7 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
                 ?>
                 <li id="plat-<?= (int) $p['id'] ?>" class="carte-plat<?= $q > 0 ? ' est-choisi' : '' ?><?= $epuise ? ' est-epuise' : '' ?>">
                     <div class="carte-photo">
-                        <img src="<?= e(photo_plat($p)) ?>" alt="<?= e($p['nom']) ?> en barquette" loading="lazy">
+                        <img src="<?= e(photo_plat($p)) ?>" alt="<?= e($p['nom']) ?> en barquette" width="640" height="394" loading="lazy" decoding="async">
                         <?php if ($epuise): ?><span class="badge-epuise">Épuisé</span><?php endif; ?>
                         <span class="pastille-prix"><?= e(prix((float) $p['prix'])) ?></span>
                     </div>

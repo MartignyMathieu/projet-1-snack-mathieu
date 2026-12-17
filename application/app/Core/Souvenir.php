@@ -4,7 +4,8 @@ declare(strict_types=1);
 namespace App\Core;
 
 /**
- * Cookies de confort, posés seulement si la personne coche la case :
+ * RGPD : cookies de confort, posés seulement si la personne coche la case (consentement).
+ * Ils sont exemptés de bandeau cookies (pas de publicité, pas de mesure d'audience).
  * - coordonnées du client gardées sur son téléphone pour la prochaine commande ;
  * - connexion du gérant gardée 30 jours sur son appareil.
  */
@@ -31,7 +32,7 @@ final class Souvenir
         return rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/') . '/';
     }
 
-    // Coordonnées du client
+    // US05 : coordonnées du client (case « Mémoriser mes coordonnées sur cet appareil »)
 
     public static function memoriserCoordonnees(string $nom, string $prenom, string $telephone): void
     {
@@ -57,7 +58,7 @@ final class Souvenir
         self::poser(self::COORDONNEES, '', 0);
     }
 
-    // Connexion du gérant (jeton signé, invalide dès que le mot de passe change)
+    // US07 : connexion du gérant (jeton signé, invalide dès que le mot de passe change)
 
     public static function memoriserConnexion(int $id, string $hacheMotDePasse): void
     {

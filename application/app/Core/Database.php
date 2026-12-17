@@ -5,7 +5,7 @@ namespace App\Core;
 
 use PDO;
 
-/** Connexion unique à la base, avec des requêtes préparées partout. */
+/** Connexion unique à la base. Requêtes préparées partout : aucune injection SQL possible. */
 final class Database
 {
     private static ?PDO $pdo = null;

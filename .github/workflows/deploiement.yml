@@ -1,4 +1,5 @@
-# Envoie le dossier application/ sur InfinityFree à chaque modification poussée sur main.
+# Envoie le dossier application/ sur InfinityFree à chaque modification poussée sur main,
+# seulement si tous les tests automatiques réussissent (aucune régression mise en ligne).
 # Les identifiants viennent des secrets du dépôt (Settings > Secrets and variables > Actions).
 
 name: Déploiement InfinityFree
@@ -16,14 +17,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+
   deployer:
+    needs: tests
     runs-on: ubuntu-latest
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v4
-
-      - name: Vérifier la syntaxe PHP
-        run: find application -name "*.php" -print0 | xargs -0 -n1 php -l
 
       - name: Créer config.php à partir des secrets
         env:

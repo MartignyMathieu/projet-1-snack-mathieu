@@ -1,4 +1,10 @@
 <?php
+/**
+ * G2 Commandes du service.
+ * US10 : commandes à préparer, les plus anciennes d'abord, avec nom, prénom, téléphone et barquettes.
+ * US11 : « Valider : commande prête ». US12 : « Remise et payée ». US13 : « Non retirée ».
+ * RG13 : un total par commande, pas de total général.
+ */
 use App\Core\Csrf;
 use App\Models\Commande;
 
@@ -29,6 +35,12 @@ $carte = function (array $c, bool $prete): void { ?>
 <main id="contenu" class="page page-gerant">
     <?php require __DIR__ . '/_entete.php'; ?>
 
+    <?php /* RGAA 13.1 : la mise à jour automatique peut être mise en pause, et n'a lieu que si l'onglet est affiché */ ?>
+    <div class="barre-actualiser" data-actualiser="30">
+        <a class="lien" href="<?= e(url('gerant/commandes')) ?>">Actualiser</a>
+        <button type="button" class="bouton bouton-secondaire bouton-pause" hidden aria-pressed="false">Mettre en pause la mise à jour</button>
+    </div>
+
     <?php if ($nouvelle): ?>
         <p class="bandeau-nouvelle" role="status">Nouvelle commande à <?= e($nouvelle) ?></p>
     <?php endif; ?>
@@ -39,7 +51,7 @@ $carte = function (array $c, bool $prete): void { ?>
     <section aria-labelledby="titre-preparer">
         <h2 id="titre-preparer" class="titre-section-gerant">À préparer (<?= count($aPreparer) ?>)</h2>
         <?php if (!$aPreparer): ?>
-            <p class="vide">Aucune commande à préparer. La page se met à jour toute seule toutes les 30 secondes.</p>
+            <p class="vide">Aucune commande à préparer. La liste se met à jour toute seule toutes les 30 secondes.</p>
         <?php else: ?>
             <ul class="grille-commandes" role="list"><?php foreach ($aPreparer as $c) { $carte($c, false); } ?></ul>
         <?php endif; ?>

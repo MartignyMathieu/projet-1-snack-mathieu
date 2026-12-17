@@ -5,7 +5,7 @@ namespace App\Models;
 
 use App\Core\Database;
 
-/** Liste fixe des 14 allergènes réglementaires (RG15). */
+/** US08c et RG15 : liste des 14 allergènes réglementaires, proposés en cases à cocher. */
 final class Allergene
 {
     public static function tous(): array

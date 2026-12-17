@@ -3,7 +3,10 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/** Routeur minimal : associe une méthode HTTP et un chemin à une action de contrôleur. */
+/**
+ * Routeur minimal : associe une méthode HTTP et un chemin à une action de contrôleur.
+ * « {id} » n'accepte que des chiffres, convertis en entier.
+ */
 final class Router
 {
     private array $routes = [];

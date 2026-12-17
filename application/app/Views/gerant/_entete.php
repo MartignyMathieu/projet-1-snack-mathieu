@@ -1,4 +1,5 @@
 <?php
+/** En-tête de l'Espace Ti-Payet : titre, onglets Commandes et Ma carte, déconnexion (US07). */
 use App\Core\Csrf;
 
 /** @var string $actif 'commandes' ou 'carte' */

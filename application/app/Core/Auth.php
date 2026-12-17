@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/** Accès à l'espace gérant (RG08). */
+/** US07 : accès réservé au gérant (RG08). Les pages de l'Espace Ti-Payet appellent Auth::exiger(). */
 final class Auth
 {
     public static function connecter(int $gerantId): void

@@ -1,4 +1,10 @@
 <?php
+/**
+ * C2 Ma commande et coordonnées.
+ * US04 : barquettes choisies, quantités modifiables, total de la commande (RG06, RG13).
+ * US05 et RG03 : nom, prénom et téléphone obligatoires, erreurs reliées aux champs (RGAA 11.10).
+ * RGPD : case « Mémoriser mes coordonnées » décochée par défaut (consentement).
+ */
 use App\Core\Csrf;
 
 $err = fn (string $c) => $erreurs[$c] ?? null;
