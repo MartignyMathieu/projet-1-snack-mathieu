@@ -52,7 +52,7 @@ Langue déclarée, lien d'évitement, titre précis sur chaque page, un seul tit
 
 ## Éco-conception
 
-Aucune bibliothèque ni police à télécharger, une seule feuille de style et un script d’environ 5 Ko. Photos réduites à 640 px (environ 55 Ko chacune), chargées au fil du défilement. Fichiers compressés et gardés en cache par le navigateur. La liste des commandes ne se recharge que si l'onglet est affiché. Le menu complet pèse moins de 500 Ko.
+Aucune bibliothèque ni police à télécharger, une seule feuille de style et un script d’environ 5 Ko. Photos réduites à 640 px (environ 55 Ko chacune), chargées au fil du défilement. La liste des commandes ne se recharge que si l'onglet est affiché. Le menu complet pèse moins de 500 Ko.
 
 ## Sécurité
 

@@ -62,4 +62,4 @@ Dernière exécution : **38 tests réussis sur 38**.
 | T-19 | RGAA | Aucun rechargement imposé, mise à jour des commandes avec bouton pause | OK |
 | T-20 | RGAA | Messages d'erreur reliés à leur champ | OK |
 | T-21 | Éco-conception | Menu de moins de 500 Ko, moins de 15 requêtes, aucune ressource externe | OK |
-| T-22 | Éco-conception | Photos de 640 px et moins de 80 Ko, aucune police téléchargée, compression et cache | OK |
+| T-22 | Éco-conception | Photos de 640 px et moins de 80 Ko, aucune police téléchargée | OK |

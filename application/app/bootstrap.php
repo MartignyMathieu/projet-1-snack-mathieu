@@ -23,7 +23,7 @@ spl_autoload_register(function (string $classe): void {
 });
 
 // Les tests automatiques (dossier tests/) pointent vers une configuration de test, jamais vers la vraie base
-$fichierConfig = getenv('SNACK_CONFIG') ?: ROOT_DIR . '/config/config.php';
+$fichierConfig = (function_exists('getenv') ? getenv('SNACK_CONFIG') : false) ?: ROOT_DIR . '/config/config.php';
 if (!is_file($fichierConfig)) {
     http_response_code(500);
     exit('Configuration absente : copiez config/config.example.php en config/config.php.');

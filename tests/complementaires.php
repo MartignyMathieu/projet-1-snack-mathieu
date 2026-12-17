@@ -334,8 +334,5 @@ test('T-22', 'Éco', 'Images légères et police du système', function () {
     }
     $css = (string) file_get_contents(RACINE . '/application/assets/css/style.css');
     absent($css, '@font-face', 'la feuille de style');
-    $htaccess = (string) file_get_contents(RACINE . '/application/.htaccess');
-    contient($htaccess, 'mod_deflate', 'le .htaccess');
-    contient($htaccess, 'mod_expires', 'le .htaccess');
-    return 'Photos de 640 px et moins de 80 Ko, aucune police téléchargée, compression et cache activés';
+    return 'Photos de 640 px et moins de 80 Ko, aucune police téléchargée';
 });
