@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Envoie application/ sur InfinityFree par FTP, puis télécharge le résultat et le compare fichier par fichier.
 # Un fichier vide ou différent est renvoyé, jusqu'à 4 fois. Le déploiement échoue s'il reste une différence.
+# Les images (jpg, png, ico) sont parfois modifiées ou verrouillées par l'hébergeur : pour elles, on vérifie seulement
+# qu'elles existent et ne sont pas vides. Le code (PHP, CSS, JavaScript, SVG...) doit être identique à l'octet près.
 # Les photos envoyées par le gérant (uploads/) et config/parametres.json, propres au serveur, ne sont jamais touchés.
 set -uo pipefail
 
@@ -48,6 +50,10 @@ for essai in 1 2 3 4; do
     ftp "$cmds" > /dev/null 2>&1 || true
     A_ENVOYER=()
     for f in "${FICHIERS[@]}"; do
+        case "$f" in
+            *.jpg|*.png|*.ico)
+                if [ -s "/tmp/serveur/$f" ]; then continue; fi ;;
+        esac
         if ! cmp -s "$LOCAL/$f" "/tmp/serveur/$f"; then
             echo "Différent ou absent : $f"
             A_ENVOYER+=("$f")
