@@ -267,13 +267,20 @@ a { color: inherit; }
 .barre-actualiser .bouton { width: auto; min-height: 44px; padding: 8px 16px; font-size: 1rem; }
 .bandeau-nouvelle { background: var(--succes); color: #fff; font-weight: 600; border-radius: 12px; padding: 12px 16px; text-align: center; }
 
-.ligne-plat { display: flex; align-items: center; gap: 12px; background: var(--carte); border: 1px solid var(--bordure-champ); border-radius: var(--rayon); padding: 12px; }
-.vignette { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--bordure-carte); }
+/* Ligne d'un plat dans « Ma carte » : photo, nom et prix en haut, interrupteur dessous, actions en pied de carte */
+.ligne-plat {
+    display: grid; grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-areas: "photo nom prix" "photo dispo dispo" "actions actions actions";
+    column-gap: 12px; row-gap: 2px; align-items: center;
+    background: var(--carte); border: 1px solid var(--bordure-champ); border-radius: var(--rayon); padding: 12px;
+}
+.ligne-plat-infos, .ligne-plat-droite { display: contents; }
+.ligne-plat-infos form { grid-area: dispo; margin: 0; }
+.ligne-plat-droite strong { grid-area: prix; white-space: nowrap; }
+.vignette { grid-area: photo; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: var(--bordure-carte); }
 .est-epuise .vignette { filter: grayscale(1); }
-.ligne-plat-infos { flex: 1; }
-.ligne-plat-nom { font-size: 1.125rem; font-weight: 600; margin-bottom: 4px; }
+.ligne-plat-nom { grid-area: nom; font-size: 1.125rem; font-weight: 600; margin: 0; }
 .est-epuise .ligne-plat-nom { color: var(--texte-2); }
-.ligne-plat-droite { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 .bouton-ajout { margin-top: 20px; }
 
 .interrupteur { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 0; min-height: 44px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; color: var(--succes); }
@@ -330,6 +337,7 @@ fieldset.allergenes { border: 0; margin: 0 0 16px; padding: 0; }
 .est-epuise .carte-description { color: var(--texte-2); }
 .page-menu .alerte { padding: 8px 12px; margin-bottom: 10px; font-size: 1rem; }
 .page-menu .sous-titre { margin-bottom: 10px; }
-.actions-plat { display: flex; gap: 16px; align-items: center; }
+.actions-plat { grid-area: actions; display: flex; justify-content: flex-end; gap: 24px; align-items: center; border-top: 1px solid var(--bordure-carte); margin-top: 8px; padding-top: 4px; }
+.actions-plat .lien, .actions-plat .lien-bouton { min-height: 44px; display: inline-flex; align-items: center; }
 .actions-plat form { margin: 0; }
 .retirer-plat { max-width: 420px; margin: 24px auto 0; }

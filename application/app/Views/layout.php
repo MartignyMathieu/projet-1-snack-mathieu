@@ -16,7 +16,7 @@ $titrePage = $titrePage ?? ($titre ?? 'Snack Ti-Payet');
     <title><?= e($titrePage) ?>, Snack Ti-Payet</title>
     <meta name="description" content="Commandez vos barquettes chez Snack Ti-Payet sans appeler, paiement en espèces au comptoir.">
     <meta name="theme-color" content="#3B2A20">
-    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=8">
+    <link rel="stylesheet" href="<?= e(url('assets/css/style.css')) ?>?v=9">
     <link rel="icon" href="<?= e(url('favicon.ico')) ?>?v=2" sizes="any">
     <link rel="icon" type="image/png" href="<?= e(url('assets/img/icone-appli-192.png')) ?>?v=3">
     <link rel="apple-touch-icon" href="<?= e(url('assets/img/icone-apple.png')) ?>?v=3">
@@ -27,6 +27,6 @@ $titrePage = $titrePage ?? ($titre ?? 'Snack Ti-Payet');
 <body class="espace-<?= e($espace) ?>">
     <a class="lien-evitement" href="#contenu">Aller au contenu</a>
     <?= $contenu ?>
-    <script src="<?= e(url('assets/js/app.js')) ?>?v=4" defer></script>
+    <script src="<?= e(url('assets/js/app.js')) ?>?v=5" defer></script>
 </body>
 </html>

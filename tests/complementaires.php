@@ -277,7 +277,7 @@ test('T-19', 'RGAA', 'Mise à jour automatique des commandes : pas de rechargeme
     $gerant = new Navigateur();
     $gerant->connecterGerant();
     $html = $gerant->get('/gerant/commandes')->corps;
-    contient($html, 'Mettre en pause la mise à jour');
+    contient($html, 'aria-label="Mettre en pause la mise à jour automatique"');
     contient($html, '>Actualiser</a>');
     return 'Aucun meta refresh, bouton pause et lien « Actualiser » (RGAA 13.1)';
 });

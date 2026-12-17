@@ -38,7 +38,7 @@ $carte = function (array $c, bool $prete): void { ?>
     <?php /* RGAA 13.1 : la mise à jour automatique peut être mise en pause, et n'a lieu que si l'onglet est affiché */ ?>
     <div class="barre-actualiser" data-actualiser="30">
         <a class="lien" href="<?= e(url('gerant/commandes')) ?>">Actualiser</a>
-        <button type="button" class="bouton bouton-secondaire bouton-pause" hidden aria-pressed="false">Mettre en pause la mise à jour</button>
+        <button type="button" class="bouton bouton-secondaire bouton-pause" hidden aria-pressed="false" aria-label="Mettre en pause la mise à jour automatique">Mettre en pause</button>
     </div>
 
     <?php if ($nouvelle): ?>

@@ -88,7 +88,8 @@ document.addEventListener('DOMContentLoaded', () => {
         pause.addEventListener('click', () => {
             enPause = !enPause;
             pause.setAttribute('aria-pressed', String(enPause));
-            pause.textContent = enPause ? 'Reprendre la mise à jour' : 'Mettre en pause la mise à jour';
+            pause.textContent = enPause ? 'Reprendre' : 'Mettre en pause';
+            pause.setAttribute('aria-label', (enPause ? 'Reprendre' : 'Mettre en pause') + ' la mise à jour automatique');
         });
         const delai = Number(zone.dataset.actualiser) * 1000;
         setInterval(() => {
