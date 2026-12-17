@@ -67,7 +67,7 @@ verifier() {
 ftp "rm -f $DISTANT/diag.php" > /dev/null 2>&1 || true
 
 # On n'envoie que ce qui a changé : chaque envoi inutile est une occasion pour l'hébergeur d'abîmer un fichier
-for essai in 1 2 3 4 5; do
+for essai in 1 2 3 4; do
     echo "::group::Vérification $essai"
     verifier
     echo "::endgroup::"
@@ -75,12 +75,24 @@ for essai in 1 2 3 4 5; do
         echo "Les ${#FICHIERS[@]} fichiers du serveur sont à jour."
         exit 0
     fi
-    [ "$essai" -eq 5 ] && break
+    [ "$essai" -eq 4 ] && break
     echo "::group::Envoi $essai : ${#A_ENVOYER[@]} fichiers"
     envoyer "${A_ENVOYER[@]}"
     echo "::endgroup::"
     sleep 10
 done
 
-echo "::error::Fichiers toujours absents ou différents sur le serveur : ${A_ENVOYER[*]}"
+# Une image refusée par l'hébergeur ne bloque pas la mise en ligne : l'application affiche alors un dessin
+# et le gérant peut envoyer la photo depuis « Ma carte ». Un fichier de code refusé, lui, fait échouer le déploiement.
+CODE=()
+for f in "${A_ENVOYER[@]}"; do
+    case "$f" in
+        *.jpg|*.png|*.ico) echo "::warning::Image refusée par l'hébergeur : $f" ;;
+        *) CODE+=("$f") ;;
+    esac
+done
+if [ ${#CODE[@]} -eq 0 ]; then
+    exit 0
+fi
+echo "::error::Fichiers de code toujours absents ou différents sur le serveur : ${CODE[*]}"
 exit 1

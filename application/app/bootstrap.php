@@ -78,7 +78,9 @@ function photo_plat(array $plat): string
     }
     $slug = strtolower(trim((string) preg_replace('/[^a-z0-9]+/i', '-',
         iconv('UTF-8', 'ASCII//TRANSLIT', (string) $plat['nom'])), '-'));
-    if ($slug !== '' && is_file(ROOT_DIR . '/assets/img/barquettes/' . $slug . '.jpg')) {
+    $fichier = ROOT_DIR . '/assets/img/barquettes/' . $slug . '.jpg';
+    // Une image vide (envoi interrompu chez l'hébergeur) est remplacée par le dessin
+    if ($slug !== '' && is_file($fichier) && filesize($fichier) > 0) {
         return url('assets/img/barquettes/' . $slug . '.jpg');
     }
     return url('assets/img/plat.svg');
