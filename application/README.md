@@ -4,7 +4,7 @@ Application web de commande par QR code : le client choisit ses barquettes, donn
 
 Adresse en ligne : https://snack-ti-payet.site.je
 
-PHP 8 sans framework (MVC), PDO, MySQL. Aucune dépendance à installer.
+PHP 8 sans framework (MVC), PDO, MySQL.
 
 ## Organisation
 
