@@ -104,6 +104,10 @@ final class Banc
         $config['fichier_parametres'] = self::$dossier . '/parametres.json';
         file_put_contents(self::$dossier . '/config.php', '<?php return ' . var_export($config, true) . ';');
 
+        // Un ancien lancement encore ouvert répondrait à la place du nouveau serveur : on s'arrête net
+        if (@fsockopen('127.0.0.1', PORT)) {
+            throw new RuntimeException('Le port ' . PORT . ' est déjà utilisé. Fermez l’autre lancement des tests (Entrée dans sa fenêtre), puis recommencez.');
+        }
         $commande = [PHP_BINARY, '-S', '127.0.0.1:' . PORT, '-t', RACINE . '/application', __DIR__ . '/serveur.php'];
         $env = array_merge(getenv(), ['SNACK_CONFIG' => self::$dossier . '/config.php']);
         self::$serveur = proc_open($commande, [1 => ['file', self::$dossier . '/serveur.log', 'a'], 2 => ['file', self::$dossier . '/serveur.log', 'a']], $tubes, null, $env);
