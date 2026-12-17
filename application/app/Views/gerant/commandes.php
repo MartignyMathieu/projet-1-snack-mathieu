@@ -36,9 +36,7 @@ $carte = function (array $c, bool $prete): void { ?>
     <?php require __DIR__ . '/_entete.php'; ?>
 
     <?php /* La liste se met à jour toute seule toutes les 30 secondes, seulement si l'onglet est affiché */ ?>
-    <div class="barre-actualiser" data-actualiser="30">
-        <a class="lien" href="<?= e(url('gerant/commandes')) ?>">Actualiser</a>
-    </div>
+    <div data-actualiser="30" hidden></div>
 
     <?php if ($nouvelle): ?>
         <p class="bandeau-nouvelle" role="status">Nouvelle commande à <?= e($nouvelle) ?></p>

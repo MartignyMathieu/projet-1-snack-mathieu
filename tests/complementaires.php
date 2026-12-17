@@ -270,15 +270,15 @@ test('T-18', 'RGAA', 'Images avec alternative, champs avec étiquette, boutons n
     return 'Toutes les images, tous les champs et tous les boutons sont nommés (RGAA 1.1, 11.1, 11.9)';
 });
 
-test('T-19', 'RGAA', 'Mise à jour des commandes sans balise de rechargement, lien « Actualiser »', function () {
+test('T-19', 'RGAA', 'Mise à jour des commandes sans balise de rechargement', function () {
     foreach (pagesAControler() as $nom => $html) {
         absent($html, 'http-equiv="refresh"', "la page $nom");
     }
     $gerant = new Navigateur();
     $gerant->connecterGerant();
     $html = $gerant->get('/gerant/commandes')->corps;
-    contient($html, '>Actualiser</a>');
-    return 'Aucun meta refresh, lien « Actualiser » présent';
+    contient($html, 'data-actualiser="30"');
+    return 'Aucun meta refresh, mise à jour par script toutes les 30 secondes';
 });
 
 test('T-20', 'RGAA', 'Erreurs de saisie reliées à leur champ', function () {
