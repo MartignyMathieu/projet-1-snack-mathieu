@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
 
+// DIAGNOSTIC TEMPORAIRE erreur 500 : à retirer
+ini_set('display_errors', '1');
+error_reporting(E_ALL);
+
 // Point d'entrée unique de l'application Snack Ti-Payet : chaque adresse mène à une action de contrôleur.
 require __DIR__ . '/app/bootstrap.php';
 
