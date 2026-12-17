@@ -62,9 +62,3 @@ Ces cas sont joués par le script de tests automatiques, sur une copie de l'appl
 | T-20 | RGAA | Valider « Ma commande » avec nom, prénom vides et un téléphone incomplet. | Chaque message d'erreur est relié à son champ et lu par les lecteurs d'écran. | Les 3 messages sont reliés à leur champ (RGAA 11.10). | OK |
 | T-21 | Éco-conception | Mesurer le poids du menu et compter ses fichiers. | Moins de 500 Ko, moins de 15 requêtes, aucune ressource venant d'un autre site. | Menu de 252 Ko en 8 requêtes, aucune ressource externe. | OK |
 | T-22 | Éco-conception | Contrôler les photos des plats et la feuille de style. | Photos de 640 px au plus et de moins de 80 Ko, aucune police téléchargée. | Photos de 640 px et d'environ 55 Ko, polices du système. | OK |
-
-## 4. Tests automatiques
-
-Les 38 cas de ce cahier sont rejoués par un script de tests automatiques, lancé sur le poste du développeur. Il démarre une copie de l'application avec une base de test, ce qui laisse la vraie base et le site en ligne intacts. Il ouvre ensuite le navigateur sur une page qui montre chaque test passer au vert, à côté de l'écran de l'application que le test visite.
-
-Dernière exécution : 17/12/2026, 38 tests réussis sur 38.
