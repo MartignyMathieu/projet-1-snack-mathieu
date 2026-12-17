@@ -56,6 +56,7 @@ jobs:
           local-dir: ./application/
           server-dir: /htdocs/
           timeout: 120000
+          state-name: .etat-deploiement-v2.json
           exclude: |
             **/.git*
             **/.git*/**
@@ -74,6 +75,7 @@ jobs:
           local-dir: ./application/
           server-dir: /htdocs/
           timeout: 120000
+          state-name: .etat-deploiement-v2.json
           exclude: |
             **/.git*
             **/.git*/**
