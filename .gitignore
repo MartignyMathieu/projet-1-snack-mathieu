@@ -1,5 +1,0 @@
-application/config/config.php
-application/uploads/*
-!application/uploads/.htaccess
-!application/uploads/.gitkeep
-application/config/parametres.json

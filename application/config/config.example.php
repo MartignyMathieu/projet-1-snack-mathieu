@@ -1,6 +1,6 @@
 <?php
-// Modèle de configuration. Le fichier config.php réel est créé par le déploiement automatique
-// à partir des secrets GitHub : il n'est jamais dans le dépôt (voir .gitignore).
+// Modèle de configuration : copier ce fichier en config.php et le compléter.
+// config.php contient le mot de passe de la base : il n'est jamais publié sur GitHub (voir .gitignore).
 
 return [
     // Connexion à la base de données MySQL (voir « MySQL Databases » dans l'espace InfinityFree)

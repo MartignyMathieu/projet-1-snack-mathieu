@@ -24,9 +24,10 @@ Chaque fichier commence par un commentaire qui indique l'écran de la maquette e
 
 ## Mise en ligne
 
-La mise en ligne est automatique : à chaque modification du dossier `application` poussée sur la branche `main`, GitHub Actions lance les tests, puis envoie les fichiers sur InfinityFree par FTP si tout est vert. Les identifiants (base de données et FTP) sont rangés dans les secrets du dépôt et n'apparaissent jamais dans le code.
-
-Première installation chez un nouvel hébergeur : importer `sql/schema.sql` avec phpMyAdmin, renseigner les secrets du dépôt, lancer le déploiement depuis l'onglet Actions, puis ouvrir `/gerant/connexion` pour créer le compte gérant.
+1. Créer la base MySQL chez l'hébergeur et importer `sql/schema.sql` avec phpMyAdmin.
+2. Copier `config/config.example.php` en `config/config.php` et y mettre les identifiants de la base. Ce fichier n'est jamais publié sur GitHub.
+3. Envoyer le contenu du dossier `application` dans `htdocs` par FTP (FileZilla) ou avec le gestionnaire de fichiers de l'hébergeur.
+4. Ouvrir `/gerant/connexion` pour créer le compte gérant.
 
 ## Ce qui est géré
 
