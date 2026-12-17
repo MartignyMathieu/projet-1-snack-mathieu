@@ -28,4 +28,10 @@ Pour les lancer sur un poste avec PHP 8 (extensions curl et pdo_sqlite) :
 php tests/lancer.php
 ```
 
+Pour suivre les tests en direct dans le navigateur (la liste des tests passe au vert, avec à côté l'écran que chaque test visite) :
+
+```
+php tests/lancer.php --navigateur
+```
+
 Ils utilisent une base SQLite temporaire : la vraie base et le site en ligne ne sont jamais touchés.

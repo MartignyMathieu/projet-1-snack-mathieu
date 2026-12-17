@@ -4,6 +4,7 @@
  *
  *   php tests/lancer.php                       affiche le résultat
  *   php tests/lancer.php --rapport=rapport.md  écrit aussi un rapport Markdown (utilisé par GitHub Actions)
+ *   php tests/lancer.php --navigateur          ouvre le navigateur pour suivre les tests en direct
  *
  * Les tests utilisent une base SQLite temporaire et le serveur intégré de PHP :
  * la vraie base et le site en ligne ne sont jamais touchés.
@@ -15,6 +16,9 @@ require __DIR__ . '/outils.php';
 
 $rapport = null;
 foreach ($argv as $arg) {
+    if ($arg === '--navigateur') {
+        Banc::$direct = true;
+    }
     if (str_starts_with($arg, '--rapport=')) {
         $rapport = substr($arg, 10);
     }
@@ -22,9 +26,17 @@ foreach ($argv as $arg) {
 
 echo "Tests automatiques, Snack Ti-Payet\n";
 Banc::preparer();
+if (Banc::$direct) {
+    Banc::ouvrirNavigateur();
+}
 try {
     require __DIR__ . '/recette.php';
     require __DIR__ . '/complementaires.php';
+    if (Banc::$direct) {
+        Banc::publier(['termine' => true, 'en_cours' => null]);
+        echo "\nTests terminés. Appuyez sur Entrée pour fermer la page en direct.\n";
+        fgets(STDIN);
+    }
 } finally {
     Banc::arreter();
 }

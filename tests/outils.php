@@ -25,6 +25,59 @@ final class Banc
     private static $serveur = null;
     /** @var array<int, array{id: string, us: string, titre: string, ok: bool, detail: string}> */
     public static array $resultats = [];
+    /** Mode « en direct » : le navigateur affiche chaque test et chaque page visitée. */
+    public static bool $direct = false;
+    /** Pause après chaque page en mode en direct, en microsecondes (pour avoir le temps de voir). */
+    public static int $pause = 300000;
+    private static array $etat = ['en_cours' => null, 'tests' => [], 'page' => 0, 'adresse' => '', 'termine' => false];
+
+    /** Écrit l'état lu par la page « en direct » (tests/en-direct.html). */
+    public static function publier(array $changement = []): void
+    {
+        if (!self::$direct) {
+            return;
+        }
+        self::$etat = array_merge(self::$etat, $changement);
+        file_put_contents(self::$dossier . '/etat.json.tmp', json_encode(self::$etat, JSON_UNESCAPED_UNICODE));
+        rename(self::$dossier . '/etat.json.tmp', self::$dossier . '/etat.json');
+    }
+
+    /** Montre dans la page « en direct » l'écran que le test vient de recevoir. */
+    public static function montrer(string $methode, string $chemin, string $html): void
+    {
+        if (!self::$direct || !str_contains($html, '<html')) {
+            return;
+        }
+        file_put_contents(self::$dossier . '/page.html', $html);
+        self::publier(['page' => self::$etat['page'] + 1, 'adresse' => "$methode $chemin"]);
+        usleep(self::$pause);
+    }
+
+    public static function noterTest(string $id, string $us, string $titre, ?bool $ok, string $detail = ''): void
+    {
+        if (!self::$direct) {
+            return;
+        }
+        $tests = self::$etat['tests'];
+        $tests[$id] = ['id' => $id, 'us' => $us, 'titre' => $titre, 'ok' => $ok, 'detail' => $detail];
+        self::publier(['tests' => $tests, 'en_cours' => $ok === null ? $id : null]);
+    }
+
+    /** Ouvre la page « en direct » dans le navigateur par défaut de l'ordinateur. */
+    public static function ouvrirNavigateur(): void
+    {
+        self::publier();
+        $adresse = 'http://127.0.0.1:' . PORT . '/__recette';
+        echo "Page en direct : $adresse\n";
+        if (PHP_OS_FAMILY === 'Windows') {
+            pclose(popen('start "" "' . $adresse . '"', 'r'));
+        } elseif (PHP_OS_FAMILY === 'Darwin') {
+            exec('open ' . escapeshellarg($adresse));
+        } else {
+            exec('xdg-open ' . escapeshellarg($adresse) . ' > /dev/null 2>&1 &');
+        }
+        sleep(3);
+    }
 
     /** Crée la base SQLite à partir de sql/schema.sql, la configuration de test et lance le serveur. */
     public static function preparer(): void
@@ -216,6 +269,7 @@ final class Navigateur
             $this->jeton = $m[1];
         }
         $this->page = new Reponse($code, $corps, $location);
+        Banc::montrer($methode, $chemin, $corps);
         if ($suivre && $location !== null) {
             return $this->get(parse_url($location, PHP_URL_PATH) ?: '/');
         }
@@ -227,12 +281,15 @@ final class Navigateur
 function test(string $id, string $us, string $titre, callable $verification): void
 {
     Banc::reinitialiser();
+    Banc::noterTest($id, $us, $titre, null);
     try {
         $detail = (string) ($verification() ?? 'Conforme');
         Banc::$resultats[] = ['id' => $id, 'us' => $us, 'titre' => $titre, 'ok' => true, 'detail' => $detail];
+        Banc::noterTest($id, $us, $titre, true, $detail);
         echo "  OK     $id  $titre\n";
     } catch (Throwable $ex) {
         Banc::$resultats[] = ['id' => $id, 'us' => $us, 'titre' => $titre, 'ok' => false, 'detail' => $ex->getMessage()];
+        Banc::noterTest($id, $us, $titre, false, $ex->getMessage());
         echo "  ÉCHEC  $id  $titre\n         " . $ex->getMessage() . "\n";
     }
 }
