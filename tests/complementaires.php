@@ -312,7 +312,7 @@ test('T-21', 'Éco', 'Menu : moins de 500 Ko, moins de 15 requêtes, aucune ress
     foreach ($fonds[1] as $f) {
         $ressources['/assets/img/' . $f] = true;
     }
-    unset($ressources['/manifest.webmanifest'], $ressources['/assets/img/icone-192.png'], $ressources['/apple-touch-icon.png']);
+    unset($ressources['/manifest.webmanifest'], $ressources['/assets/img/icone-appli-192.png'], $ressources['/apple-touch-icon.png']);
     $poids = strlen($html);
     foreach (array_keys($ressources) as $chemin) {
         $fichier = RACINE . '/application' . $chemin;
