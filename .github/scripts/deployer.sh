@@ -66,13 +66,26 @@ verifier() {
 # Fichiers retirés du projet à effacer du serveur
 ftp "rm -f $DISTANT/diag.php" > /dev/null 2>&1 || true
 
+IMAGES_REFUSEES=()
+
 # On n'envoie que ce qui a changé : chaque envoi inutile est une occasion pour l'hébergeur d'abîmer un fichier
 for essai in 1 2 3 4; do
     echo "::group::Vérification $essai"
     verifier
     echo "::endgroup::"
+    # Une image refusée une première fois est en général verrouillée par l'hébergeur : on ne la renvoie qu'une fois
+    if [ "$essai" -gt 1 ]; then
+        RESTE=()
+        for f in "${A_ENVOYER[@]}"; do
+            case "$f" in *.jpg|*.png|*.ico) IMAGES_REFUSEES+=("$f") ;; *) RESTE+=("$f") ;; esac
+        done
+        A_ENVOYER=("${RESTE[@]}")
+    fi
     if [ ${#A_ENVOYER[@]} -eq 0 ]; then
-        echo "Les ${#FICHIERS[@]} fichiers du serveur sont à jour."
+        for f in $(printf '%s\n' "${IMAGES_REFUSEES[@]}" | sort -u); do
+            echo "::warning::Image refusée par l'hébergeur : $f"
+        done
+        echo "Les fichiers de code du serveur sont à jour."
         exit 0
     fi
     [ "$essai" -eq 4 ] && break
