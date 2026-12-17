@@ -175,13 +175,15 @@ a { color: inherit; }
 
 /* Boutons */
 .bouton {
-    display: flex; align-items: center; justify-content: center;
+    display: flex; flex-wrap: wrap; column-gap: .3em; align-items: center; justify-content: center;
     min-height: 48px; width: 100%;
     padding: 10px 20px;
     border-radius: 12px; border: 0;
     font: inherit; font-weight: 600; text-decoration: none; text-align: center;
     cursor: pointer;
 }
+/* Le prix d'un bouton reste toujours sur une seule ligne */
+.sans-coupure { white-space: nowrap; }
 .bouton-principal { background: var(--marque); color: #fff; }
 .bouton-secondaire { background: var(--carte); color: var(--marque); border: 1.5px solid var(--marque); }
 .bouton-danger { background: var(--carte); color: var(--erreur); border: 1.5px solid var(--erreur); }

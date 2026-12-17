@@ -95,7 +95,7 @@ $nbPlats = array_sum(array_column($lignes, 'quantite'));
 
 <footer class="barre-bas">
     <?php if ($nbPlats > 0): ?>
-        <a class="bouton bouton-principal bouton-mobile" href="<?= e(url('commande')) ?>">Voir ma commande (<?= e(prix($total)) ?>)</a>
+        <a class="bouton bouton-principal bouton-mobile" href="<?= e(url('commande')) ?>">Voir ma commande <span class="sans-coupure">(<?= e(prix($total)) ?>)</span></a>
     <?php else: ?>
         <span class="bouton bouton-principal bouton-mobile est-desactive" aria-disabled="true">Choisissez au moins un plat</span>
     <?php endif; ?>

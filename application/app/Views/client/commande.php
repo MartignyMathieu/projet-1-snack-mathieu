@@ -74,7 +74,7 @@ $idsEpuises = array_column($epuises, 'id');
                 <?php endforeach; ?>
                 <label class="case"><input type="checkbox" name="memoriser" value="1" <?= $memorise ? 'checked' : '' ?>> Mémoriser mes coordonnées sur cet appareil pour la prochaine commande</label>
                 <button class="bouton bouton-principal" type="submit" <?= ($epuises || $service === null) ? 'disabled' : '' ?>>
-                    Confirmer la commande (<?= e(prix($total)) ?>)
+                    Confirmer <span class="sans-coupure">(<?= e(prix($total)) ?>)</span>
                 </button>
             </form>
             <?php if ($memorise): ?>
