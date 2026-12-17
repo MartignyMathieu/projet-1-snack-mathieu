@@ -4,14 +4,7 @@ Application testée : https://snack-ti-payet.site.je
 
 Le cahier contient 38 cas. Les cas R-01 à R-16 couvrent les critères d'acceptation, un par critère (voir [04-specs-fonctionnelles.md](04-specs-fonctionnelles.md)). Les cas T-01 à T-22 couvrent les règles de gestion, le RGPD, la sécurité, l'accessibilité et l'éco-conception. Les 38 cas sont aussi rejoués par le script de tests automatiques (partie 4).
 
-## 1. Préparation
-
-- Carte de départ : Carri poulet 8,00 €, Rougail saucisse 8,00 €, Carri porc 8,50 €, Carri poisson 9,00 €, tous disponibles.
-- Commandes ouvertes de 9h à 11h30 et de 16h à 18h30. En dehors de ces créneaux, le gérant active le **mode démonstration** depuis « Ma carte » pour les tests de commande, puis le coupe pour le test R-07.
-- Le compte gérant est utilisé par le candidat : le mot de passe n'est ni écrit ici ni donné à la classe.
-- Statut : « OK » si le résultat obtenu correspond au résultat attendu, « KO » sinon (l'écart est décrit dans « Obtenu »).
-
-## 2. Recette des user stories
+## 1. Recette des user stories
 
 La recette se fait sur le site en ligne, avec un téléphone pour le parcours client et un PC pour l'Espace Ti-Payet. Recette réalisée le 17/12/2026 : 16 cas sur 16 conformes.
 
@@ -34,7 +27,7 @@ La recette se fait sur le site en ligne, avec un téléphone pour le parcours cl
 | R-15 | US12 | Sur la commande de Jean-Luc Payet dans « Prêtes à remettre », toucher « Remise et payée ». | La commande quitte la liste (statut « retirée »). | « Commande remise et payée », la commande quitte la liste (statut retirée). | OK |
 | R-16 | US13 | Sur une commande prête, toucher « Non retirée ». | La commande quitte la liste (statut « non retirée »). | « Commande marquée non retirée », la commande quitte la liste (statut non retirée). | OK |
 
-## 3. Recette des règles, du RGPD, de la sécurité, de l'accessibilité et de l'éco-conception
+## 2. Recette des règles, du RGPD, de la sécurité, de l'accessibilité et de l'éco-conception
 
 Ces cas sont joués par le script de tests automatiques, sur une copie de l'application. Exécution du 17/12/2026 : 22 cas sur 22 conformes.
 
